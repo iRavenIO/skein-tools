@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import json
+import re
 import sys
 from pathlib import Path
 
 from skein_tools import catalog, runner
-from skein_tools.project import Changes, bind_driver, find_project, set_yaml_key
-from skein_tools.requirements import is_dependency, requirement
+from skein_tools.project import Changes, bind_driver, bound, find_project, set_yaml_key, use_steps
+from skein_tools.requirements import is_dependency, parse, requirement
 from skein_tools.settings import (
     config_folder,
     read_settings,
@@ -39,8 +41,7 @@ class AddCommand:
     def run(self, args: argparse.Namespace) -> int:
         if args.what == "driver":
             return add_driver(args.binding, args.use, args.model)
-        print("not built yet")
-        return 2
+        return add_steps(args.package)
 
 
 def _fail(what: str, message: str) -> int:
@@ -145,6 +146,91 @@ def add_driver(binding: str, use: str, model: str | None) -> int:
         if text.strip():
             print(text.rstrip())
     return 0
+
+
+KEY = re.compile(r"^[a-z][a-z0-9]*$")
+
+
+def add_steps(text: str) -> int:
+    wanted = text.strip()
+    entry: catalog.StepPackage | None = None
+    if KEY.match(wanted):
+        entry = catalog.step_package(wanted)
+        if entry is None:
+            known = ", ".join(p.key for p in catalog.STEP_PACKAGES)
+            return _fail(
+                "steps", f"unknown step package {wanted!r}; known: {known}, or a requirement"
+            )
+        name, extras, spec = entry.package, frozenset[str](), requirement(entry.package)
+    else:
+        parsed = parse(wanted)
+        if parsed is None:
+            return _fail("steps", f"{wanted!r} is not a requirement (name @ git+..., name>=1)")
+        (name, extras), spec = parsed, wanted
+    found = _project_and_uv("steps")
+    if isinstance(found, int):
+        return found
+    project = found
+    changes = Changes(project)
+
+    installed = is_dependency(project / "pyproject.toml", name, extras)
+    if not installed and not _uv_add(project, ["uv", "add", spec], changes, "steps"):
+        return 1
+    toml = project / "skein.toml"
+    changes.wrote(toml, existed=True, changed=use_steps(toml, name))
+
+    needs = _installed_needs(project, name, changes)
+    if needs is None:
+        needs = {b: () for b in entry.needs} if entry else {}
+        if entry:
+            needs.update(dict(entry.optional))
+    elif entry:
+        optional = dict(entry.optional)
+        needs = {b: optional.get(b, ()) for b in needs}
+    print("\n".join(changes.lines()) if changes else f"{name} is used already")
+    have = bound(toml)
+    for binding, only in needs.items():
+        if binding in have:
+            continue
+        line = f"uv run skein add driver {binding}"
+        if binding in catalog.bindings():
+            line += f" --use {catalog.default_driver(binding).provider}"
+        print(line + (f"     # only for {', '.join(only)}" if only else ""))
+
+    check = ["uv", "run", "skein", "check"]
+    done = runner.get().run(check, project)
+    print(f"\nskein check: {'ok' if done.code == 0 else f'exit {done.code}'}")
+    for out in (done.stdout, done.stderr):
+        if out.strip():
+            print(out.rstrip())
+    return 0
+
+
+def _installed_needs(
+    project: Path, name: str, changes: Changes
+) -> dict[str, tuple[str, ...]] | None:
+    """binding -> () for the bindings the installed steps of `name` declare, read with
+    `skein catalog --format json`; None when it cannot be read or has no step of it."""
+    args = ["uv", "run", "skein", "catalog", "--format", "json"]
+    done = runner.get().run(args, project)
+    try:
+        steps = json.loads(done.stdout)
+    except ValueError:
+        return None
+    module = name.replace("-", "_") + "."
+    ours = [s for s in steps if isinstance(s, dict) and str(s.get("id", "")).startswith(module)]
+    if not ours:
+        return None
+    found: dict[str, tuple[str, ...]] = {}
+    for step in ours:
+        for binding in step.get("drivers") or {}:
+            found.setdefault(str(binding), ())
+    return dict(sorted(found.items(), key=lambda item: _order(item[0])))
+
+
+def _order(binding: str) -> tuple[int, str]:
+    known = catalog.bindings()
+    return (known.index(binding) if binding in known else len(known), binding)
 
 
 command = AddCommand()

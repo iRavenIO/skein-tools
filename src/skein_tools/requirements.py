@@ -10,6 +10,8 @@ from pathlib import Path
 from skein_tools.catalog import repository_of
 
 _NAME = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[([^\]]*)\])?")
+# What may follow the name and extras: a URL, version specifiers, or markers (PEP 508).
+_REST = re.compile(r"^\s*(?:@\s*\S.*|(?:===|==|!=|<=|>=|~=|<|>)\s*[\w.*+!-].*|;.*)?$")
 
 
 def requirement(package: str, extras: Iterable[str] = ()) -> str:
@@ -32,7 +34,7 @@ def normalize(name: str) -> str:
 def parse(text: str) -> tuple[str, frozenset[str]] | None:
     """The normalized name and the extras of a requirement string."""
     found = _NAME.match(text)
-    if found is None:
+    if found is None or not _REST.match(text[found.end() :]):
         return None
     extras = frozenset(e.strip() for e in (found.group(2) or "").split(",") if e.strip())
     return normalize(found.group(1)), extras

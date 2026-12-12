@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from skein_tools.requirements import is_dependency, requirement
+from skein_tools.requirements import is_dependency, parse, requirement
 
 GH = "git+https://github.com/iRavenIO/"
 
@@ -78,3 +78,20 @@ def test_is_dependency(tmp_path: Path) -> None:
     assert is_dependency(path, "skein-tools")
     assert not is_dependency(path, "skein-steps-ai")
     assert not is_dependency(tmp_path / "missing.toml", "skein")
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("skein-steps-ai", ("skein-steps-ai", frozenset())),
+        ("Skein_Steps.AI[x, y] >= 1.0", ("skein-steps-ai", frozenset({"x", "y"}))),
+        ("a @ git+https://github.com/o/r@main", ("a", frozenset())),
+        ("a!=2; python_version > '3.11'", ("a", frozenset())),
+        ("a!", None),
+        ("a @", None),
+        ("a b", None),
+        ("", None),
+    ],
+)
+def test_parse(text: str, expected: object) -> None:
+    assert parse(text) == expected
