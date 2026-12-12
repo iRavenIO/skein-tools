@@ -1,0 +1,55 @@
+"""Requirement strings: every package comes from GitHub, from `main` (docs/DECISIONS.md)."""
+
+from __future__ import annotations
+
+import re
+import tomllib
+from collections.abc import Iterable
+from pathlib import Path
+
+from skein_tools.catalog import repository_of
+
+_NAME = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[([^\]]*)\])?")
+
+
+def requirement(package: str, extras: Iterable[str] = ()) -> str:
+    """`name[extras] @ git+https://github.com/iRavenIO/<repo>@main#subdirectory=packages/<x>`;
+    the core and skein-tools have no subdirectory."""
+    repo = repository_of(package)
+    wanted = sorted(set(extras))
+    name = f"{package}[{','.join(wanted)}]" if wanted else package
+    text = f"{name} @ git+{repo.url}@main"
+    if repo.packages:
+        short = package.split("-", 2)[2]  # skein-drivers-model -> model
+        text += f"#subdirectory=packages/{short}"
+    return text
+
+
+def normalize(name: str) -> str:
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
+def parse(text: str) -> tuple[str, frozenset[str]] | None:
+    """The normalized name and the extras of a requirement string."""
+    found = _NAME.match(text)
+    if found is None:
+        return None
+    extras = frozenset(e.strip() for e in (found.group(2) or "").split(",") if e.strip())
+    return normalize(found.group(1)), extras
+
+
+def is_dependency(pyproject: Path, name: str, extras: Iterable[str] = ()) -> bool:
+    """Whether `pyproject.toml` already depends on `name` with every one of `extras`, in
+    `[project] dependencies` or in a dependency group."""
+    if not pyproject.is_file():
+        return False
+    data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
+    listed: list[object] = list(data.get("project", {}).get("dependencies", []))
+    for group in data.get("dependency-groups", {}).values():
+        listed.extend(group)
+    wanted = normalize(name), frozenset(extras)
+    for item in listed:
+        parsed = parse(item) if isinstance(item, str) else None
+        if parsed is not None and parsed[0] == wanted[0] and wanted[1] <= parsed[1]:
+            return True
+    return False
