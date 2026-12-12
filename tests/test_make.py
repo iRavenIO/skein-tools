@@ -176,3 +176,18 @@ def test_outside_a_project_is_exit_2(
     assert main(["make", "step", "write_answer"]) == 2
     assert list(tmp_path.iterdir()) == []
     assert "no skein.toml" in capsys.readouterr().err
+
+
+def test_make_step_test_says_how_to_add_pytest_when_it_is_missing(
+    project: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (project / "pyproject.toml").write_text('[project]\nname = "demo"\ndependencies = []\n')
+    assert main(["make", "step", "write_answer", "--test"]) == 0
+    assert "pytest is not a dependency of the project: uv add --dev pytest" in (
+        capsys.readouterr().out
+    )
+    (project / "pyproject.toml").write_text(
+        '[project]\nname = "demo"\n\n[dependency-groups]\ndev = ["pytest>=8"]\n'
+    )
+    assert main(["make", "step", "other", "--test"]) == 0
+    assert "uv add --dev pytest" not in capsys.readouterr().out

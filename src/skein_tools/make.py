@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from skein_tools.project import Changes, find_project
+from skein_tools.requirements import is_dependency
 from skein_tools.templates import render
 
 NAME = re.compile(r"^[a-z][a-z0-9_]*$")
@@ -161,6 +162,8 @@ def make_step(name: str, decorator: str, model: bool, test: bool) -> int:
         test_file.write_text(test_source(name, example, model))
         changes.wrote(test_file, existed=False)
     print("\n".join(changes.lines()))
+    if test and not is_dependency(project / "pyproject.toml", "pytest"):
+        print("pytest is not a dependency of the project: uv add --dev pytest")
     problems = check_step(project, example)
     if problems:
         print(f"skein make step: {step_file.relative_to(project)} is written but:", file=sys.stderr)

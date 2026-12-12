@@ -207,7 +207,8 @@ def _init(
         )
 
     main = ["uv", "add", *requirements(packages, drivers)]
-    dev = ["uv", "add", "--dev", requirement(catalog.TOOLS)]
+    # pytest too: without it, `uv run pytest` finds one outside the project, without skein.
+    dev = ["uv", "add", "--dev", requirement(catalog.TOOLS), "pytest"]
     if not _uv(run, main, root, changes) or not _uv(run, dev, root, changes):
         return 1
 

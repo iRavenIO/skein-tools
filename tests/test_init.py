@@ -71,7 +71,7 @@ def test_the_default_init_writes_every_file_and_adds_the_packages(
     }
     assert adds(fake_runner) == [
         ["uv", "add", CORE, DATA, AI, FILES, SEARCH, MODEL],
-        ["uv", "add", "--dev", TOOLS],
+        ["uv", "add", "--dev", TOOLS, "pytest"],
     ]
     assert fake_runner.commands[0] == ["uv", "init", "--bare", "--python", "3.12"]
     assert fake_runner.commands[-1] == ["uv", "run", "skein", "check"]
@@ -96,7 +96,7 @@ def test_steps_none_binds_nothing_and_adds_the_core_and_tools(
     data = toml(where)
     assert "drivers" not in data
     assert data["use"] == {"steps": ["steps/"]}
-    assert adds(fake_runner) == [["uv", "add", CORE], ["uv", "add", "--dev", TOOLS]]
+    assert adds(fake_runner) == [["uv", "add", CORE], ["uv", "add", "--dev", TOOLS, "pytest"]]
     assert not (where / "fixtures").exists()
 
 
