@@ -1,0 +1,13 @@
+# ${name}
+
+A [Skein](https://github.com/iRavenIO/Skein) project, made by `skein init`.
+
+```console
+uv run skein check                                   # plan every feature
+uv run skein run features/hello.feature --input name=Kousha
+uv run skein add driver model --use anthropic        # a real model
+uv run skein make step <name>                        # a step of your own
+uv run skein show last                               # what the last run did
+```
+
+Secrets go in `.env` (see `.env.example`), never in `config/`.

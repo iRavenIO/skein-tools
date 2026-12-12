@@ -1,0 +1,21 @@
+"""A test of the step ${name} (steps/${name}.py)."""
+
+from pathlib import Path
+
+${imports}
+ROOT = Path(__file__).resolve().parents[1]
+
+FEATURE = """\
+FEATURE: ${words}
+  SCENARIO: Main
+    ${example}
+      AS [result]
+"""
+${script}
+
+def test_${name}(tmp_path: Path) -> None:
+    feature = tmp_path / "${name}.feature"
+    feature.write_text(FEATURE)
+${setup}    run = run_feature(feature, root=ROOT${drivers})
+    assert run.status == "passed", run.explain()
+    assert run.outputs("result")["value"] == ${expected}

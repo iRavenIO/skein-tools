@@ -1,0 +1,65 @@
+[project]
+name = "skein-tools"
+version = "0.1.0"
+description = "Commands that set up a Skein project: init, make step, add driver, add steps"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = ["skein>=0.3.0,<1", "tomlkit>=0.13", "PyYAML>=6"]
+
+[project.entry-points."skein.commands"]
+init = "skein_tools.init:command"
+make = "skein_tools.make:command"
+add = "skein_tools.add:command"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skein_tools"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "ruff",
+  "mypy",
+  "types-PyYAML",
+  "skein-drivers-files",
+  "skein-drivers-model[openai,anthropic,minimax]",
+  "skein-drivers-search",
+  "skein-steps-data",
+  "skein-steps-ai",
+]
+
+[tool.uv.sources]
+skein = { git = "https://github.com/iRavenIO/Skein", branch = "main" }
+skein-drivers-files = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/files" }
+skein-drivers-model = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/model" }
+skein-drivers-search = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/search" }
+skein-steps-data = { git = "https://github.com/iRavenIO/skein-steps", branch = "main", subdirectory = "packages/data" }
+skein-steps-ai = { git = "https://github.com/iRavenIO/skein-steps", branch = "main", subdirectory = "packages/ai" }
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["skein_tools"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = ["src"]
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["skein_tools", "skein_tools.*"]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: runs uv and git against GitHub in a temporary folder; needs the network"]
