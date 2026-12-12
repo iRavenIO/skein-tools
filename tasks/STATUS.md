@@ -6,7 +6,7 @@ Tick a task only when its "Done when" commands and `make check` pass.
 
 - [x] T1.1 · The repository
 - [x] T1.2 · Catalog, runner, requirements, project files
-- [ ] T1.3 · `skein make step`
+- [x] T1.3 · `skein make step`
 - [ ] T1.4 · `skein init`
 - [ ] T1.5 · `skein add driver`
 - [ ] T1.6 · `skein add steps`

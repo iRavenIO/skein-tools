@@ -1,0 +1,17 @@
+"""${words}: a step of this project."""
+
+from typing import Any
+
+from skein import Result, ${decorator}
+
+
+@${decorator}(
+    "${pattern}",
+    params={"text": "The text the step works on."},
+    examples=["${example}"],
+    outputs={"value": "required|text"},
+)
+def ${name}(ctx: Any, text: str) -> Result:
+    """${doc}"""
+    ctx.log.info("${name}: %s", text)
+    return Result(0, outputs={"value": ${value}})

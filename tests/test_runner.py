@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
 from pathlib import Path
 
 from skein_tools import runner
@@ -31,5 +33,16 @@ def test_subprocess_runner_runs_for_real(tmp_path: Path) -> None:
     assert real.which("python3") is not None
 
 
-def test_the_commands_use_the_replaceable_runner() -> None:
-    assert isinstance(runner.get(), SubprocessRunner)
+def test_the_commands_use_the_replaceable_runner(fake_runner: FakeRunner) -> None:
+    assert runner.get() is fake_runner  # what conftest put in place of uv
+    default = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "from skein_tools import runner; print(type(runner.get()).__name__)",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert default.stdout.strip() == SubprocessRunner.__name__
