@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from skein import Skein
 from skein.cli import main
 from skein.testing import fake, run_feature
 from skein_drivers_model import Model
@@ -46,9 +47,7 @@ def example_of(path: Path) -> str:
 def run_example(root: Path, path: Path, model: bool = False) -> object:
     feature = root / "features" / "example.feature"
     feature.parent.mkdir(exist_ok=True)
-    feature.write_text(
-        f"FEATURE: Example\n  SCENARIO: Main\n    {example_of(path)}\n      AS [it]\n"
-    )
+    feature.write_text(f"FEATURE: Example\n  {example_of(path)}\n    AS [it]\n")
     drivers = {"model": fake(Model, answers={"structured": ANSWER})} if model else None
     run = run_feature(feature, root=root, drivers=drivers)
     assert run.status == "passed", run.explain()
@@ -67,6 +66,10 @@ def test_make_step_writes_a_step_that_loads_plans_and_runs(
     assert found["outputs"] == {"value": "required|text"}
     assert found["examples"] == ["WHEN write answer some text"]
     assert run_example(project, path) == "some text"
+    described = Skein(project).describe("write_answer")
+    assert described.step is not None
+    assert described.step["description"] == "Write answer for the given text."
+    assert "Replace both sentences" in path.read_text()
     out = capsys.readouterr().out
     assert "+ steps/write_answer.py" in out
     assert 'uv run skein describe "WHEN write answer some text"' in out
@@ -100,6 +103,7 @@ def test_the_written_test_passes_with_pytest(project: Path, model: bool) -> None
     args = ["make", "step", "write_answer", "--test", *(["--model"] if model else [])]
     assert main(args) == 0
     test = project / "tests" / "test_write_answer.py"
+    assert "SCENARIO" not in test.read_text()  # its feature has root lines (core docs/20)
     done = subprocess.run(
         [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", str(test)],
         cwd=project,
@@ -172,3 +176,18 @@ def test_outside_a_project_is_exit_2(
     assert main(["make", "step", "write_answer"]) == 2
     assert list(tmp_path.iterdir()) == []
     assert "no skein.toml" in capsys.readouterr().err
+
+
+def test_make_step_test_says_how_to_add_pytest_when_it_is_missing(
+    project: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (project / "pyproject.toml").write_text('[project]\nname = "demo"\ndependencies = []\n')
+    assert main(["make", "step", "write_answer", "--test"]) == 0
+    assert "pytest is not a dependency of the project: uv add --dev pytest" in (
+        capsys.readouterr().out
+    )
+    (project / "pyproject.toml").write_text(
+        '[project]\nname = "demo"\n\n[dependency-groups]\ndev = ["pytest>=8"]\n'
+    )
+    assert main(["make", "step", "other", "--test"]) == 0
+    assert "uv add --dev pytest" not in capsys.readouterr().out

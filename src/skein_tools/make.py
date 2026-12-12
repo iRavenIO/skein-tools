@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from skein_tools.project import Changes, find_project
+from skein_tools.requirements import is_dependency
 from skein_tools.templates import render
 
 NAME = re.compile(r"^[a-z][a-z0-9_]*$")
@@ -27,11 +28,15 @@ def step_source(
     model: bool = False,
     pattern: str | None = None,
     example_text: str = EXAMPLE_TEXT,
+    param: str = "text",
+    param_doc: str = "The text the step works on.",
     value: str = "text",
+    doc: str | None = None,
 ) -> tuple[str, str]:
-    """The text of `steps/<name>.py` and its example line."""
-    pattern = pattern or f"{words(name)} {{text}}"
-    example = f"{decorator.upper()} {pattern.replace('{text}', example_text)}"
+    """The text of `steps/<name>.py` and its example line. The plain template has one
+    parameter, `param`; the model template's is always `text`."""
+    pattern = pattern or f"{words(name)} {{{param}}}"
+    example = f"{decorator.upper()} {pattern.replace('{' + param + '}', example_text)}"
     said = words(name)
     source = render(
         "step_model.py" if model else "step.py",
@@ -40,7 +45,9 @@ def step_source(
         decorator=decorator,
         pattern=pattern,
         example=example,
-        doc=f"{said[:1].upper() + said[1:]}: describe in one line what this step does.",
+        doc=doc or f"{said[:1].upper() + said[1:]} for the given text.",
+        param=param,
+        param_doc=param_doc,
         value=value,
     )
     return source, example
@@ -155,6 +162,8 @@ def make_step(name: str, decorator: str, model: bool, test: bool) -> int:
         test_file.write_text(test_source(name, example, model))
         changes.wrote(test_file, existed=False)
     print("\n".join(changes.lines()))
+    if test and not is_dependency(project / "pyproject.toml", "pytest"):
+        print("pytest is not a dependency of the project: uv add --dev pytest")
     problems = check_step(project, example)
     if problems:
         print(f"skein make step: {step_file.relative_to(project)} is written but:", file=sys.stderr)

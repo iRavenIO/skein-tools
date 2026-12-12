@@ -32,7 +32,10 @@ def tag(name: str, value: str) -> str:
     cache=True,
 )
 def ${name}(ctx: Any, text: str) -> Result:
-    """${doc}"""
+    """${doc}
+
+    Replace both sentences: describe and the catalog show only the first line.
+    """
     prompt = tag("text", text)
     reply = ctx.drivers.model.structured(prompt, SCHEMA, system=SYSTEM, name="${name}")
     data = reply.data if isinstance(reply.data, dict) else {}

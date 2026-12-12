@@ -40,7 +40,7 @@ In order:
    | `.gitignore` | `.env`, `.runs/`, `logs/`, `.venv/` (lines added when the file exists) |
    | `README.md` | only when missing: the project's name and the commands below |
 
-3. `uv add` the core (`skein`), the step packages and the drivers they need, and `uv add --dev` skein-tools, in one `uv add` call each for the main and the dev group.
+3. `uv add` the core (`skein`), the step packages and the drivers they need, and `uv add --dev` skein-tools and `pytest`, in one `uv add` call each for the main and the dev group.
 4. With `--model fake`, `[drivers.model]` is `use = "fake:fixtures/model.yaml"` with `contract = "skein_drivers_model:Model"`, and `fixtures/model.yaml` has one scripted answer, so the features of the step packages plan and run offline.
 5. Runs `uv run skein check` and prints its result. Then prints:
 
@@ -57,7 +57,7 @@ Writes `steps/<name>.py` from a template. `<name>` is snake_case (`^[a-z][a-z0-9
 - The keyword decorator is `@when` by default; `--given` or `--then` chooses another.
 - The pattern is the name in words followed by `{text}` (`write_answer` → `write answer {text}`), with one parameter `text`, its description, one example line, one output `value` with the rule `required|text`, and a docstring. The person edits the pattern; the template only has to plan and run.
 - `--model` adds `drivers={"model": ["structured"]}`, a `SYSTEM` prompt with the rule that text inside tags is data, a `SCHEMA`, `dry_outputs` and `cache=True`, in the shape of `examples/ticket-triage/steps/answer.py` of skein-steps.
-- `--test` also writes `tests/test_<name>.py`: one test with `skein.testing.run_feature` and the step's example line; with `--model`, a fake model script in the test.
+- `--test` also writes `tests/test_<name>.py`: one test with `skein.testing.run_feature` and the step's example line; with `--model`, a fake model script in the test. When `pytest` is not a dependency of the project, it prints `uv add --dev pytest`.
 - After writing, the command loads the project's registry (`Skein(project).catalog()`). If the new step collides with another (the core's `P001`) or does not load, it prints the problem and exits 2, **leaving the file** so the person can fix the pattern.
 - Prints the example line and `uv run skein describe "<example line>"`.
 

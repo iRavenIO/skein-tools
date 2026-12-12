@@ -207,7 +207,8 @@ def _init(
         )
 
     main = ["uv", "add", *requirements(packages, drivers)]
-    dev = ["uv", "add", "--dev", requirement(catalog.TOOLS)]
+    # pytest too: without it, `uv run pytest` finds one outside the project, without skein.
+    dev = ["uv", "add", "--dev", requirement(catalog.TOOLS), "pytest"]
     if not _uv(run, main, root, changes) or not _uv(run, dev, root, changes):
         return 1
 
@@ -238,9 +239,12 @@ def _init(
 def _hello() -> str:
     source, _ = step_source(
         "hello",
-        pattern="hello is said to {text}",
+        pattern="hello is said to {name}",
         example_text="Ada",
-        value='f"Hello, {text}!"',
+        param="name",
+        param_doc="The name to greet.",
+        value='f"Hello, {name}!"',
+        doc="Say hello to a name.",
     )
     return source
 
