@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- `hello.feature` and the feature of a `make step --test` file have their line at the root of the feature, as the 0.2.1 language does; no `SCENARIO: Main`.
+- `hello.py` takes `{name}` ("Say hello to a name."); a step from `make step` starts its docstring with a full sentence, which `describe` and the catalog show.
+
 ## 0.1.0
 
 The first version. It needs skein 0.3.0 or later (the entry point group `skein.commands`). Not published to PyPI: install it from GitHub (README). The reports are `tasks/reports/T1.*.md`.

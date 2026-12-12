@@ -7,11 +7,14 @@ from skein import Result, ${decorator}
 
 @${decorator}(
     "${pattern}",
-    params={"text": "The text the step works on."},
+    params={"${param}": "${param_doc}"},
     examples=["${example}"],
     outputs={"value": "required|text"},
 )
-def ${name}(ctx: Any, text: str) -> Result:
-    """${doc}"""
-    ctx.log.info("${name}: %s", text)
+def ${name}(ctx: Any, ${param}: str) -> Result:
+    """${doc}
+
+    Replace both sentences: describe and the catalog show only the first line.
+    """
+    ctx.log.info("${name}: %s", ${param})
     return Result(0, outputs={"value": ${value}})

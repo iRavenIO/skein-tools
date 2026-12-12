@@ -76,10 +76,11 @@ def test_the_default_init_writes_every_file_and_adds_the_packages(
     assert fake_runner.commands[0] == ["uv", "init", "--bare", "--python", "3.12"]
     assert fake_runner.commands[-1] == ["uv", "run", "skein", "check"]
     assert all(cwd == where for _, cwd in fake_runner.calls)
-    assert (
-        "WHEN hello is said to {input.name}\n      AS [greeting]"
-        in (where / "features/hello.feature").read_text()
-    )
+    feature = (where / "features/hello.feature").read_text()
+    assert "SCENARIO" not in feature  # the main flow sits at the root (core docs/20)
+    assert "\n  WHEN hello is said to {input.name}\n    AS [greeting]\n" in feature
+    hello = (where / "steps/hello.py").read_text()
+    assert '"hello is said to {name}"' in hello and '"""Say hello to a name.' in hello
     assert (where / ".gitignore").read_text().splitlines() == [".env", ".runs/", "logs/", ".venv/"]
     assert "# demo" in (where / "README.md").read_text()
     out = capsys.readouterr().out
@@ -197,6 +198,10 @@ def test_the_written_project_checks_and_runs(where: Path) -> None:
     run = run_feature(where / "features/hello.feature", {"name": "Ada"})
     assert run.status == "passed", run.explain()
     assert run.outputs("greeting") == {"value": "Hello, Ada!"}
+    described = Skein(where).describe("hello")
+    assert described.step is not None
+    assert described.step["description"] == "Say hello to a name."
+    assert described.step["params"][0]["name"] == "name"
 
 
 def test_the_requirements_come_from_the_catalog() -> None:

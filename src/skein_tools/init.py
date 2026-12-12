@@ -238,9 +238,12 @@ def _init(
 def _hello() -> str:
     source, _ = step_source(
         "hello",
-        pattern="hello is said to {text}",
+        pattern="hello is said to {name}",
         example_text="Ada",
-        value='f"Hello, {text}!"',
+        param="name",
+        param_doc="The name to greet.",
+        value='f"Hello, {name}!"',
+        doc="Say hello to a name.",
     )
     return source
 
