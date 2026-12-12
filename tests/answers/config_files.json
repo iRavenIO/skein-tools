@@ -1,0 +1,29 @@
+{
+  "settings": [
+    {
+      "address": "drivers.BINDING.root",
+      "type": "str",
+      "value": ".",
+      "source": "default",
+      "secret": false,
+      "doc": "The folder relative paths start from, relative to the project root."
+    },
+    {
+      "address": "drivers.BINDING.encoding",
+      "type": "str",
+      "value": "utf-8",
+      "source": "default",
+      "secret": false,
+      "doc": "The encoding of every text format."
+    },
+    {
+      "address": "drivers.BINDING.snapshot",
+      "type": "bool",
+      "value": true,
+      "source": "default",
+      "secret": false,
+      "doc": "index makes a snapshot of the file. With false, source is the original and every slice checks it for changes."
+    }
+  ],
+  "problems": []
+}

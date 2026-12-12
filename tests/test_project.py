@@ -112,6 +112,14 @@ def test_merge_yaml_keeps_comments_and_values(tmp_path: Path) -> None:
     assert merge_yaml(path, {"model": "other", "timeout": 1}, {}) is False
 
 
+def test_merge_yaml_into_a_file_of_comments_only(tmp_path: Path) -> None:
+    path = tmp_path / "files.yaml"
+    path.write_text("# Settings of drivers.files.\n")
+    assert merge_yaml(path, {}, {}) is False
+    assert merge_yaml(path, {"root": None}, {}) is True
+    assert path.read_text() == "# Settings of drivers.files.\nroot:\n"
+
+
 def test_add_env_example_never_twice_never_a_value(tmp_path: Path) -> None:
     path = tmp_path / ".env.example"
     path.write_text("# secrets\nOTHER=x")

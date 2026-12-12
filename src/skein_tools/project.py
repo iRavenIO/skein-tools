@@ -89,7 +89,9 @@ def merge_yaml(path: Path, values: Mapping[str, Any], comments: Mapping[str, str
     comment. A key that exists keeps its value; the rest of the file is not touched. A
     value of None is written empty (`key:`)."""
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
-    existing = yaml.safe_load(text) if text.strip() else {}
+    existing = yaml.safe_load(text) if text.strip() else None
+    if existing is None:  # empty, or comments only
+        existing = {}
     if not isinstance(existing, dict):
         raise ValueError(f"{path} is not a mapping")
     added: list[str] = []

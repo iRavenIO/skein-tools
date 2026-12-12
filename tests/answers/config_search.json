@@ -1,0 +1,32 @@
+{
+  "settings": [
+    {
+      "address": "drivers.BINDING.passage_chars",
+      "type": "int",
+      "value": 1200,
+      "source": "default",
+      "secret": false,
+      "doc": "The largest passage, in characters."
+    },
+    {
+      "address": "drivers.BINDING.extensions",
+      "type": "list[str]",
+      "value": [
+        ".md",
+        ".txt"
+      ],
+      "source": "default",
+      "secret": false,
+      "doc": "The files `build` accepts, by extension."
+    },
+    {
+      "address": "drivers.BINDING.encoding",
+      "type": "str",
+      "value": "utf-8",
+      "source": "default",
+      "secret": false,
+      "doc": "The encoding of the documents."
+    }
+  ],
+  "problems": []
+}

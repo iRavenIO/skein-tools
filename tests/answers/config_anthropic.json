@@ -1,0 +1,68 @@
+{
+  "settings": [
+    {
+      "address": "drivers.BINDING.api_key",
+      "type": "str",
+      "value": null,
+      "source": "missing",
+      "secret": true,
+      "doc": "The API key of the provider."
+    },
+    {
+      "address": "drivers.BINDING.model",
+      "type": "str",
+      "value": null,
+      "source": "missing",
+      "secret": false,
+      "doc": "The model name. There is no default: say which one a run uses."
+    },
+    {
+      "address": "drivers.BINDING.max_tokens",
+      "type": "int",
+      "value": 1024,
+      "source": "default",
+      "secret": false,
+      "doc": "Tokens an answer may have, when the call gives 0."
+    },
+    {
+      "address": "drivers.BINDING.temperature",
+      "type": "float | None",
+      "value": null,
+      "source": "default",
+      "secret": false,
+      "doc": "Sampling temperature, when the call gives none. None sends nothing."
+    },
+    {
+      "address": "drivers.BINDING.timeout_s",
+      "type": "float",
+      "value": 60.0,
+      "source": "default",
+      "secret": false,
+      "doc": "Seconds before a request gives up."
+    },
+    {
+      "address": "drivers.BINDING.log_prompts",
+      "type": "bool",
+      "value": false,
+      "source": "default",
+      "secret": false,
+      "doc": "Log prompt and answer text at debug level."
+    }
+  ],
+  "problems": [
+    {
+      "code": "C003",
+      "message": "drivers.BINDING.api_key is required and has no value",
+      "file": "PROJECT/skein.toml",
+      "line": 1,
+      "hint": "Set SKEIN_DRIVERS__ENV_BINDING__API_KEY in the environment."
+    },
+    {
+      "code": "C003",
+      "message": "drivers.BINDING.model is required and has no value",
+      "file": "PROJECT/skein.toml",
+      "line": 1,
+      "hint": "Write model in PROJECT/config/drivers/BINDING.yaml, or set SKEIN_DRIVERS__ENV_BINDING__MODEL in the environment."
+    }
+  ]
+}
