@@ -4,6 +4,7 @@ idempotent and says whether it changed the file."""
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -110,6 +111,24 @@ def merge_yaml(path: Path, values: Mapping[str, Any], comments: Mapping[str, str
     if text and not text.endswith("\n"):
         text += "\n"
     return _write_if_changed(path, text + "\n".join(added) + "\n")
+
+
+def set_yaml_key(path: Path, key: str, value: Any, comment: str = "") -> bool:
+    """Set the top-level `key` to `value`: its line (and any indented lines under it) is
+    replaced in place; a missing key is added at the end after `comment`."""
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    line = yaml.safe_dump({key: value}, default_flow_style=False).rstrip()
+    lines = text.splitlines()
+    start = next(
+        (i for i, item in enumerate(lines) if re.match(rf"{re.escape(key)}\s*:", item)), None
+    )
+    if start is None:
+        return merge_yaml(path, {key: value}, {key: comment} if comment else {})
+    end = start + 1
+    while end < len(lines) and lines[end].startswith((" ", "\t")):
+        end += 1
+    lines[start:end] = line.splitlines()
+    return _write_if_changed(path, "\n".join(lines) + "\n")
 
 
 def _add_lines(path: Path, lines: Iterable[str], present: Any) -> list[str]:

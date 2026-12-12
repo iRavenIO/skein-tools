@@ -14,6 +14,7 @@ from skein_tools.project import (
     bound,
     find_project,
     merge_yaml,
+    set_yaml_key,
     use_steps,
 )
 
@@ -146,3 +147,16 @@ def test_changes_lists_files_and_commands(tmp_path: Path) -> None:
     changes.wrote(tmp_path / "same", existed=True, changed=False)
     changes.ran(["uv", "add", "skein"])
     assert changes.lines() == ["+ skein.toml", "~ .gitignore", "ran: uv add skein"]
+
+
+def test_set_yaml_key_replaces_in_place_or_adds(tmp_path: Path) -> None:
+    path = tmp_path / "model.yaml"
+    path.write_text("# mine\nmodel:\nheaders:\n  a: 1\nmax_tokens: 10  # kept\n")
+    assert set_yaml_key(path, "model", "m1") is True
+    assert set_yaml_key(path, "headers", {"b": 2}) is True
+    assert path.read_text() == "# mine\nmodel: m1\nheaders:\n  b: 2\nmax_tokens: 10  # kept\n"
+    assert set_yaml_key(path, "model", "m1") is False
+    assert set_yaml_key(path, "timeout_s", 5, "Seconds.") is True
+    assert path.read_text().endswith("max_tokens: 10  # kept\n# Seconds.\ntimeout_s: 5\n")
+    assert set_yaml_key(path, "model_name", "x") is True  # not confused with model
+    assert yaml.safe_load(path.read_text())["model"] == "m1"
