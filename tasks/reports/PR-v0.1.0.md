@@ -32,7 +32,12 @@ Each task has its report in `tasks/reports/T1.*.md`; the decisions are rows of `
 - 110 tests without the network. The commands run through the core's `skein.cli.main` with a `FakeRunner`, so no test calls `uv` or `git`. Recorded `skein config --json` answers of five drivers are in `tests/answers/`.
 - `tests/test_live.py` (marker `live`): `skein init` with the real `uv`, `hello.feature` runs, `add driver model --use anthropic`. It can pass only once this branch is on `main`: `skein init` adds skein-tools from GitHub `main`.
 
-## Before merging
+## T1.7 is not ticked
 
-- The core's 0.3.0 (iRavenIO/Skein#14) must be on its `main`. Then, on this branch: `uv lock`, `uv sync`, `make check` (with `tests/test_lock_file.py`), and commit `uv.lock`.
-- After merging: `uv run pytest -m live -q`.
+Its "Done when" includes `uv run pytest -m live -q`, which cannot pass before this branch is on `main`: `skein init` adds skein-tools from GitHub `main`, and `main` holds only the plan (571c3fa), with no `pyproject.toml`. The run on this branch got through `uv init` and the real `uv add` of the core, the step and the driver packages, then failed at `uv add --dev skein-tools`. After the merge, a small follow-up runs the live test and ticks T1.7.
+
+## Checks
+
+- `uv.lock` is locked against the core's `main` at 9a9150e (skein 0.3.0).
+- `make check`: passed, 113 tests (every test but the live one).
+- CI cannot run while the GitHub account is locked for billing; red checks from that are not test results.
