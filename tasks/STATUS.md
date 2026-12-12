@@ -10,4 +10,4 @@ Tick a task only when its "Done when" commands and `make check` pass.
 - [x] T1.4 · `skein init`
 - [x] T1.5 · `skein add driver`
 - [x] T1.6 · `skein add steps`
-- [ ] T1.7 · Docs, live test, version 0.1.0
+- [x] T1.7 · Docs, live test, version 0.1.0
