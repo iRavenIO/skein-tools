@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import pytest
 
 from skein_tools import runner
 from skein_tools.runner import FakeRunner
+
+# Skein says less in a CI. A test sees what a person sees, wherever it runs; a test about a CI sets
+# these names itself.
+for name in ("CI", "GITHUB_ACTIONS", "GITLAB_CI"):
+    os.environ.pop(name, None)
 
 
 @pytest.fixture(autouse=True)
