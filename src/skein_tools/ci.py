@@ -29,6 +29,19 @@ WRITTEN = re.compile(rf"^[^#\n]*local:\s*[\"']?/?{re.escape(TARGETS['gitlab'])}\
 NAMES = {"github": "GitHub", "gitlab": "GitLab"}
 
 
+def _file_anywhere(parser: argparse.ArgumentParser) -> None:
+    """Python 3.11 takes the file directly behind the platform only, not behind an option."""
+    read = parser.parse_known_args
+
+    def known(args: Any = None, namespace: Any = None) -> tuple[Any, list[str]]:
+        found, more = read(args, namespace)
+        if found.file is None and more and not more[0].startswith("-"):
+            found.file = more.pop(0)
+        return found, more
+
+    setattr(parser, "parse_known_args", known)  # noqa: B010
+
+
 class CiCommand:
     help = "Write a CI job for GitHub or GitLab (ci init)."
 
@@ -55,6 +68,7 @@ class CiCommand:
             help="1, or 2: a job for each line",
         )
         new.add_argument("--force", action="store_true", help="replace the file of the job")
+        _file_anywhere(new)
 
     def run(self, args: argparse.Namespace) -> int:
         if args.file is not None and args.flow is not None:

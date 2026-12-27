@@ -19,6 +19,7 @@ The first version on PyPI.
 ### Fixed
 
 - A command in the list of what ran is quoted as a shell needs it.
+- On Python 3.11 `skein ci init` takes the flow behind an option too, as on newer versions.
 
 ## 0.7.0 (25 December 2026)
 
