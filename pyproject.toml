@@ -1,6 +1,6 @@
 [project]
 name = "skein-tools"
-version = "0.7.2"
+version = "0.7.3"
 description = "Commands that set up a Skein project and keep it current: init, make, add, upgrade, ci, image, trigger, doctor"
 readme = "README.md"
 license = "Apache-2.0"
