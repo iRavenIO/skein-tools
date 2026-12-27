@@ -1,4 +1,4 @@
-"""What the fourth design review asks of the commands (D2): commands that can be copied, one next
+"""What the fourth design review asks of the commands: commands that can be copied, one next
 step, one row for each command."""
 
 from __future__ import annotations

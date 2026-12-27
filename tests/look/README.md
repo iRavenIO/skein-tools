@@ -36,7 +36,7 @@ uv run python -m tests.look.pictures tests/look/after
 ## Rules
 
 - An output without a terminal changes only with a row in `changes.md` and a rule of the same name in `compare.py`.
-- A file in `before/` does not change, but for the name of a person (T5.16). A new case gets its file from the commit before the new design.
+- A file in `before/` does not change, but for the name of a person. A new case gets its file from the commit before the new design.
 - The help of a command is saved too. The core writes it, so no test compares it.
 
 ## Test

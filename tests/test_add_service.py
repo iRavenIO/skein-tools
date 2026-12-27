@@ -1,4 +1,4 @@
-"""`skein add service` (T3.5, docs/commands.md · add service)."""
+"""`skein add service` (docs/commands.md · add service)."""
 
 from __future__ import annotations
 
@@ -18,8 +18,7 @@ from skein_drivers_local.timestral import INSTALL
 from skein_tools import catalog
 from skein_tools.runner import Completed, FakeRunner
 
-LOCAL = "git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/local"
-OLLAMA = ["uv", "add", f"skein-drivers-local[ollama] @ {LOCAL}"]
+OLLAMA = ["uv", "add", "skein-drivers-local[ollama]"]
 USE = "skein_drivers_local:ModelServer"
 CORE_KEYS = {"use", "requires", "ready_timeout"}
 ADD = ["add", "service"]

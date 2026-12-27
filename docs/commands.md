@@ -4,13 +4,14 @@ Every command is a `skein.sdk.Command` registered in the entry point group `skei
 
 Common rules:
 
-- **Exit statuses** are the core's: 0 done, 2 the command cannot do it (nothing was changed), 4 an error inside skein-tools. A command that fails after it changed files prints every file it changed and every `uv` command it ran.
-- **`uv` is required.** Every command that installs looks for `uv` on `PATH` first; without it, exit 2: "skein-tools needs uv: https://docs.astral.sh/uv/".
-- **Packages come from GitHub, from `main`** ([DECISIONS.md](DECISIONS.md)). A requirement is written `"<name>[<extras>] @ git+https://github.com/iRavenIO/<repo>@main[#subdirectory=<dir>]"` and added with `uv add`. `uv.lock` pins the commit; only `skein upgrade` moves it.
+- **Exit statuses**: 0 done. 1 the command changed something or ran a program, and it did not end well: `uv`, `docker` or `podman` failed, a migration left a line, or no writer starts a flow. 2 the command cannot do it; where a section says nothing else, nothing was changed. 4 an error inside skein-tools.
+- **After a failure** that left files changed, the command lists them and the `uv` commands it ran.
+- **`uv` is required** to install. A command that installs looks for `uv` on `PATH` first; without it, exit 2: "skein-tools needs uv: https://docs.astral.sh/uv/".
+- **Packages come from PyPI** ([DECISIONS.md](DECISIONS.md)). A requirement is written as `<name>[<extras>]`, and `<name>>=<version>` for `skein-core` and `skein-tools`, whose oldest version the commands know. It is added with `uv add`. `uv.lock` pins the version.
 - **Secrets never go to a file.** A setting the driver marks secret goes to `.env.example` with an empty value, and the console says how to set it.
 - **The project** is the nearest ancestor of the current folder with a `skein.toml`, as for the core's commands. `init` is the one command that runs outside a project.
 - **Files are edited, not rewritten.** `skein.toml` and `pyproject.toml` are edited with `tomlkit`, so comments and order stay. YAML files are merged key by key; a key that exists keeps its value.
-- Every command prints what it changed (one line per file, `+` new, `~` changed) and the next command to run.
+- A command that changes files prints one line for each (`+` new, `~` changed) and the next step.
 
 ## What a command prints
 
@@ -54,7 +55,7 @@ Makes a Skein project that runs at once, without a key.
 | `--model` | `fake` | `fake`, a `model` provider of the catalog (`openai`, `anthropic`, `minimax`, `gemini`), or a [model profile](#model-profiles) such as `deepseek` |
 | `--python` | `3.12` | passed to `uv init` |
 
-Refuses (exit 2, nothing changed) when the folder already has a `skein.toml`.
+Refuses (exit 2, nothing changed) when the folder already has a `skein.toml`, when `--steps` or `--model` names something unknown, when `uv` is missing, and when a uv workspace above would take the new folder in.
 
 In order:
 
@@ -65,19 +66,19 @@ In order:
    |---|---|
    | `skein.toml` | `[skein] flows = "flows/"`; `[use] steps = ["steps/", <the step packages>]`; a `[drivers.<binding>]` for every binding the step packages need (see the catalog) |
    | `flows/hello.skein` | a flow that runs offline: one line, `WHEN hello is said to {input.name}`, with `AS [greeting]` |
-   | `steps/hello.py` | the step of `hello.skein`, from the `make step` template |
-   | `config/drivers/` | one YAML file per bound driver with settings (see `add driver`) |
-   | `.env.example` | the secret settings of the bound drivers, empty |
+   | `steps/hello.py`, `steps/__init__.py` | the step of `hello.skein`, from the `make step` template |
+   | `fixtures/model.yaml` | with the fake model, its answers (step 4) |
+   | `.env.example` | a comment line; step 3 adds the names of the secrets |
    | `.gitignore` | `.env`, `.runs/`, `logs/`, `.venv/` (lines added when the file exists) |
    | `README.md` | only when missing: the project's name, the first flow and what it prints, the commands, and a sample flow with `RUN`, `ON`, `GO`, `WITH` and `REQUIRES` |
 
-3. `uv add` the core (`skein`), the step packages and the drivers they need, and `uv add --dev` skein-tools and `pytest`, in one `uv add` call each for the main and the dev group.
+3. `uv add` the core (`skein-core`), the step packages and the drivers they need, and `uv add --dev` skein-tools and `pytest`, in one `uv add` call each for the main and the dev group. Then, for each bound driver with settings, writes `config/drivers/<binding>.yaml` and the names of its secrets in `.env.example` (see `add driver`).
 4. With `--model fake`, `[drivers.model]` is `use = "fake:fixtures/model.yaml"` with `contract = "skein_drivers_model:Model"`, and `fixtures/model.yaml` has one scripted answer for `complete` (a sentence) and one for `structured` (`{}`). So `WHEN the model is asked …` runs offline. A step that needs certain fields in the answer, such as `classify`, plans, and runs after you write its answer in that file.
-5. Runs `uv run skein check` and prints its result. Then prints how to run the flow, how to add a real model and how to make a step. The [README](../README.md) has the whole output.
+5. Runs `uv run skein check` and prints its result. Then prints how to run the flow, how to add a real model and how to make a step. The exit status is 0 also when the check finds a problem, and 1 when `uv` fails: correct the cause, remove `skein.toml` and run `skein init` again.
 
 ## `skein make step <name> [--given|--when|--then|--otherwise "<sentence>"] [--model] [--using "<sentence>"] [--once "<template>"] [--test]`
 
-Writes `steps/<name>.py` from a template. `<name>` is snake_case (`^[a-z][a-z0-9_]*$`); anything else is exit 2. A file that exists is never replaced (exit 2).
+Writes `steps/<name>.py` from a template. `<name>` is snake_case (`^[a-z][a-z0-9_]*$`) and no Python keyword; anything else is exit 2. A missing `steps/__init__.py` is written too. A file that exists is never replaced (exit 2).
 
 - The keyword decorator is `@when` by default; `--given` or `--then` chooses another.
 - The pattern is the name in words followed by `{text}` (`write_answer` → `write answer {text}`), with one parameter `text`, its description, one example line, one output `value` with the rule `required|text`, and a docstring. The person edits the pattern; the template only has to plan and run.
@@ -98,8 +99,6 @@ skein make step standard_answer --otherwise "the standard answer for {label} is 
 ```
 
 ### A step for a line that has failed
-
-**Needs Skein 0.10.0 or newer.** With an older core the exit status is 2 and nothing is written.
 
 A line can say what is done instead when it fails: `OTHERWISE <the sentence of a step>`. Any step may stand there. A step that makes sense only there is written with `@otherwise`, and `--otherwise "<sentence>"` makes one:
 
@@ -128,7 +127,7 @@ Installs a driver package, binds it and writes its settings. `--use` is needed o
 
 - `<binding>` and `<provider>` come from the catalog ([catalog.md](catalog.md)); an unknown pair is exit 2 with the list of known ones. `--use` also takes `fake:<file>` (any binding with a contract in the catalog) and a full `module:Class` (installed already; only the binding is written).
 - In order:
-  1. `uv add "<package>[<extra>] @ git+…@main#subdirectory=…"` (skipped when the package with that extra is already a dependency).
+  1. `uv add "<package>[<extra>]"` (skipped when the package with that extra is already a dependency).
   2. `skein.toml`: `[drivers.<binding>] use = "<module:Class>"`. An existing `use` is replaced; its old value is printed. `contract` is removed when the old `use` was `fake:…` and the new one is not; added when the new one is `fake:…`.
   3. Reads the driver's settings with the core (`uv run skein config drivers.<binding> --json`). `config/drivers/<binding>.yaml` gets every setting that is **required and has no default** and is **not secret**, with an empty value and a comment from its description; `--model <name>` sets `model`. Every other plain setting is named in a comment with its default, such as `# timeout: 30.0`. Existing keys keep their values, and a value that comes from the environment is not written.
   4. Every **secret** setting goes to `.env.example` as `SKEIN_DRIVERS__<BINDING>__<NAME>=` (once). The console prints, for each one that has no value in the environment or `.env`: `set SKEIN_DRIVERS__MODEL__API_KEY (in .env, or: read -s KEY && export SKEIN_DRIVERS__MODEL__API_KEY=$KEY)`.
@@ -165,10 +164,10 @@ A profile names a server that speaks the API of OpenAI or Anthropic: `deepseek`,
 Installs `skein-editor`, the package with the language server `skein lsp`, in the development group of the project:
 
 ```console
-uv add --dev "skein-editor @ git+https://github.com/iRavenIO/skein-editor@main"
+uv add --dev skein-editor
 ```
 
-When `pyproject.toml` asks for it already, nothing is installed. `skein.toml` is not changed. Then the command says how to go on: build the VS Code extension from the repository, or set up Neovim or Helix. There is no `--dry-run`.
+When `pyproject.toml` asks for it already, nothing is installed. `skein.toml` is not changed. Then the command says how to go on: build the VS Code extension from [its repository](https://github.com/iRavenIO/skein-editor), or set up Neovim or Helix.
 
 ## `skein add steps <package>`
 
@@ -177,11 +176,11 @@ skein add steps ai
 skein add steps gitlab
 ```
 
-- `<package>` is `data`, `ai`, `http`, `email`, `github`, `gitlab`, `jira`, `slack` or `mcp` (the [catalog](catalog.md#step-packages)), or a full requirement (`name @ git+…`, `name>=1`). `shell`, `graphql` and `local` have no step package: write a step of your own.
+- `<package>` is `data`, `ai`, `http`, `email`, `github`, `gitlab`, `jira`, `slack` or `mcp` (the [catalog](catalog.md#step-packages)), or a full requirement (`name`, `name>=1`, or what else `uv add` takes). `shell`, `graphql` and `local` have no step package: write a step of your own.
 - `uv add` it; append it to `[use] steps` after `"steps/"` (once).
 - For every binding the package needs that `skein.toml` does not bind, print the `skein add driver` line to run (with the catalog's default provider). It does not bind them itself.
 - For `github` and `gitlab` it also says that the `START` steps need the table `[inputs.env]`, which is in the README of the package.
-- Runs `uv run skein check`.
+- Runs `uv run skein check` and prints the result. The exit status is 0 also when the check finds a problem, such as a driver that you still have to add.
 
 ## `skein add service <name> --model <model> [--runner ollama|transformers]`
 
@@ -197,11 +196,11 @@ skein add service trend --runner transformers --model mistralai/Timestral-5M
 | `ollama` (default) | text and vision models of Ollama | Ollama itself |
 | `transformers` | Timestral, for the driver contract `forecast` | Mistral's package `timestral`. The command prints the line |
 
-1. `uv add "skein-drivers-local[<runner>] @ …"`, unless it is a dependency already. The extra `transformers` brings PyTorch, which is large.
+1. `uv add "skein-drivers-local[<runner>]"`, unless it is a dependency already. The extra `transformers` brings PyTorch, which is large.
 2. Adds `[services.<name>]` to the end of `skein.toml`, with a comment for each setting. The port is the first free one from 18080.
 3. Prints the lines for the flow, and what is still needed.
 
-A name that a service or a driver of `skein.toml` has already is exit 2 and nothing is changed. **Read the licence of Timestral first:** it gives no rights to companies above a certain revenue. The [drivers' document](https://github.com/iRavenIO/skein-drivers/blob/main/docs/local.md#the-licence-of-timestral) has the details, and every setting.
+`<name>` is letters, digits and `_`, and does not begin with a digit. `log`, `tracing` and a name that a service or a driver of `skein.toml` has already are exit 2, and nothing is changed. **Read the licence of Timestral first:** it gives no rights to companies above a certain revenue. The [drivers' document](https://github.com/iRavenIO/skein-drivers/blob/main/docs/local.md#the-licence-of-timestral) has the details, and every setting.
 
 ## `skein add executor <type>`
 
@@ -245,26 +244,26 @@ A `[tracing]` with this tracer is kept as it is. Another tracer is exit 2 and no
 
 ## `skein upgrade [--dry-run]`
 
-Upgrades every Skein package of the project together. The packages ask for each other from `main`, so one package alone can fail with "conflicting URLs".
+Upgrades every Skein package of the project together. They are released to PyPI and ask for each other, so upgrade them together.
 
 ```console
 skein upgrade --dry-run
 skein upgrade
 ```
 
-1. Finds the packages: `skein` and every name that starts with `skein-`, in the dependencies, the optional dependencies and the dependency groups of `pyproject.toml`, and those that only `uv.lock` has, because another package needs them. The project itself and packages from a folder of `uv.lock` are left out.
-2. Prints the locked version and commit of each one.
-3. Runs one `uv lock` with an `--upgrade-package <name>` for each package, then `uv sync`.
-4. Prints the new commit of each package, and the version when it changed.
+1. Finds the packages: every name that starts with `skein-`, in the dependencies, the optional dependencies and the dependency groups of `pyproject.toml`, and those that only `uv.lock` has, because another package needs them. The project itself and packages from a folder of `uv.lock` are left out.
+2. Prints the locked version of each one, with the commit of one that comes from git.
+3. A project of an older version of these commands takes the packages from git addresses at `main`, in the requirements or in `[tool.uv.sources]`. Writes their names into `pyproject.toml` instead, in the project and in the root of its workspace, and says which moved. An address with a tag or a commit, or of another repository, is kept and named. A requirement `skein @ git+...`, the name of the core before 0.7.0, is not renamed: replace it with `skein-core>=0.11.1` by hand first. Then runs one `uv lock` with an `--upgrade-package <name>` for each package, then `uv sync`.
+4. Prints the new version of each package, and the commit when it changed.
 5. Runs `uv run skein migrate with` and `uv run skein migrate requires` in the project, and prints what each one changed ([core docs/11](https://github.com/iRavenIO/Skein/blob/main/docs/11-config-cli-api.md#flow-files)). They change old forms in flow files, in code blocks of `.md` files and in strings of `.py` files. A core before 0.7 does not have them, so they are left out when a requirement keeps such a core.
 
-`--dry-run` prints steps 1 and 2 and the commands. It runs nothing and changes nothing.
+`--dry-run` prints steps 1 and 2, what would move and the commands. It runs nothing and changes nothing.
 
 A migration reports a line that it cannot change. The upgrade stays, the other migration still runs, and the exit status is 1. Change the line by hand and run the printed command again.
 
 A project from before 0.6 also needs `skein migrate flow`, which this command does not run.
 
-When `uv` fails, the exit status is 2 and `uv`'s message is printed. `uv.lock` is put back byte for byte. After a failed `uv sync` the installed packages may be changed: run `uv sync` to install those of `uv.lock`.
+When `uv` fails, the exit status is 2 and `uv`'s message is printed. `uv.lock` and `pyproject.toml` are put back byte for byte. After a failed `uv sync` the installed packages may be changed: run `uv sync` to install those of `uv.lock`.
 
 A requirement that names a tag or a commit in `pyproject.toml` stays there. Change it by hand.
 
@@ -390,7 +389,7 @@ skein image build --print
 | `--secret` | a login for private repositories: `id=netrc,env=<variable>` or `id=netrc,src=<file>` ([below](#a-login-for-private-repositories)) |
 | `--print` | print the Dockerfile. Nothing is written or built, and no instance is needed |
 
-1. Stops with exit status 2 when there is no `uv.lock` (run `uv lock`), when `uv.lock` takes a package from a folder, when no instance has an image, when `--secret` has another form or names a variable that is not set, or when the container command is not installed.
+1. Stops with exit status 2 when there is no `uv.lock` (run `uv lock`), when there is no `pyproject.toml`, when `uv.lock` takes a package from a folder, when no instance has an image, when several have one and `--instance` is not given, when `--secret` has another form or names a variable that is not set, or when the container command is not installed.
 2. Writes the folder `.skein/`, which is the whole build context: `Dockerfile`, copies of `pyproject.toml` and `uv.lock`, and with `--full` the project as `project.tar`. A `.gitignore` in it keeps the folder out of git and of the snapshot of a run.
 3. Builds, and shows the output of the container command.
 4. Prints the line for `skein.toml` when `image` there is another one. The command does not edit `skein.toml`.
@@ -405,7 +404,7 @@ When the build or the push fails, the exit status is 1, and the failure says wha
 
 ### A login for private repositories
 
-The build fetches the packages of `uv.lock` again, inside a container that has no login for GitHub. While the packages of Skein are private, give the build one with `--secret`. Its value is the text of a [netrc file](https://everything.curl.dev/usingcurl/netrc.html). Take it from a variable, so that no file holds the token:
+The build fetches the packages of `uv.lock` again, inside a container that has none of your logins. When `uv.lock` takes a package from a private git repository, give the build a login with `--secret`. Its value is the text of a [netrc file](https://everything.curl.dev/usingcurl/netrc.html). Take it from a variable, so that no file holds the token:
 
 ```console
 SKEIN_NETRC="machine github.com login x-access-token password $(gh auth token)" \
@@ -430,7 +429,7 @@ The Dockerfile needs BuildKit, which Docker has as its default since version 23,
 | | Tried |
 |---|---|
 | Docker 29.10.1 on macOS (arm64), packages from an index, with and without `--full` | the images were built, and the live test of `skein-executors-docker` passes with them |
-| The same Docker, packages from the private repositories, with and without `--full`, with `skein image build --secret id=netrc,env=<variable>` | the images were built. The live test passes with the one without `--full`, and a flow run by hand with the full one. The token is in no layer and not in the history of an image |
+| The same Docker, packages from git repositories that need a login, with `--secret id=netrc,env=<variable>`, with and without `--full` | the images were built. The live test passes with the one without `--full`, and a flow run by hand with the full one. The token is in no layer and not in the history of an image |
 | `--secret id=netrc,src=<file>` | only with a stand-in for the container command |
 | Podman | not yet. Its documentation names both forms of `--secret` |
 
@@ -517,7 +516,7 @@ failed   1 of 2 instances
 |---|---|
 | `type` | whether the package of the type is installed, and why the type refuses its options |
 | `store`, `project` | the values of `store` and `project`, also when `skein.toml` leaves them out |
-| `image` | whether the tag has the hash of the present `uv.lock`. The image itself is not opened. A tag that `skein image build` did not make says nothing, which is no error |
+| `image` | whether the tag has the hash of the present `uv.lock`. The image itself is not opened. For `project = "image"` also whether the tag is one of `--full`. A tag that `skein image build` did not make gets a note, not a fault |
 | `secrets` | the variables that the lines of all flows on this instance need and that are not defined there. An `OTHERWISE` counts for the instance it runs on. The executor is asked (`check_secrets`). No value is printed |
 
 `--env` names a file with variables, as for `skein run`. Without it, a key that is only in `.env` counts as missing.
@@ -546,7 +545,7 @@ skein trigger init --writer crontab gitlab-ci
 | `--print` | show each file with its content. Nothing is written |
 | `--force` | replace files that were edited, or that this command did not write |
 
-1. Asks the core for the files (`Skein.triggers`). When a flow cannot be read or a writer fails, the exit status is 2 and nothing is written: a flow would lose its schedule without a word.
+1. Asks the core for the files (`Skein.triggers`). When a flow cannot be read or a writer fails, the exit status is 2 and nothing is written: a flow would lose its schedule without a word. A `--writer` that is not installed is exit 2 too.
 2. Writes them, and `.skein-triggers.json`, which has the hash of each file. **Commit that file too.** With it the command knows its own files.
 3. Run it again after a change of a `START` line. It updates the files that it wrote before and touches no other. A file that was edited since, or that somebody else wrote, stops the command with exit status 2 before anything is written.
 4. A file that no `START` line asks for any more is named and stays. Remove it yourself: until then the platform goes on starting the flow.

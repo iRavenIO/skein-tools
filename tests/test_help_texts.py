@@ -1,4 +1,4 @@
-"""The help of these commands (D2, review point 12): every command says what it does, no word
+"""The help of these commands (review point 12): every command says what it does, no word
 for a value repeats the name of its option, and no text is left unfinished."""
 
 from __future__ import annotations

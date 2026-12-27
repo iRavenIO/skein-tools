@@ -1,4 +1,4 @@
-"""`skein add driver` knows every driver (D2.a): the packages of the repository Drivers when it
+"""`skein add driver` knows every driver: the packages of the repository Drivers when it
 lies beside this one, else the list of them in the test data."""
 
 from __future__ import annotations

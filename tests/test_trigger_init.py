@@ -1,4 +1,4 @@
-"""`skein trigger init` (T3.4, docs/commands.md · trigger init)."""
+"""`skein trigger init` (docs/commands.md · trigger init)."""
 
 from __future__ import annotations
 
@@ -304,10 +304,7 @@ def test_the_package_that_would_accept_a_line(
     monkeypatch.setattr("skein_tools.trigger.load_triggers", lambda: ({}, {}))
     assert main(["trigger", "init"]) == 1
     err = capsys.readouterr().err
-    assert (
-        'uv add "skein-drivers-gitlab @ git+https://github.com/iRavenIO/skein-drivers@main'
-        '#subdirectory=packages/gitlab"' in err
-    )
+    assert 'uv add "skein-drivers-gitlab"' in err
 
 
 def test_an_installed_package_is_not_named_again(
@@ -333,7 +330,7 @@ def test_an_unknown_writer(
 
     monkeypatch.setattr(Skein, "triggers", missing)
     assert main(["trigger", "init", "--writer", "gitlab-ci"]) == 2
-    assert 'uv add "skein-drivers-gitlab @ ' in capsys.readouterr().err
+    assert 'uv add "skein-drivers-gitlab"' in capsys.readouterr().err
 
 
 def test_a_writer_that_fails_or_a_flow_that_cannot_be_read_writes_nothing(

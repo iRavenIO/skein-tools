@@ -2,7 +2,7 @@ ok       added the service assistant
          It starts with a run that serves it, and stops with it.
 
 changed  skein.toml
-ran      uv add skein-drivers-local[ollama] @…
+ran      uv add 'skein-drivers-local[ollama]'
 
 flow     BACKGROUND:
            SERVE the model [assistant]

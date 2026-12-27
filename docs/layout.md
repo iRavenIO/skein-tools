@@ -10,14 +10,15 @@ skein-tools/
 │   ├── runner.py           # Runner: runs uv, git, docker and podman; FakeRunner for tests
 │   ├── project.py          # find the project; edit skein.toml, pyproject.toml, YAML, .env.example, .gitignore
 │   ├── shown.py            # what the commands say, through skein.look of the core
-│   ├── requirements.py     # build "name[extra] @ git+…@main#subdirectory=…"
-│   ├── templates/          # step.py, step_model.py, step_otherwise.py, test_step.py, test_step_otherwise.py, hello.skein, README.md, github.yml, gitlab.yml, Dockerfile, executor_docker.toml, store_s3.toml, tracing_otlp.toml, service.toml (string.Template)
+│   ├── requirements.py     # build "name[extra]>=version"; move old git addresses
+│   ├── templates/          # step.py, step_model.py, step_otherwise.py, test_step.py, test_step_otherwise.py, hello.skein, README.md, github.yml, gitlab.yml, Dockerfile, executor_docker.toml, store_s3.toml, tracing_otlp.toml, service.toml, model.yaml, Dockerfile.full (string.Template)
 │   ├── init.py             # command: init
 │   ├── make.py             # command: make (step)
-│   ├── add.py              # command: add (driver, steps)
+│   ├── add.py              # command: add (driver, steps, editor)
 │   ├── platform.py         # add executor, add store, add tracer
 │   ├── service.py          # add service
 │   ├── installing.py       # what every form of add does first
+│   ├── settings.py         # reads the settings of a driver and writes its file
 │   ├── upgrade.py          # command: upgrade
 │   ├── ci.py               # command: ci (init)
 │   ├── ci_flows.py         # the jobs that ci init writes
@@ -32,9 +33,9 @@ skein-tools/
 ```toml
 [project]
 name = "skein-tools"
-version = "0.7.0"
+version = "0.7.1"
 requires-python = ">=3.11"
-dependencies = ["skein-core>=0.11.0,<2", "tomlkit>=0.13", "PyYAML>=6"]
+dependencies = ["skein-core>=0.11.1,<2", "tomlkit>=0.13", "PyYAML>=6"]
 
 [project.entry-points."skein.commands"]
 init = "skein_tools.init:command"
@@ -47,10 +48,10 @@ doctor = "skein_tools.doctor:command"
 trigger = "skein_tools.trigger:command"
 
 [tool.uv.sources]
-skein = { git = "https://github.com/iRavenIO/Skein", branch = "main" }
+skein-core = { git = "https://github.com/iRavenIO/Skein", branch = "main" }
 ```
 
-As in skein-drivers and skein-steps: no source is a path outside the repository (`tests/test_install_sources.py`), and `uv.lock` holds public PyPI and the public iRavenIO repositories only (`tests/test_lock_file.py`). Copy both tests from `../Drivers/tests/`.
+The source is for the environment of this repository only; the released package asks for `skein-core` from PyPI. No source is a path outside the repository (`tests/test_install_sources.py`), and `uv.lock` holds public PyPI and the public iRavenIO repositories only (`tests/test_lock_file.py`).
 
 Tests:
 - Unit tests use `FakeRunner`, which records every command and returns scripted output (for `skein config --json`, a recorded answer of each driver), and a `tmp_path` project. They never call `uv` or `git`.

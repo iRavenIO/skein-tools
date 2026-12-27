@@ -13,7 +13,12 @@
 [2mran[0m      uv run skein migrate requires
          [2mnothing to do: the project has[0m
          [2mthe forms of today[0m
+[2mnote[0m     moves from a git address to
+         PyPI: skein-core,
+         skein-drivers-model,
+         skein-tools
 
+[1mchanged[0m  pyproject.toml
 [1mchanged[0m  uv.lock
 [2mran[0m      [2muv lock --upgrade-package…[0m
 [2mran[0m      [2muv sync[0m

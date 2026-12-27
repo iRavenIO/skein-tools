@@ -1,4 +1,5 @@
-"""`skein upgrade`: every Skein package of a project together (docs/commands.md)."""
+"""`skein upgrade`: every Skein package of a project together (docs/commands.md). A project that
+still takes them from git addresses is moved to their names on PyPI first."""
 
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ from skein.look import Cell
 
 from skein_tools import catalog, runner, shown
 from skein_tools.project import Changes, find_project
-from skein_tools.requirements import normalize, requirement, requirement_names
+from skein_tools.requirements import Moved, normalize, requirement, requirement_names, to_names
 from skein_tools.shown import NO_PROJECT, NO_UV, Refusal
 
 SYNC = ["uv", "sync"]
@@ -72,6 +73,31 @@ def _locked(path: Path) -> dict[str, Locked]:
             commit = str(source.get("git", "")).partition("#")[2][:8]
             found[name] = Locked(str(package.get("version", "")), commit)
     return found
+
+
+def _moves(files: list[Path]) -> dict[Path, Moved]:
+    """What each `pyproject.toml` becomes: the workspace's first, as its sources count for the
+    members too."""
+    found: dict[Path, Moved] = {}
+    gone: list[str] = []
+    for path in files:
+        if path.is_file():
+            found[path] = to_names(path.read_text(encoding="utf-8"), gone)
+            gone += found[path].moved
+    return found
+
+
+def _say_moves(moves: dict[Path, Moved], dry_run: bool) -> None:
+    moved = list(dict.fromkeys(name for one in moves.values() for name in one.moved))
+    pinned = list(dict.fromkeys(name for one in moves.values() for name in one.pinned))
+    if moved:
+        how = "would move" if dry_run else "moves"
+        shown.note(f"{how} from a git address to PyPI: {', '.join(moved)}")
+    if pinned:
+        shown.note(
+            f"keeps a git address with a tag or a commit: {', '.join(pinned)}; "
+            "remove it to take the package from PyPI"
+        )
 
 
 def _restore(path: Path, before: bytes | None) -> None:
@@ -132,22 +158,36 @@ def upgrade(dry_run: bool) -> int:
     ]
     before_it = [f"  {name}  {old.get(name, 'not in uv.lock')}" for name in names]
     shown.plain("\n".join(["before:", *before_it]))
+    moves = _moves(list(dict.fromkeys([lock.parent / "pyproject.toml", pyproject])))
     if dry_run:
+        _say_moves(moves, dry_run)
         _dry_run(names, old, [*commands, *MIGRATIONS])
         return 0
 
     before = lock.read_bytes() if lock.is_file() else None
+    edited = {path: one.text for path, one in moves.items() if one.text is not None}
+    kept = {path: path.read_bytes() for path in edited}
     changes = Changes(project)
+
+    def put_back() -> None:
+        _restore(lock, before)
+        for path, data in kept.items():
+            _restore(path, data)
+
     try:
+        for path, text in edited.items():
+            path.write_text(text, encoding="utf-8")
         for args in commands:
             ended = shown.run(args, project)
             changes.ran(args, ended.code)
             if ended.code != 0:
-                _restore(lock, before)
-                return _failed(args, ended)
-    except BaseException:  # also Ctrl-C: the lock file must not stay half upgraded
-        _restore(lock, before)
+                put_back()
+                return _failed(args, ended, bool(edited))
+    except BaseException:  # also Ctrl-C: the files must not stay half upgraded
+        put_back()
         raise
+    for path in edited:
+        changes.wrote(path, existed=True)
 
     new = _locked(lock)
     every = list(dict.fromkeys([*names, *new]))
@@ -163,6 +203,7 @@ def upgrade(dry_run: bool) -> int:
         for one in told:
             word = "failed" if one.left else "ran"
             shown.tell("", word, " ".join(one.args), *one.lines)
+    _say_moves(moves, dry_run)
     shown.plain("")
     shown.gap()
     shown.changes(changes)
@@ -266,8 +307,10 @@ def _migrate(project: Path, changes: Changes) -> list[Migrated]:
     return told
 
 
-def _failed(args: list[str], ended: runner.Completed) -> int:
+def _failed(args: list[str], ended: runner.Completed, moved: bool) -> int:
     why = "uv.lock was not changed: it is as it was before the command."
+    if moved:
+        why += " pyproject.toml is also as it was."
     do = shown.AGAIN
     if args == SYNC:
         do = "The installed packages may be changed; uv sync installs those of uv.lock."

@@ -1,4 +1,4 @@
-"""`skein add driver` (T1.5, docs/commands.md · add driver)."""
+"""`skein add driver` (docs/commands.md · add driver)."""
 
 from __future__ import annotations
 
@@ -12,7 +12,6 @@ from skein.cli import main
 from skein_tools.runner import Completed, FakeRunner
 from tests.answers import script_config
 
-GH = "git+https://github.com/iRavenIO/"
 SECRET = "SKEIN_DRIVERS__MODEL__API_KEY"
 FAKE_MODEL = """\
 [skein]
@@ -72,8 +71,7 @@ def test_replacing_a_fake_model_removes_the_contract_and_prints_the_old_use(
     assert drivers(project)["model"] == {"use": cls}
     text = (project / "skein.toml").read_text()
     assert "# The fake model." in text
-    model_req = f"skein-drivers-model[{provider}] @ {GH}skein-drivers@main"
-    assert fake_runner.commands[0] == ["uv", "add", f"{model_req}#subdirectory=packages/model"]
+    assert fake_runner.commands[0] == ["uv", "add", f"skein-drivers-model[{provider}]"]
     assert fake_runner.commands[-1] == ["uv", "run", "skein", "config", "drivers.model"]
     out = capsys.readouterr().out
     assert "drivers.model: use was fake:fixtures/model.yaml" in out
@@ -185,8 +183,7 @@ def test_a_fake_adds_the_contract(project: Path, fake_runner: FakeRunner) -> Non
         "use": "fake:fixtures/x.yaml",
         "contract": "skein_drivers_search:Search",
     }
-    search = f"skein-drivers-search @ {GH}skein-drivers@main#subdirectory=packages/search"
-    assert fake_runner.commands[0] == ["uv", "add", search]
+    assert fake_runner.commands[0] == ["uv", "add", "skein-drivers-search"]
 
 
 def test_a_full_class_path_writes_only_the_binding(
@@ -222,11 +219,6 @@ def test_a_failing_uv_add_is_exit_1_and_changes_nothing(
     assert main(["add", "driver", "model", "--use", "anthropic"]) == 1
     assert "no network" in capsys.readouterr().err
     assert (project / "skein.toml").read_text() == before
-
-
-def req(name: str) -> str:
-    package = name.partition("[")[0].removeprefix("skein-drivers-")
-    return f"{name} @ {GH}skein-drivers@main#subdirectory=packages/{package}"
 
 
 @pytest.mark.parametrize(
@@ -285,7 +277,7 @@ def test_the_new_drivers(
 ) -> None:
     script_config(fake_runner, binding, recorded)
     assert main(["add", "driver", binding, "--use", provider]) == 0
-    assert fake_runner.commands[0] == ["uv", "add", req(package)]
+    assert fake_runner.commands[0] == ["uv", "add", package]
     assert drivers(project)[binding] == {"use": use}
     text = (project / f"config/drivers/{binding}.yaml").read_text()
     assert yaml.safe_load(text) == settings
@@ -301,7 +293,7 @@ def test_a_profile_chooses_the_class_and_is_written(
     script_config(fake_runner, "model", "openai")
     args = ["add", "driver", "model", "--profile", "deepseek", "--model", "deepseek-chat"]
     assert main(args) == 0
-    assert fake_runner.commands[0] == ["uv", "add", req("skein-drivers-model[openai]")]
+    assert fake_runner.commands[0] == ["uv", "add", "skein-drivers-model[openai]"]
     assert drivers(project)["model"] == {"use": "skein_drivers_model.openai:OpenAIModel"}
     settings = {"model": "deepseek-chat", "profile": "deepseek"}
     assert yaml.safe_load(model_yaml(project).read_text()) == settings
@@ -341,7 +333,7 @@ def test_what_cannot_be_added_is_exit_2(
 def test_a_contract_alone_takes_a_fake_or_a_class_of_the_project(
     project: Path, fake_runner: FakeRunner, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    package = req("skein-drivers-sql")
+    package = "skein-drivers-sql"
     assert main(["add", "driver", "sql", "--use", "drivers.memory:Memory"]) == 0
     assert drivers(project)["sql"] == {"use": "drivers.memory:Memory"}
     assert fake_runner.calls == []

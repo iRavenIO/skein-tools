@@ -1,4 +1,4 @@
-"""`skein add executor`, `skein add store` and `skein add tracer` (T3.3, docs/commands.md)."""
+"""`skein add executor`, `skein add store` and `skein add tracer` (docs/commands.md)."""
 
 from __future__ import annotations
 
@@ -20,10 +20,9 @@ from skein_tools import catalog
 from skein_tools.runner import Completed, FakeRunner
 from tests.answers import script_config
 
-PLATFORM = "git+https://github.com/iRavenIO/skein-platform@main#subdirectory=packages/"
-DOCKER = ["uv", "add", f"skein-executors-docker @ {PLATFORM}executors-docker"]
-S3 = ["uv", "add", f"skein-stores-s3 @ {PLATFORM}stores-s3"]
-OTLP = ["uv", "add", f"skein-tracing-otlp @ {PLATFORM}tracing-otlp"]
+DOCKER = ["uv", "add", "skein-executors-docker"]
+S3 = ["uv", "add", "skein-stores-s3"]
+OTLP = ["uv", "add", "skein-tracing-otlp"]
 HEADERS = "SKEIN_SERVICES__TRACING__HEADERS"
 KEY = "SKEIN_DRIVERS__STORAGE__ACCESS_KEY_ID"
 

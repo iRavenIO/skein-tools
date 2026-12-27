@@ -6,7 +6,7 @@ warning  cannot read the settings of drivers.model: skein.toml: use =
 ok       model is bound to skein_drivers_model.anthropic:AnthropicModel
 
 changed  skein.toml
-ran      uv add skein-drivers-model[anthropic] @…
+ran      uv add 'skein-drivers-model[anthropic]'
 
 flow     WITH the model driver [model]
          It stands under a step line.

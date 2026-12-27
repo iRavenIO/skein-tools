@@ -1,7 +1,7 @@
 ok       the project uses skein-steps-ai
 
 changed  skein.toml
-ran      uv add skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/ai
+ran      uv add skein-steps-ai
 
 missing  a driver for files
          uv run skein add driver files --use local

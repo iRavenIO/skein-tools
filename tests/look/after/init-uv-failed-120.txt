@@ -12,12 +12,7 @@ new      .env.example
 ran      uv init --bare --python 3.12 --no-workspace
 failed
 
-uv add 'skein-core @ git+https://github.com/iRavenIO/Skein@main' \
-  'skein-steps-data @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/data' \
-  'skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/ai' \
-  'skein-drivers-files @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/files' \
-  'skein-drivers-search @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/search' \
-  'skein-drivers-model @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/model'
+uv add 'skein-core>=0.11.1' skein-steps-data skein-steps-ai skein-drivers-files skein-drivers-search skein-drivers-model
 
 failed   uv add failed (exit 2)
          Correct it, remove skein.toml, then run skein init again. It keeps the

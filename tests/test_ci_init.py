@@ -1,4 +1,4 @@
-"""`skein ci init` (T2.2, docs/commands.md · ci init). No test runs a workflow: the YAML is
+"""`skein ci init` (docs/commands.md · ci init). No test runs a workflow: the YAML is
 parsed, and its shell lines run in bash with a stand-in for uv."""
 
 from __future__ import annotations

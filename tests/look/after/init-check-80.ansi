@@ -8,8 +8,8 @@
 [2mnew[0m      README.md
 [2mnew[0m      .env.example
 [2mran[0m      [2muv init --bare --python 3.12 --no-workspace[0m
-[2mran[0m      [2muv add skein-core @ git+https://github.com/iRavenIO/Skein@main[0m
-[2mran[0m      [2muv add --dev skein-tools @ git+https://github.com/iRavenIO/skein-tools…[0m
+[2mran[0m      [2muv add 'skein-core>=0.11.1'[0m
+[2mran[0m      [2muv add --dev 'skein-tools>=0.7.1' pytest[0m
 
 [31mfailed[0m   skein check
          flows/hello.skein:4:3: no THEN step matches 'hello is said to

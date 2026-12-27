@@ -14,7 +14,7 @@ ok       model is bound to
          AnthropicModel
 
 changed  skein.toml
-ran      uv add skein-drivers-model[ant…
+ran      uv add 'skein-drivers-model[an…
 
 flow     WITH the model driver [model]
          It stands under a step line.

@@ -2,7 +2,7 @@
 
 [1mchanged[0m  skein.toml
 [2mnew[0m      .env.example
-[2mran[0m      [2muv add skein-tracing-otlp @ git+https://github.com/iRavenIO/skein-plat…[0m
+[2mran[0m      [2muv add skein-tracing-otlp[0m
 
 [2mnote[0m     when the receiver wants a key, set it in .env, as name=value:
          SKEIN_SERVICES__TRACING__HEADERS

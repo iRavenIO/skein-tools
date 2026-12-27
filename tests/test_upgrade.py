@@ -1,4 +1,4 @@
-"""`skein upgrade` (T2.1, docs/commands.md · upgrade)."""
+"""`skein upgrade` (docs/commands.md · upgrade)."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from skein.cli import main
 
+from skein_tools.catalog import VERSIONS
 from skein_tools.runner import Completed, FakeRunner
 
 GH = "git+https://github.com/iRavenIO/"
@@ -226,6 +227,40 @@ def test_a_migration_that_breaks_shows_its_message(
     uv.answer(WITH, Completed(4, "", "Traceback: broken"))
     assert main(["upgrade"]) == 1
     assert "Traceback: broken" in capsys.readouterr().out
+
+
+def test_git_addresses_move_to_the_names_on_pypi(
+    project: Path, uv: LockingRunner, capsys: pytest.CaptureFixture[str]
+) -> None:
+    index = 'source = { registry = "https://pypi.org/simple" }\n\n'
+    uv.text = "version = 1\n\n" + "".join(
+        f'[[package]]\nname = "{name}"\nversion = "0.11.0"\n{index}' for name in NAMES
+    )
+    assert main(["upgrade"]) == 0
+    text = (project / "pyproject.toml").read_text()
+    assert "git+" not in text and '"skein_steps.data"' in text
+    assert f'"skein-core>={VERSIONS["skein-core"]}"' in text
+    out = capsys.readouterr().out
+    assert "moves from a git address to PyPI: skein-core, skein-steps-data, skein-tools" in out
+    assert "~ pyproject.toml" in out
+    assert f"skein-core  {OLD[:8]} -> no commit  0.5.8 -> 0.11.0" in out
+
+
+def test_a_move_that_uv_refuses_changes_nothing(
+    project: Path, uv: LockingRunner, capsys: pytest.CaptureFixture[str]
+) -> None:
+    uv.answer(LOCK, Completed(1, "", "error: no version of skein-core"))
+    assert main(["upgrade"]) == 2
+    assert (project / "pyproject.toml").read_text() == PYPROJECT
+    assert "pyproject.toml is also as it was" in capsys.readouterr().err
+
+
+def test_dry_run_names_the_move_and_writes_nothing(
+    project: Path, uv: LockingRunner, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["upgrade", "--dry-run"]) == 0
+    assert (project / "pyproject.toml").read_text() == PYPROJECT
+    assert "would move from a git address to PyPI: skein-core" in capsys.readouterr().out
 
 
 def test_dry_run_names_the_migrations(

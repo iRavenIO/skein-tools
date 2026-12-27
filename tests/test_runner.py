@@ -1,4 +1,4 @@
-"""The runner (T1.2)."""
+"""The runner."""
 
 from __future__ import annotations
 

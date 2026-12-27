@@ -3,7 +3,7 @@
 [1mchanged[0m  skein.toml
 [2mnew[0m      config/drivers/storage.yaml
 [2mnew[0m      .env.example
-[2mran[0m      [2muv add skein-stores-s3 @ git+https://github.com/iRavenIO/skein-platform@main#subdirectory=packages/stores-s3[0m
+[2mran[0m      [2muv add skein-stores-s3[0m
 
 [1mmissing[0m  SKEIN_DRIVERS__STORAGE__ACCESS_KEY_ID
          [2mset it in .env, or:[0m

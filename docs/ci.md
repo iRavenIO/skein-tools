@@ -31,7 +31,7 @@ On GitLab the jobs have no `stage`, so they are in the stage `test`. If your `.g
 | Project | What goes from job to job |
 |---|---|
 | With `[store] url` for a remote store | Nothing. The jobs get the secrets of the store. |
-| Without it | The whole `.runs` folder, hidden files included, and `logs/`, as one file `skein-state.tar`. Also after a failed job. |
+| Without it | The whole `.runs` folder, hidden files included, and `logs/`, as one tar file: `skein-state.tar` on GitHub, `.skein-state/<job>.tar` on GitLab. Also after a failed job. |
 
 - The artifacts can hold the data of the run. In a public repository, anyone who is signed in can download them.
 
@@ -48,7 +48,7 @@ Records of `ONCE … {value}` and `{last.…}` must outlive a pipeline. That nee
 
 - On GitHub, "Re-run failed jobs" also runs the jobs behind the failed one, and `<flow>-end`.
 - On GitLab, run `<flow>-end` again by hand after a repeated job. It does not start again by itself.
-- `skein rerun` also works with a folder store: unpack `skein-state.tar` of the failed job into the project first.
+- `skein rerun` also works with a folder store: unpack the tar file of the failed job into the project first.
 
 ## What you set
 

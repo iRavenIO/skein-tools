@@ -2,17 +2,25 @@
 
 from __future__ import annotations
 
+import re
 from importlib.metadata import entry_points
 from pathlib import Path
 
 import pytest
 
+from skein_tools.requirements import requirement
 from tests.look.capture import Answer, read
 from tests.look.cases import CASES, COMMANDS
 from tests.look.compare import RULES, named, rows
 from tests.look.save import answers
 
 BEFORE = Path(__file__).parent / "before"
+# A requirement as the commands wrote it before the packages were on PyPI.
+ADDRESS = re.compile(
+    r"(skein-[a-z0-9-]+)(?:\[([a-z]+)\])? @ git\+https://github\.com/iRavenIO/[^\s\"'…]+"
+)
+# A word of a command that the list of what ran puts in quotes now.
+QUOTED = re.compile(r"(?<!['\w.-])[\w.-]+(?:>=[\w.]+|\[[a-z]+\])(?![\w'])")
 # The core writes the help of a command.
 OURS = [case.name for case in CASES if "--help" not in case.arguments]
 
@@ -26,6 +34,9 @@ def before(name: str) -> Answer:
     """With the package of the core under its new name where a command names it (`core`)."""
     text = (BEFORE / f"{name}.txt").read_text(encoding="utf-8")
     text = text.replace("skein @ git+", "skein-core @ git+")
+    text = ADDRESS.sub(lambda found: requirement(found[1], (found[2] or "").split()), text)
+    text = text.replace("(name @ git+..., name>=1)", "(name, name>=1)")
+    text = re.sub(r"(?m)^(ran: uv .*)$", lambda found: QUOTED.sub(r"'\g<0>'", found[1]), text)
     return read(text.replace("--upgrade-package skein ", "--upgrade-package skein-core "))
 
 

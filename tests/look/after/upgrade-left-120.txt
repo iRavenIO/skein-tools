@@ -9,7 +9,10 @@ ran      uv run skein migrate with
          changed flows/daily.skein: lines 5, 9
 failed   uv run skein migrate requires
          flows/daily.skein:9: the tag [gpu fast] is no word; change it by hand
+note     moves from a git address to PyPI: skein-core,
+         skein-drivers-model, skein-tools
 
+changed  pyproject.toml
 changed  uv.lock
 ran      uv lock --upgrade-package skein-core --upgrade-package skein-drivers-model --upgrade-package skein-tools
 ran      uv sync

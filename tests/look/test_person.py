@@ -23,7 +23,7 @@ SEEN = {
     "init": (
         r"ok       made the project demo",
         r"new      skein\.toml",
-        r"ran      uv add skein-core @ git\+.*…",
+        r"ran      uv add .skein-core>=0\.11\.1.*",
         r"ok       skein check: no problems",
         r"next     cd demo",
         r"         uv run skein run flows/hello\.skein --input name=Mira",
@@ -66,8 +66,7 @@ SEEN = {
     "add-driver-contract": (
         r"failed   .*",
         r"next     the contract:",
-        r"uv add \\",
-        r'  "skein-drivers-sql @ [^ ]+"',
+        r'.*uv add "skein-drivers-sql"',
     ),
     "add-driver-uv-failed": (r"uv       error: .*", r"failed   uv add failed .*"),
     "add-driver-unknown": (

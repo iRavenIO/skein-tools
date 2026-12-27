@@ -255,6 +255,20 @@ def _started(one: Difference, before: Answer, now: Answer) -> bool:
     )
 
 
+def _moved(one: Difference, before: Answer, now: Answer) -> bool:
+    """`skein upgrade` moves a project from git addresses to PyPI, and says so."""
+    if "from a git address to PyPI: " not in now.out:
+        return False
+    also = " pyproject.toml is also as it was."
+    if one.sign == "-":
+        return any(line == one.text + also for line in now.err.splitlines())
+    return (
+        "from a git address to PyPI: " in one.text
+        or one.text == "~ pyproject.toml"
+        or (one.stream == "err" and one.text.endswith(also))
+    )
+
+
 RULES: dict[str, Callable[[Difference, Answer, Answer], bool]] = {
     "failure": _failure,
     "copied": _copied,
@@ -272,6 +286,7 @@ RULES: dict[str, Callable[[Difference, Answer, Answer], bool]] = {
     "env": _setting,
     "started": _started,
     "forecast": _forecast,
+    "moved": _moved,
 }
 
 

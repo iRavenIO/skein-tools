@@ -3,7 +3,7 @@ ok       added the service assistant
          serves it, and stops with it.
 
 changed  skein.toml
-ran      uv add skein-drivers-local[oll…
+ran      uv add 'skein-drivers-local[ol…
 
 flow     BACKGROUND:
            SERVE the model [assistant]

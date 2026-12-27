@@ -2,7 +2,7 @@ ok       added the tracer otlp
 
 changed  skein.toml
 new      .env.example
-ran      uv add skein-tracing-otlp @…
+ran      uv add skein-tracing-otlp
 
 note     when the receiver wants a key,
          set it in .env, as name=value:

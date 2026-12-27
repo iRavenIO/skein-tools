@@ -23,7 +23,7 @@ The module of the package `skein-tools`. The core finds its commands through the
 | File | What it does |
 |---|---|
 | [catalog.py](catalog.py) | The packages the commands know: name, repository, class, extra |
-| [requirements.py](requirements.py) | Writes and reads requirement strings such as `skein-steps-ai @ git+https://…` |
+| [requirements.py](requirements.py) | Writes and reads requirement strings such as `skein-drivers-model[openai]`, and moves a project from git addresses to the names |
 | [project.py](project.py) | Finds the project and edits `skein.toml`, YAML, `.env.example` and `.gitignore` without losing comments |
 | [settings.py](settings.py) | Asks the core for the settings of a driver and writes those that need a value |
 | [installing.py](installing.py) | Finds the project and `uv`, and runs `uv add`, for every form of `skein add` |
@@ -34,7 +34,7 @@ The module of the package `skein-tools`. The core finds its commands through the
 ## Use
 
 ```console
-uv run skein init demo
+skein init demo
 cd demo
 uv run skein run flows/hello.skein --input name=Mira
 ```

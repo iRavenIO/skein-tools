@@ -11,8 +11,8 @@
 [2mnew[0m      config/drivers/search.yaml
 [2mnew[0m      config/drivers/model.yaml
 [2mran[0m      [2muv init --bare --python 3.12 --no-workspace[0m
-[2mran[0m      [2muv add skein-core @ git+https://github.com/iRavenIO/Skein@main skein-steps-ai @…[0m
-[2mran[0m      [2muv add --dev skein-tools @ git+https://github.com/iRavenIO/skein-tools@main pytest[0m
+[2mran[0m      [2muv add 'skein-core>=0.11.1' skein-steps-ai skein-drivers-files skein-drivers-search…[0m
+[2mran[0m      [2muv add --dev 'skein-tools>=0.7.1' pytest[0m
 
 [32mok[0m       skein check: no problems
 

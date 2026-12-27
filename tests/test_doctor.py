@@ -1,4 +1,4 @@
-"""`skein doctor` (T3.3, docs/commands.md · doctor). No container command is run."""
+"""`skein doctor` (docs/commands.md · doctor). No container command is run."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Project files are edited, not rewritten (T1.2)."""
+"""Project files are edited, not rewritten."""
 
 from __future__ import annotations
 
@@ -160,3 +160,9 @@ def test_set_yaml_key_replaces_in_place_or_adds(tmp_path: Path) -> None:
     assert path.read_text().endswith("max_tokens: 10  # kept\n# Seconds.\ntimeout_s: 5\n")
     assert set_yaml_key(path, "model_name", "x") is True  # not confused with model
     assert yaml.safe_load(path.read_text())["model"] == "m1"
+
+
+def test_a_command_in_the_list_can_be_copied_into_a_shell(tmp_path: Path) -> None:
+    changes = Changes(tmp_path)
+    changes.ran(["uv", "add", "skein-core>=1", "skein-drivers-model[openai]"])
+    assert changes.lines() == ["ran: uv add 'skein-core>=1' 'skein-drivers-model[openai]'"]

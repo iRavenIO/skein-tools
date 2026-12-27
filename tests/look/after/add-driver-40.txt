@@ -7,7 +7,7 @@ ok       model is bound to
 changed  skein.toml
 new      config/drivers/model.yaml
 new      .env.example
-ran      uv add skein-drivers-model[ant…
+ran      uv add 'skein-drivers-model[an…
 
 missing  SKEIN_DRIVERS__MODEL__API_KEY
          set it in .env, or:

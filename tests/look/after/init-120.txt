@@ -11,8 +11,8 @@ new      .env.example
 new      config/drivers/files.yaml
 new      config/drivers/search.yaml
 ran      uv init --bare --python 3.12 --no-workspace
-ran      uv add skein-core @ git+https://github.com/iRavenIO/Skein@main skein-steps-data @…
-ran      uv add --dev skein-tools @ git+https://github.com/iRavenIO/skein-tools@main pytest
+ran      uv add 'skein-core>=0.11.1' skein-steps-data skein-steps-ai skein-drivers-files skein-drivers-search…
+ran      uv add --dev 'skein-tools>=0.7.1' pytest
 
 ok       skein check: no problems
 

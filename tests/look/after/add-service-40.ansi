@@ -3,7 +3,7 @@
          [2mserves it, and stops with it.[0m
 
 [1mchanged[0m  skein.toml
-[2mran[0m      [2muv add skein-drivers-local[oll…[0m
+[2mran[0m      [2muv add 'skein-drivers-local[ol…[0m
 
 [2mflow[0m     BACKGROUND:
            SERVE the model [assistant]

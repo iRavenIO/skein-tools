@@ -1,4 +1,4 @@
-"""Every `skein` command in README.md and docs/commands.md is one the commands accept (T1.7)."""
+"""Every `skein` command in README.md and docs/commands.md is one the commands accept."""
 
 from __future__ import annotations
 
@@ -33,7 +33,9 @@ LINES = commands(ROOT / "README.md") + commands(ROOT / "docs/commands.md")
 
 
 def test_the_docs_have_commands() -> None:
-    assert len(commands(ROOT / "README.md")) == 15
+    assert commands(ROOT / "README.md") == ["skein init demo"]
+    table = re.findall(r"^\| \[`(skein [^`]+)`\]", (ROOT / "README.md").read_text(), re.M)
+    assert len(table) == 14
 
 
 @pytest.mark.parametrize("line", LINES)

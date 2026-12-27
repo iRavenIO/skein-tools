@@ -2,7 +2,7 @@ ok       files is bound to skein_drivers_files:LocalFiles
 
 changed  skein.toml
 new      config/drivers/files.yaml
-ran      uv add skein-drivers-files @ git+https://github.com/iRavenIO/skein-dri…
+ran      uv add skein-drivers-files
 
 note     drivers.files has no setting model; --model is not written
 

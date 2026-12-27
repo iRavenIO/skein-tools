@@ -1,4 +1,4 @@
-"""The drivers of development tools and their step packages (T3.5, docs/commands.md · add driver
+"""The drivers of development tools and their step packages (docs/commands.md · add driver
 and add steps). The settings come from the installed packages, not from a recording."""
 
 from __future__ import annotations
@@ -19,7 +19,6 @@ from skein_tools.runner import Completed, FakeRunner
 from tests.answers import installed_config
 from tests.test_add_steps import CATALOG, installed_catalog
 
-GH = "git+https://github.com/iRavenIO/"
 # binding -> its class, the settings that need a value, the secrets
 WAVE = {
     "http": ("HttpApi", {"base_url"}, {"TOKEN", "CLIENT_KEY"}),
@@ -59,11 +58,7 @@ def test_a_driver_with_every_setting_named(
     settings = answer(shop, fake_runner, binding)
     assert main(["add", "driver", binding]) == 0  # it has one provider, so --use is not needed
     package = f"skein-drivers-{binding}"
-    assert fake_runner.commands[0] == [
-        "uv",
-        "add",
-        f"{package} @ {GH}skein-drivers@main#subdirectory=packages/{binding}",
-    ]
+    assert fake_runner.commands[0] == ["uv", "add", package]
     data = tomllib.loads((shop / "skein.toml").read_text())
     assert data["drivers"] == {binding: {"use": f"skein_drivers_{binding}:{name}"}}
     assert not Skein(shop).problems
@@ -157,11 +152,7 @@ def test_a_step_package(
     if installed:
         fake_runner.answer(CATALOG, installed_catalog(shop, package))
     assert main(["add", "steps", key]) == 0
-    assert fake_runner.commands[0] == [
-        "uv",
-        "add",
-        f"{package} @ {GH}skein-steps@main#subdirectory=packages/{key}",
-    ]
+    assert fake_runner.commands[0] == ["uv", "add", package]
     assert tomllib.loads((shop / "skein.toml").read_text())["use"]["steps"] == ["steps/", package]
     out = capsys.readouterr().out
     provider = catalog.default_driver(key).provider

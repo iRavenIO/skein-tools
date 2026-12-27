@@ -1,4 +1,4 @@
-"""The review of D2: the address of every package, the provider of forecast, and what `add driver`
+"""The review of D2: the folder of every package, the provider of forecast, and what `add driver`
 says is missing, with the real answers of the core."""
 
 from __future__ import annotations
@@ -11,7 +11,6 @@ import pytest
 from skein.cli import main
 
 from skein_tools import catalog, runner
-from skein_tools.requirements import requirement
 from skein_tools.runner import Completed, FakeRunner
 from tests.look.picture import plain
 from tests.test_shown import Person
@@ -27,7 +26,7 @@ def folders(repository: str, listed: str) -> set[str]:
     return set((ANSWERS / listed).read_text(encoding="utf-8").split())
 
 
-def test_the_address_of_every_package_names_its_folder() -> None:
+def test_every_package_of_the_catalog_has_its_folder() -> None:
     drivers = {one.package for one in catalog.DRIVERS}
     drivers |= {*catalog.CONTRACT_ONLY.values(), catalog.SERVICE_PACKAGE}
     for packages, repository, listed in (
@@ -35,7 +34,7 @@ def test_the_address_of_every_package_names_its_folder() -> None:
         ({one.package for one in catalog.STEP_PACKAGES}, "Steps", "step_packages.txt"),
     ):
         real = folders(repository, listed)
-        found = {one: requirement(one).partition("#subdirectory=packages/")[2] for one in packages}
+        found = {one: catalog.folder_of(one) for one in packages}
         assert {one: folder for one, folder in found.items() if folder not in real} == {}
 
 

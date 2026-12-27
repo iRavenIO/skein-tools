@@ -9,7 +9,10 @@ ran      uv run skein migrate with
          changed flows/daily.skein: lines 5, 9
 ran      uv run skein migrate requires
          nothing to do: the project has the forms of today
+note     moves from a git address to PyPI: skein-core,
+         skein-drivers-model, skein-tools
 
+changed  pyproject.toml
 changed  uv.lock
 ran      uv lock --upgrade-package skein-core --upgrade-package skein-drivers-model --upgrade-package skein-tools
 ran      uv sync

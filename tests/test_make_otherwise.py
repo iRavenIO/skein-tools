@@ -1,4 +1,4 @@
-"""`skein make step --otherwise` (T4.2, docs/commands.md · make step).
+"""`skein make step --otherwise` (docs/commands.md · make step).
 
 The line `OTHERWISE` is in Core 0.10.0. The tests that write the files use a stand-in for what an
 older core does not have: `@then`, which has the same fields, and a small `run_step`.

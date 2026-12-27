@@ -9,3 +9,4 @@ uv lock --upgrade-package skein-core --upgrade-package skein-drivers-model \
 failed   uv lock failed (exit 2)
          Correct it, then run the command again.
          uv.lock was not changed: it is as it was before the command.
+         pyproject.toml is also as it was.

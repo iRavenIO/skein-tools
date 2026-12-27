@@ -7,7 +7,7 @@
 [1mchanged[0m  skein.toml
 [2mnew[0m      config/drivers/model.yaml
 [2mnew[0m      .env.example
-[2mran[0m      [2muv add skein-drivers-model[ant…[0m
+[2mran[0m      [2muv add 'skein-drivers-model[an…[0m
 
 [1mmissing[0m  SKEIN_DRIVERS__MODEL__API_KEY
          [2mset it in .env, or:[0m

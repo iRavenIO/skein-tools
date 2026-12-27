@@ -1,4 +1,4 @@
-"""`skein image build` (T3.2, docs/commands.md · image build). No test builds an image: a fake
+"""`skein image build` (docs/commands.md · image build). No test builds an image: a fake
 records what the container command is asked."""
 
 from __future__ import annotations

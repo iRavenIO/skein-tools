@@ -2,7 +2,7 @@
 
 ```console
 uv run pytest -q              # no network
-uv run pytest -m live -q      # makes a real project with uv from GitHub; needs the network, no key
+uv run pytest -m live -q      # makes a real project with uv from PyPI; needs the network, no key
 ```
 
 | File | What it tests |
@@ -17,11 +17,11 @@ uv run pytest -m live -q      # makes a real project with uv from GitHub; needs 
 | `test_shown.py` | How a command says something, without a terminal and to a person |
 | `test_commands_load.py` | The core finds the commands |
 | `test_readme.py` | The commands in the root README exist |
-| `test_install_sources.py`, `test_lock_file.py` | Packages come from GitHub `main` and public PyPI, never from a folder |
+| `test_install_sources.py`, `test_lock_file.py` | The environment of this repository takes packages from public PyPI and public repositories, never from a folder |
 | `test_live.py` | A real project, start to end |
 | `conftest.py` | The fake runner and a project in a temporary folder |
 | `golden/` | The Dockerfiles that `skein image build` must write |
-| [`look/`](look/README.md) | What each command writes in each of its states, before the new design and today |
+| [`look/`](look/README.md) | What each command writes in each of its states, when it was first recorded and today |
 | `answers/` | Recorded output of `skein config --json`, one file per older driver; for the others a function asks the installed package |
 
 The commands run through `skein.cli.main([...])`, as a user runs them. A fake takes the place of `uv`, `git`, `docker` and `podman` and records what was asked. Not tested: the CI files on GitHub or GitLab, and a real build of an image.

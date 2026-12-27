@@ -267,7 +267,7 @@ def changes(made: Changes, *, failed: bool = False) -> None:
         # `skein check` has a row of its own, with what it said.
         if args in made.told or (args == CHECK and not failed):
             continue
-        text = shlex.join(args) if failed else screen.fit(" ".join(args), WORD)
+        text = shlex.join(args) if failed else screen.fit(shlex.join(args), WORD)
         _beside(screen, "failed" if broke else "ran", text, None if failed or broke else "dim")
 
 

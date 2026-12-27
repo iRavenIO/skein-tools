@@ -1,4 +1,4 @@
-"""`skein add steps` (T1.6, docs/commands.md · add steps)."""
+"""`skein add steps` (docs/commands.md · add steps)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from skein.cli import main
 
 from skein_tools.runner import Completed, FakeRunner
 
-AI = "skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/ai"
+AI = "skein-steps-ai"
 FILES_ONLY = """\
 [skein]
 flows = "flows/"

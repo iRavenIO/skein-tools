@@ -3,7 +3,7 @@ ok       files is bound to
 
 changed  skein.toml
 new      config/drivers/files.yaml
-ran      uv add skein-drivers-files @…
+ran      uv add skein-drivers-files
 
 note     drivers.files has no setting
          model; --model is not written

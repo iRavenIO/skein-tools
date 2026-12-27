@@ -14,3 +14,5 @@ uv lock --upgrade-package skein-core \
          command again.
          [2muv.lock was not changed: it is[0m
          [2mas it was before the command.[0m
+         [2mpyproject.toml is also as[0m
+         [2mit was.[0m

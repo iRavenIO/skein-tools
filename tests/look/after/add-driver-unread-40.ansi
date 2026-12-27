@@ -14,7 +14,7 @@ uv run skein config drivers.model
          AnthropicModel
 
 [1mchanged[0m  skein.toml
-[2mran[0m      [2muv add skein-drivers-model[ant…[0m
+[2mran[0m      [2muv add 'skein-drivers-model[an…[0m
 
 [2mflow[0m     WITH the model driver [model]
          [2mIt stands under a step line.[0m

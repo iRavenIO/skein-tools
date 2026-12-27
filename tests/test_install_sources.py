@@ -1,4 +1,5 @@
-"""skein-tools installs from GitHub: no source may point outside this repository."""
+"""The sources of this repository's own environment point at public repositories of iRavenIO,
+never outside the repository."""
 
 from __future__ import annotations
 

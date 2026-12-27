@@ -1,4 +1,4 @@
-"""`skein add editor` (LS7, docs/commands.md · add editor)."""
+"""`skein add editor` (docs/commands.md · add editor)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from skein.cli import main
 
 from skein_tools.runner import Completed, FakeRunner
 
-EDITOR = "skein-editor @ git+https://github.com/iRavenIO/skein-editor@main"
+EDITOR = "skein-editor"
 ADD = ["uv", "add", "--dev", EDITOR]
 
 

@@ -3,7 +3,7 @@ ok       added the store s3
 changed  skein.toml
 new      config/drivers/storage.yaml
 new      .env.example
-ran      uv add skein-stores-s3 @…
+ran      uv add skein-stores-s3
 
 missing  SKEIN_DRIVERS__STORAGE__ACCESS_KEY_ID
          set it in .env, or:

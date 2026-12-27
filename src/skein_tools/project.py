@@ -5,6 +5,7 @@ idempotent and says whether it changed the file."""
 from __future__ import annotations
 
 import re
+import shlex
 import tomllib
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
@@ -303,7 +304,7 @@ class Changes:
 
     def lines(self) -> list[str]:
         out = [f"{mark} {path}" for path, mark in self.shown()]
-        out.extend(f"ran: {' '.join(args)}" for args in self.commands)
+        out.extend(f"ran: {shlex.join(args)}" for args in self.commands)
         return out
 
     def __bool__(self) -> bool:

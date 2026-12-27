@@ -5,7 +5,4 @@ changed  skein.toml
 missing  the contract is
          in skein-drivers-sql
 
-next
-
-uv add \
-  "skein-drivers-sql @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/sql"
+next     uv add "skein-drivers-sql"

@@ -1,4 +1,4 @@
-"""Live: `skein init` with the real `uv` against GitHub, then the project runs
+"""Live: `skein init` with the real `uv` against PyPI, then the project runs
 (docs/layout.md · Tests). Needs the network, not a key. Run: uv run pytest -m live -q"""
 
 from __future__ import annotations

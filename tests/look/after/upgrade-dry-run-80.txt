@@ -1,3 +1,6 @@
+note     would move from a git address to PyPI: skein-core,
+         skein-drivers-model, skein-tools
+
 ok       this is a dry run: nothing is changed
 
 package              version  commit

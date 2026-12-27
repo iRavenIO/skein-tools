@@ -1,4 +1,4 @@
-"""The commands of skein-tools are added to `skein` (T1.1)."""
+"""The commands of skein-tools are added to `skein`."""
 
 from __future__ import annotations
 

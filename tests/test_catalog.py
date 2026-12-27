@@ -1,4 +1,4 @@
-"""The catalog against the installed packages (T1.2, docs/catalog.md)."""
+"""The catalog against the installed packages (docs/catalog.md)."""
 
 from __future__ import annotations
 

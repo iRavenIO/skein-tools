@@ -1,4 +1,4 @@
-"""The step of `skein make step --otherwise` on the core itself, without a stand-in (TR4). The
+"""The step of `skein make step --otherwise` on the core itself, without a stand-in. The
 other tests of the command are in `test_make_otherwise.py`."""
 
 from __future__ import annotations

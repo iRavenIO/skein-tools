@@ -9,8 +9,8 @@ new      README.md
 new      .env.example
 new      config/drivers/model.yaml
 ran      uv init --bare --python 3.12 --no-workspace
-ran      uv add skein-core @ git+https://github.com/iRavenIO/Skein@main skein-drivers-model[openai] @…
-ran      uv add --dev skein-tools @ git+https://github.com/iRavenIO/skein-tools@main pytest
+ran      uv add 'skein-core>=0.11.1' 'skein-drivers-model[openai]'
+ran      uv add --dev 'skein-tools>=0.7.1' pytest
 
 ok       skein check: no problems
 

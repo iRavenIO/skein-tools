@@ -2,7 +2,7 @@
          [2mIt starts with a run that serves it, and stops with it.[0m
 
 [1mchanged[0m  skein.toml
-[2mran[0m      [2muv add skein-drivers-local[ollama] @…[0m
+[2mran[0m      [2muv add 'skein-drivers-local[ollama]'[0m
 
 [2mflow[0m     BACKGROUND:
            SERVE the model [assistant]

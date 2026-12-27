@@ -14,7 +14,12 @@
          [2mflows/daily.skein:9: the tag[0m
          [2m[gpu fast] is no word; change[0m
          [2mit by hand[0m
+[2mnote[0m     moves from a git address to
+         PyPI: skein-core,
+         skein-drivers-model,
+         skein-tools
 
+[1mchanged[0m  pyproject.toml
 [1mchanged[0m  uv.lock
 [2mran[0m      [2muv lock --upgrade-package…[0m
 [2mran[0m      [2muv sync[0m

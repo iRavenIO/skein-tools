@@ -1,4 +1,4 @@
-"""`skein make step` (T1.3, docs/commands.md · make step)."""
+"""`skein make step` (docs/commands.md · make step)."""
 
 from __future__ import annotations
 

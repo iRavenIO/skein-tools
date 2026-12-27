@@ -1,4 +1,4 @@
-"""A new project stands alone, also inside another Python project (D2.b): nothing outside its
+"""A new project stands alone, also inside another Python project: nothing outside its
 folder changes. `uv init` and `uv lock` run for real; they need no network here."""
 
 from __future__ import annotations

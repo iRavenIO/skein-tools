@@ -1,4 +1,4 @@
-"""How a command says something, without a terminal and to a person (T5.3)."""
+"""How a command says something, without a terminal and to a person."""
 
 from __future__ import annotations
 
@@ -70,7 +70,7 @@ def test_only_the_core_knows_the_terminal(path: Path) -> None:
 
 def test_the_changes_without_a_terminal(made: Changes, capsys: pytest.CaptureFixture[str]) -> None:
     shown.changes(made)
-    lines = "~ skein.toml\n+ flows/hello.skein\n" + f"ran: {' '.join(LONG)}\n"
+    lines = "~ skein.toml\n+ flows/hello.skein\n" + f"ran: {shlex.join(LONG)}\n"
     assert capsys.readouterr() == (lines, "")
     shown.changes(made, failed=True)
     assert capsys.readouterr() == ("", f"Changed so far:\n{lines}")
@@ -81,7 +81,7 @@ def test_a_person_sees_the_changes_in_two_columns(made: Changes, person: Person)
     shown.changes(made)
     *files, ran = person.saw().splitlines()
     assert files == ["changed  skein.toml", "new      flows/hello.skein"]
-    assert ran.startswith("ran      uv add skein-core @ git+https://") and ran.endswith("…")
+    assert ran.startswith("ran      uv add 'skein-core @ git+https://") and ran.endswith("…")
     assert len(ran) <= 60
 
 

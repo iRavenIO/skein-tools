@@ -6,3 +6,4 @@
 [1m[31mfailed[0m[0m   uv lock failed (exit 2)
          Correct it, then run the command again.
          [2muv.lock was not changed: it is as it was before the command.[0m
+         [2mpyproject.toml is also as it was.[0m

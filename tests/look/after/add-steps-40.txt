@@ -1,7 +1,7 @@
 ok       the project uses skein-steps-ai
 
 changed  skein.toml
-ran      uv add skein-steps-ai @…
+ran      uv add skein-steps-ai
 
 missing  a driver for files
 

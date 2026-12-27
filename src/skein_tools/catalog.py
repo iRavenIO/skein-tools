@@ -9,6 +9,8 @@ from typing import Any
 
 import yaml
 
+from skein_tools import __version__
+
 GITHUB = "https://github.com/iRavenIO/"
 
 
@@ -486,6 +488,9 @@ WRITERS = (
 CORE = "skein-core"
 TOOLS = "skein-tools"
 EDITOR = "skein-editor"
+# The oldest version that a requirement asks for, where the commands need one. The core: as in
+# the dependencies of this package.
+VERSIONS = {CORE: "0.11.1", TOOLS: __version__}
 
 
 def repository_of(package: str) -> Repository:

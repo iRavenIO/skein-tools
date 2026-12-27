@@ -1,4 +1,4 @@
-"""`skein init` (T1.4, docs/commands.md · init)."""
+"""`skein init` (docs/commands.md · init)."""
 
 from __future__ import annotations
 
@@ -12,19 +12,16 @@ from skein.cli import main
 from skein.testing import run_flow
 
 from skein_tools import catalog
+from skein_tools.catalog import VERSIONS
 from skein_tools.requirements import requirement
 from skein_tools.runner import Completed, FakeRunner
 from tests.answers import script_config
 
-GH = "git+https://github.com/iRavenIO/"
-CORE = f"skein-core @ {GH}Skein@main"
-DATA = f"skein-steps-data @ {GH}skein-steps@main#subdirectory=packages/data"
-AI = f"skein-steps-ai @ {GH}skein-steps@main#subdirectory=packages/ai"
-FILES = f"skein-drivers-files @ {GH}skein-drivers@main#subdirectory=packages/files"
-SEARCH = f"skein-drivers-search @ {GH}skein-drivers@main#subdirectory=packages/search"
-MODEL = f"skein-drivers-model @ {GH}skein-drivers@main#subdirectory=packages/model"
-ANTHROPIC = f"skein-drivers-model[anthropic] @ {GH}skein-drivers@main#subdirectory=packages/model"
-TOOLS = f"skein-tools @ {GH}skein-tools@main"
+CORE = f"skein-core>={VERSIONS['skein-core']}"
+DATA, AI = "skein-steps-data", "skein-steps-ai"
+FILES, SEARCH = "skein-drivers-files", "skein-drivers-search"
+MODEL, ANTHROPIC = "skein-drivers-model", "skein-drivers-model[anthropic]"
+TOOLS = f"skein-tools>={VERSIONS['skein-tools']}"
 SECRET = "SKEIN_DRIVERS__MODEL__API_KEY"
 
 
@@ -195,7 +192,7 @@ def test_a_failing_uv_add_lists_what_changed(
     assert main(["init", "demo"]) == 1
     err = capsys.readouterr().err
     assert "network down" in err
-    assert "+ skein.toml" in err and f"ran: uv add {CORE}" in err
+    assert "+ skein.toml" in err and f"ran: uv add '{CORE}'" in err
     # What the failure tells the person to do works.
     assert "remove skein.toml" in err
     (where / "skein.toml").unlink()
@@ -218,7 +215,7 @@ def test_the_written_project_checks_and_runs(where: Path) -> None:
 
 
 def test_the_steps_of_the_packages_run_on_the_fake_model(where: Path) -> None:
-    """A step of each default package; `complete` is what the fake answers (TR2)."""
+    """A step of each default package; `complete` is what the fake answers."""
     assert main(["init", "demo"]) == 0
     (where / "names.csv").write_text("name\nMira\nGrace\n")
     flow = where / "flows" / "ask.skein"

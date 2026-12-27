@@ -10,7 +10,7 @@ Each row is one change of an output that is not a terminal, and its reason. `tes
 | `problem` | A problem that the core found in a step, a flow or `skein.toml` has its place, its code and its three lines, as in `skein check`. After `skein make step` the sentence says which file is written. | The same problem looks the same in every command, and the code finds the rule in docs/20 of the core. |
 | `hint` | What to do when an image cannot be built, or when a file of `skein trigger init` was edited, is the second and the third line of the failure. It stood on a line below it. | A failure has the same three parts everywhere. |
 | `not-started` | A flow that no writer starts ends `skein trigger init` with a failure in three lines, which names the command that starts it. The lines of before stay above it. The sentence about a flow that no installed writer takes went into the failure. | The command ends with status 1, and now says why and what to do. |
-| `editor` | Where a command lists the forms of `skein add`, `editor` is one of them. `skein add editor` itself is new, and its file in `before/` holds its answer of 0.6.0. | The command has a seventh form. (LS7) |
+| `editor` | Where a command lists the forms of `skein add`, `editor` is one of them. `skein add editor` itself is new, and its file in `before/` holds its answer of 0.6.0. | The command has a seventh form. |
 | `secrets` | `skein ci init` asks for the secrets that the flows need, not always for the key of a model. A project that needs none is told so. | A project without a model was told to set a key that nothing reads. |
 | `internal` | The calls of `skein config --json`, which a command makes for itself, are not listed with what ran. | A person did not type them and cannot use what they say. A failure of one is still said. |
 | `one-step` | What to do next does not offer a real model to a project that has one. After a check that failed it is the check, once the line is corrected. After `skein trigger init` ends with a failure it is the correction only. | It named steps that were done, or that do not work yet. |
@@ -20,6 +20,7 @@ Each row is one change of an output that is not a terminal, and its reason. `tes
 | `env` | The lines of a service have `env`, the variables it gets. | The server of `skein-drivers-local` has this setting now. |
 | `started` | A command of Skein in an output is the plain `skein ...` when `uv run` did not start the command, and in a job of a CI. | It is as the person can run it, as in the core. |
 | `forecast` | `skein add driver` and `skein add steps` name `forecast` with a provider, and not as a contract that needs a class. | `LocalForecast` was there and the catalog did not know it. |
+| `moved` | `skein upgrade` says which packages it moves from a git address to PyPI, lists `pyproject.toml` as changed, and after a failure says that it is as it was. | The packages are on PyPI, and a project of an older version takes them from git. |
 
 ## In `before/` itself
 
@@ -27,14 +28,14 @@ No test reads this table, because the files have the change too.
 
 | Where | What changed | Why |
 |---|---|---|
-| Six cases of `skein init`, and the answer of `skein check` in two cases | The name of a person is `Mira` (T5.16). Nothing else in the files changed. | It was the name of a real person, and another made-up one. |
+| Six cases of `skein init`, and the answer of `skein check` in two cases | The name of a person is `Mira`. Nothing else in the files changed. | It was the name of a real person, and another made-up one. |
 | `ci-level2` | A new case. Its file holds its answer of 0.7.0. | `skein ci init --level 2` is new. |
 | `add-driver-contract`, `add-driver-class` | They use `sql`, not `forecast`, and their files hold today's answers. `add-driver-contract` was `add-driver-forecast`. | `forecast` has a provider now, so it is no contract alone. |
 | The case `add-driver-local-plain` | It is new: its file is that of `add-driver-local`. | A command that `uv run` did not start says plain `skein`. |
 
 ## In a terminal
 
-What a person sees differently since the first design review (T5.14 to T5.17). None of it is in an output that is not a terminal, so no test reads this table. [test_person.py](test_person.py) tests it.
+What a person in a terminal sees differently from the first form of the new design. None of it is in an output that is not a terminal, so no test reads this table. [test_person.py](test_person.py) tests it.
 
 | View | What changed | Why |
 |---|---|---|

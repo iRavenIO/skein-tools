@@ -4,7 +4,4 @@
 
 [1mmissing[0m  the contract is in skein-drivers-sql
 
-[2mnext[0m
-
-uv add \
-  "skein-drivers-sql @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/sql"
+[2mnext[0m     uv add "skein-drivers-sql"

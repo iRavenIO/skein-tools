@@ -464,7 +464,7 @@ def add_steps(text: str) -> int:
             return fail(
                 "steps",
                 Refusal(
-                    f"{wanted!r} is not a requirement (name @ git+..., name>=1)",
+                    f"{wanted!r} is not a requirement (name, name>=1)",
                     "The command takes a short name of its catalog, or what uv add takes.",
                     "Correct it, and put it between quotes.",
                 ),

@@ -2,7 +2,7 @@
 
 [1mchanged[0m  skein.toml
 [2mnew[0m      config/drivers/files.yaml
-[2mran[0m      [2muv add skein-drivers-files @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/files[0m
+[2mran[0m      [2muv add skein-drivers-files[0m
 
 [2mnote[0m     drivers.files has no setting model; --model is not written
 

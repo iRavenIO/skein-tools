@@ -1,4 +1,4 @@
 ok       skein.toml has the store
          s3://runs/shop: it is kept
 
-ran      uv add skein-stores-s3 @…
+ran      uv add skein-stores-s3
