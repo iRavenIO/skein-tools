@@ -11,8 +11,8 @@ from skein_tools import runner
 from skein_tools.runner import FakeRunner
 
 # Skein says less in a CI. A test sees what a person sees, wherever it runs; a test about a CI sets
-# these names itself.
-for name in ("CI", "GITHUB_ACTIONS", "GITLAB_CI"):
+# these names itself. `UV_FROZEN` of the workflow is for this repository, not for a new project.
+for name in ("CI", "GITHUB_ACTIONS", "GITLAB_CI", "UV_FROZEN"):
     os.environ.pop(name, None)
 
 

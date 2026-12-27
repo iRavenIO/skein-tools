@@ -2,9 +2,9 @@
 
 The first public tag of this repository is `0.7.0`. Older versions are listed here without a tag.
 
-## 0.7.1 (27 December 2026)
+## 0.7.2 (27 December 2026)
 
-The first version on PyPI.
+The first version on PyPI. The tag `0.7.1` was not published: a test took a setting of the workflow for its own.
 
 ### Changed
 
