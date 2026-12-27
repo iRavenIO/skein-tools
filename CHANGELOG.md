@@ -14,7 +14,7 @@ The first version on PyPI.
 ### Added
 
 - `wiki/` answers the questions that people ask.
-- GitHub runs the tests on a push and on a pull request. A tag publishes the package.
+- A version tag starts the tests on GitHub, and then publishes the package.
 
 ### Fixed
 
