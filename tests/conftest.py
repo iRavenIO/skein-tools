@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from skein_tools import runner
+from skein_tools import requirements, runner
 from skein_tools.runner import FakeRunner
 
 # Skein says less in a CI. A test sees what a person sees, wherever it runs; a test about a CI sets
@@ -23,6 +23,12 @@ def fake_runner(monkeypatch: pytest.MonkeyPatch) -> FakeRunner:
     fake = FakeRunner()
     monkeypatch.setattr(runner, "RUNNER", fake)
     return fake
+
+
+@pytest.fixture(autouse=True)
+def every_package_on_pypi(monkeypatch: pytest.MonkeyPatch) -> None:
+    """No test asks PyPI. A test about a package that is missing there says so itself."""
+    monkeypatch.setattr(requirements, "on_pypi", lambda package: True)
 
 
 @pytest.fixture

@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import tomllib
+import urllib.error
+import urllib.request
+from email.message import Message
 from pathlib import Path
 
 import pytest
 
+from skein_tools import requirements
 from skein_tools.catalog import VERSIONS
 from skein_tools.requirements import is_dependency, parse, requirement, to_names
 
@@ -181,3 +185,79 @@ skein = { git = "https://github.com/iRavenIO/Skein", branch = "main" }
     found = data["project"]["optional-dependencies"]
     assert found == {"a": ["skein-core>=0.10,<2"], "b": ["skein-other"]}
     assert to_names('[project]\ndependencies = ["skein"]\n').text is None  # not ours
+
+
+GIT = "git+https://github.com/iRavenIO"
+real_on_pypi = requirements.on_pypi  # before a test replaces it
+
+
+@pytest.mark.parametrize(
+    ("package", "extras", "expected"),
+    [
+        ("skein-tools", (), f"skein-tools @ {GIT}/skein-tools@main"),
+        (
+            "skein-drivers-model",
+            ("openai", "anthropic"),
+            "skein-drivers-model[anthropic,openai] @ "
+            f"{GIT}/skein-drivers@main#subdirectory=packages/model",
+        ),
+        (
+            "skein-drivers-argo-cd",
+            (),
+            f"skein-drivers-argo-cd @ {GIT}/skein-drivers@main#subdirectory=packages/argo_cd",
+        ),
+        (
+            "skein-stores-s3",
+            (),
+            f"skein-stores-s3 @ {GIT}/skein-platform@main#subdirectory=packages/stores-s3",
+        ),
+    ],
+)
+def test_a_package_that_pypi_lacks_comes_from_github(
+    package: str, extras: tuple[str, ...], expected: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(requirements, "on_pypi", lambda name: False)
+    assert requirement(package, extras) == expected
+    assert parse(expected) is not None
+
+
+def test_the_move_to_names_waits_until_pypi_has_the_package(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(requirements, "on_pypi", lambda name: name == "skein-core")
+    address = "https://github.com/iRavenIO"
+    text = f"""\
+[project]
+dependencies = [
+    "skein-core @ git+{address}/Skein@main",
+    "skein-steps-ai @ git+{address}/skein-steps@main#subdirectory=packages/ai",
+    "skein-drivers-files",
+]
+
+[tool.uv.sources]
+skein-drivers-files = {{ git = "{address}/skein-drivers", rev = "main" }}
+"""
+    moved = to_names(text)
+    assert moved.moved == ("skein-core",) and moved.pinned == ()
+    assert moved.text == text.replace(f"skein-core @ git+{address}/Skein@main", CORE)
+
+
+@pytest.mark.parametrize(
+    ("ended", "expected"),
+    [
+        (urllib.error.HTTPError("", 404, "", Message(), None), False),
+        (urllib.error.HTTPError("", 503, "", Message(), None), True),
+        (urllib.error.URLError("no network"), True),
+        (TimeoutError(), True),
+    ],
+)
+def test_only_a_clear_no_of_pypi_counts(
+    ended: Exception, expected: bool, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def ask(*_: object, **__: object) -> None:
+        raise ended
+
+    monkeypatch.setattr(urllib.request, "urlopen", ask)
+    real_on_pypi.cache_clear()
+    assert real_on_pypi("skein-drivers-files") is expected
+    real_on_pypi.cache_clear()

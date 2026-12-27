@@ -72,7 +72,7 @@ skein init demo
 + config/drivers/search.yaml
 ran: uv init --bare --python 3.12 --no-workspace
 ran: uv add 'skein-core>=0.11.1' skein-steps-data skein-steps-ai skein-drivers-files skein-drivers-search skein-drivers-model
-ran: uv add --dev 'skein-tools>=0.7.3' pytest
+ran: uv add --dev 'skein-tools>=0.7.4' pytest
 ran: uv run skein check
 
 skein check: ok
@@ -96,7 +96,7 @@ skein init ds --model deepseek --steps ai
 ```text
 ...
 ran: uv add 'skein-core>=0.11.1' skein-steps-ai skein-drivers-files skein-drivers-search 'skein-drivers-model[openai]'
-ran: uv add --dev 'skein-tools>=0.7.3' pytest
+ran: uv add --dev 'skein-tools>=0.7.4' pytest
 ran: uv run skein check
 
 skein check: ok
@@ -346,7 +346,7 @@ after:
   skein-core  1a2b3c4d -> no commit  0.10.0 -> 0.11.1
   skein-drivers-model  2b3c4d5e -> no commit  0.4.1 -> 0.4.2
   skein-steps-ai  unchanged
-  skein-tools  9f8e7d6c -> no commit  0.6.0 -> 0.7.3
+  skein-tools  9f8e7d6c -> no commit  0.6.0 -> 0.7.4
 ...
 moves from a git address to PyPI: skein-core, skein-drivers-model, skein-tools
 keeps a git address with a tag or a commit: skein-steps-ai; remove it to take the package from PyPI

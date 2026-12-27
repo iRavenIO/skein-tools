@@ -5,9 +5,9 @@
 
 # skein-tools
 
-Commands that set up a [Skein](https://github.com/iRavenIO/Skein) project and keep it current.
+Commands that start a project of [Skein](https://github.com/iRavenIO/Skein) and keep it current. Skein is a Python library that turns plain sentences into an AI workflow with models, tools and people in it.
 
-Skein runs AI and data pipelines that are written as plain-language flow files. This package is for people who start or maintain such a project. It adds these commands to the `skein` command. The core works without it.
+This package is for people who start or maintain such a project. It adds these commands to the `skein` command. The core works without it.
 
 ## Install
 

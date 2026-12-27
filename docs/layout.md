@@ -33,7 +33,7 @@ skein-tools/
 ```toml
 [project]
 name = "skein-tools"
-version = "0.7.3"
+version = "0.7.4"
 requires-python = ">=3.11"
 dependencies = ["skein-core>=0.11.1,<2", "tomlkit>=0.13", "PyYAML>=6"]
 

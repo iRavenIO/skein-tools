@@ -1,29 +1,52 @@
-"""Requirement strings: every package comes from PyPI by its name (docs/DECISIONS.md). And the move
-of a project from the git addresses that older versions of the commands wrote."""
+"""Requirement strings: a package comes from PyPI by its name, or from GitHub while PyPI does not
+have it (docs/DECISIONS.md). And the move of a project from the git addresses to the names."""
 
 from __future__ import annotations
 
 import re
 import tomllib
+import urllib.error
+import urllib.request
 from collections.abc import Iterable
 from dataclasses import dataclass
+from functools import cache
 from pathlib import Path
 from typing import Any
 
 import tomlkit
 
-from skein_tools.catalog import CORE, GITHUB, VERSIONS, repository_of
+from skein_tools.catalog import CORE, GITHUB, VERSIONS, folder_of, repository_of
 
 _NAME = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:\[([^\]]*)\])?")
 # What may follow the name and extras: a URL, version specifiers, or markers (PEP 508).
 _REST = re.compile(r"^\s*(?:@\s*\S.*|(?:===|==|!=|<=|>=|~=|<|>)\s*[\w.*+!-].*|;.*)?$")
 
 
+@cache
+def on_pypi(package: str) -> bool:
+    """Whether PyPI has the package. Without an answer: yes, so that `uv` says what is wrong."""
+    address = f"https://pypi.org/simple/{package}/"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(address, method="HEAD"), timeout=5):
+            return True
+    except urllib.error.HTTPError as error:
+        return error.code != 404
+    except OSError:
+        return True
+
+
 def requirement(package: str, extras: Iterable[str] = ()) -> str:
     """`name[extras]>=<version>` for a package of the catalog, or `name[extras]` when the catalog
-    knows no oldest version of it. KeyError for a package outside the catalog."""
-    repository_of(package)
-    return _named(package, extras)
+    knows no oldest version of it. While PyPI does not have the package:
+    `name[extras] @ git+https://github.com/iRavenIO/<repo>@main#subdirectory=packages/<x>`.
+    KeyError for a package outside the catalog."""
+    repository = repository_of(package)
+    if on_pypi(package):
+        return _named(package, extras)
+    wanted = sorted(set(extras))
+    name = f"{package}[{','.join(wanted)}]" if wanted else package
+    folder = f"#subdirectory=packages/{folder_of(package)}" if repository.packages else ""
+    return f"{name} @ git+{repository.url}@main{folder}"
 
 
 def _named(name: str, extras: Iterable[str]) -> str:
@@ -125,6 +148,8 @@ def _from_sources(doc: Any, moved: list[str], pinned: list[str]) -> None:
         if "tag" in source or ref not in _WRITTEN_REFS:
             pinned.append(name)
             continue
+        if not on_pypi(name):
+            continue
         del sources[key]
         moved.append(name)
     if "sources" in uv and not sources:
@@ -133,7 +158,8 @@ def _from_sources(doc: Any, moved: list[str], pinned: list[str]) -> None:
 
 def to_names(text: str, also_moved: Iterable[str] = ()) -> Moved:
     """A `pyproject.toml` with the Skein packages by their names. `also_moved`: those whose source
-    another file of the workspace lost, so that their bare names get a version here."""
+    another file of the workspace lost, so that their bare names get a version here. A package
+    that PyPI does not have keeps its address."""
     doc = tomlkit.parse(text)
     moved: list[str] = []
     pinned: list[str] = []
@@ -148,6 +174,8 @@ def to_names(text: str, also_moved: Iterable[str] = ()) -> Moved:
                 name = normalize(_today(found["name"]))
                 if found["ref"] not in _WRITTEN_REFS:
                     pinned.append(name)
+                    continue
+                if not on_pypi(name):
                     continue
                 extras = [e.strip() for e in (found["extras"] or "").split(",") if e.strip()]
                 marker = (found["marker"] or "").strip()

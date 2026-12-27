@@ -11,10 +11,11 @@ from pathlib import Path
 import pytest
 from skein.cli import main
 
-from skein_tools import runner
+from skein_tools import requirements, runner
 from skein_tools.runner import SubprocessRunner
 
 pytestmark = pytest.mark.live
+real_on_pypi = requirements.on_pypi  # before the fixture for all tests replaces it
 SECRET = "SKEIN_DRIVERS__MODEL__API_KEY"
 # One step of each default step package, with the fake model of the new project.
 ASK = """FLOW: Ask about the names
@@ -44,6 +45,7 @@ def real_uv(monkeypatch: pytest.MonkeyPatch) -> None:
     if shutil.which("uv") is None:
         pytest.fail("the live test needs uv on PATH")
     monkeypatch.setattr(runner, "RUNNER", SubprocessRunner())
+    monkeypatch.setattr(requirements, "on_pypi", real_on_pypi)
     # The project gets its own environment: nothing of this repository's may leak in.
     for name in ("VIRTUAL_ENV", "UV_NO_SYNC", "UV_PROJECT_ENVIRONMENT", SECRET):
         monkeypatch.delenv(name, raising=False)

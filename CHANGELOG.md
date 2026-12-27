@@ -2,13 +2,13 @@
 
 The first public tag of this repository is `0.7.0`. Older versions are listed here without a tag.
 
-## 0.7.3 (27 December 2026)
+## 0.7.4 (27 December 2026)
 
-The first version on PyPI. The tags `0.7.1` and `0.7.2` were not published: a test took settings of the workflow for its own.
+The first version on PyPI. The tags `0.7.1`, `0.7.2` and `0.7.3` were not published.
 
 ### Changed
 
-- The packages come from PyPI. The commands write `<name>[<extras>]`, with `>=<version>` for `skein-core` and `skein-tools`, in place of git addresses.
+- The packages come from PyPI. The commands write `<name>[<extras>]`, with `>=<version>` for `skein-core` and `skein-tools`, in place of git addresses. A package that PyPI does not have yet comes from its public repository on GitHub, and `skein upgrade` moves it to its name later.
 - `skein upgrade` moves a project that takes the packages from git addresses at `main` to their names, and puts `pyproject.toml` back when `uv` fails. An address with a tag or a commit stays. The core under its old name `skein` becomes `skein-core`.
 
 ### Added

@@ -10,7 +10,7 @@ from typing import Any
 from skein.cli import main
 from skein.look import screen
 
-from skein_tools import runner, shown
+from skein_tools import requirements, runner, shown
 from tests.look.capture import FOLDER, made_up, runner_of
 from tests.look.cases import BY_NAME
 
@@ -36,4 +36,5 @@ def play(name: str) -> None:
     if FOLDER in os.environ:
         _show_as_made_up(Path(os.environ[FOLDER]))
     runner.RUNNER = runner_of(BY_NAME[name])
+    requirements.on_pypi = lambda package: True  # type: ignore[assignment]  # as in conftest.py
     sys.exit(main(sys.argv[1:]))
