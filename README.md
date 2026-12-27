@@ -112,3 +112,5 @@ For short answers to common problems, see the [questions](https://github.com/iRa
 ## License
 
 Apache 2.0.
+
+The iRaven raven mark was drawn for iRaven. © iRaven. It is not covered by the Apache licence of the code.
