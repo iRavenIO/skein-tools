@@ -1,0 +1,10 @@
+exit: 0
+--- output
+~ skein.toml
++ .env.example
+ran: uv add skein-tracing-otlp @ git+https://github.com/iRavenIO/skein-platform@main#subdirectory=packages/tracing-otlp
+when the receiver wants a key: SKEIN_SERVICES__TRACING__HEADERS, as name=value (in .env)
+
+next: write the address of your receiver in [tracing] endpoint, then uv run skein config services.tracing
+--- error stream
+--- end

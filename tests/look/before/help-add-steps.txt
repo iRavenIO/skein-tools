@@ -1,0 +1,12 @@
+exit: 0
+--- output
+usage: skein add steps [-h] package
+
+positional arguments:
+  package     data, ai, http, email, github, gitlab, jira, slack, mcp, or a
+              full requirement
+
+options:
+  -h, --help  show this help message and exit
+--- error stream
+--- end

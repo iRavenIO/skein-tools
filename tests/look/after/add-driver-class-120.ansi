@@ -1,0 +1,7 @@
+[1m[32mok[0m[0m       sql is bound to shop.db:Db
+
+[1mchanged[0m  skein.toml
+
+[1mmissing[0m  the contract is in skein-drivers-sql
+
+[2mnext[0m     uv add "skein-drivers-sql @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/sql"

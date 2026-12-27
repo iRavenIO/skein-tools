@@ -1,0 +1,7 @@
+[1m[32mok[0m[0m       added the executor docker
+
+[1mchanged[0m  skein.toml
+[2mran[0m      [2muv add skein-executors-docker @ git+https://github.com/iRavenIO/skein-…[0m
+
+[2mnext[0m     [2mmake the image of its workers:[0m
+         uv run skein image build

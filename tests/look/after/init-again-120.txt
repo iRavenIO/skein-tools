@@ -1,0 +1,3 @@
+failed   skein.toml exists: this is a project already
+         skein init makes new projects only.
+         name another folder, or see what this one needs: uv run skein check

@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add service: 'my-model': a flow writes the name in [ ]; use letters, digits and _
+--- end

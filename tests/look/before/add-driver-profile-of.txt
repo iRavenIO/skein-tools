@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add driver: --profile is for the binding model, not files
+--- end

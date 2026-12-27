@@ -1,0 +1,52 @@
+failed   unknown binding and provider paint
+         Choose a known pair, or name a class of your own.
+         The command installs the drivers that its catalog knows.
+
+known    files --use local
+         files --use s3
+         search
+         model --use openai
+         model --use anthropic
+         model --use minimax
+         model --use gemini
+         speech --use openai
+         speech --use minimax
+         decide --use typesafe
+         decide --use openrouter
+         decide --use perplexity
+         decide --use openai
+         vectors
+         forecast
+         http
+         graphql
+         shell
+         email
+         github
+         gitlab
+         jira
+         slack
+         mcp
+         argo_cd
+         argo_workflows
+         artifactory
+         azure_devops
+         bitbucket
+         confluence
+         discord
+         gitea
+         jenkins
+         linear
+         mattermost
+         nexus
+         notion
+         oci
+         sentry
+         snyk
+         sonarqube
+         teams
+         telegram
+         youtrack
+         queue --use module:Class
+         sql --use module:Class
+         paint --use fake:<file>
+         paint --use module:Class

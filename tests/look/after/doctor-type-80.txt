@@ -1,0 +1,8 @@
+failed   far
+wrong    type     kubernetes, not installed
+         Install the package that has this type.
+         store    direct
+         project  mounted
+         secrets  not asked, because the type cannot be used
+
+failed   1 of 1 instance

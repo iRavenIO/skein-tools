@@ -1,0 +1,22 @@
+[33mwarning[0m  cannot read the settings of
+         drivers.model: skein.toml: use
+         = skein_drivers_model:Nothing
+         cannot be loaded
+         [2mSo nothing is said here about[0m
+         [2mthe settings that still need[0m
+         [2ma value.[0m
+         [2mcorrect it, then see them with:[0m
+
+uv run skein config drivers.model
+
+[1m[32mok[0m[0m       model is bound to
+         skein_drivers_model.anthropic:
+         AnthropicModel
+
+[1mchanged[0m  skein.toml
+[2mran[0m      [2muv add skein-drivers-model[ant…[0m
+
+[2mflow[0m     WITH the model driver [model]
+         [2mIt stands under a step line.[0m
+
+[2mnext[0m     uv run skein check

@@ -1,0 +1,16 @@
+exit: 0
+--- output
+~ skein.toml
+ran: uv add skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/ai
+uv run skein add driver files --use local
+uv run skein add driver model --use anthropic
+uv run skein add driver search --use local
+uv run skein add driver speech --use openai     # only for transcribe, transcribe_with_timings, speak
+uv run skein add driver decide --use typesafe     # only for classify, classify_at, screen_text_at
+uv run skein add driver forecast --use <module:Class>     # only for forecast
+uv run skein add driver vectors --use sqlite     # only for index_vectors, retrieve_similar
+
+skein check: ok
+no problems
+--- error stream
+--- end

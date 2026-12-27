@@ -1,0 +1,9 @@
+exit: 2
+--- output
+--- error stream
+skein add driver: skein-drivers-sql has the contract of sql and no provider yet. Write a class for skein_drivers_sql:Sql in your project
+  The command installs the drivers that its catalog knows.
+  Then bind your class, or use --use fake:<file> for scripted answers.
+  uv add "skein-drivers-sql @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/sql"
+  uv run skein add driver sql --use <module:Class>
+--- end

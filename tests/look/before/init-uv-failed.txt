@@ -1,0 +1,18 @@
+exit: 1
+--- output
+--- error stream
+skein init: uv add skein @ git+https://github.com/iRavenIO/Skein@main skein-steps-data @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/data skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/ai skein-drivers-files @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/files skein-drivers-search @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/search skein-drivers-model @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/model failed (exit 2):
+error: No answer from github.com
+  Check the network.
+Changed so far:
++ skein.toml
++ flows/hello.skein
++ steps/__init__.py
++ steps/hello.py
++ fixtures/model.yaml
++ .gitignore
++ README.md
++ .env.example
+ran: uv init --bare --python 3.12
+ran: uv add skein @ git+https://github.com/iRavenIO/Skein@main skein-steps-data @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/data skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/ai skein-drivers-files @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/files skein-drivers-search @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/search skein-drivers-model @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/model
+--- end

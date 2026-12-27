@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add service: skein.toml has [drivers.model], and WITH [model] needs one
+--- end

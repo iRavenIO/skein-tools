@@ -1,0 +1,11 @@
+[1m[32mok[0m[0m       wrote the CI job for GitLab
+
+[2mnew[0m      .gitlab/skein.yml
+[1mchanged[0m  .gitlab-ci.yml
+
+[2mnote[0m     the flows need no secret
+[1mmissing[0m  an input for flows/hello.skein
+         the job gives none; name a variable for it in [inputs.env]
+         of skein.toml
+
+[2mnext[0m     commit the files and push

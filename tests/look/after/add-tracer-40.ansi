@@ -1,0 +1,15 @@
+[1m[32mok[0m[0m       added the tracer otlp
+
+[1mchanged[0m  skein.toml
+[2mnew[0m      .env.example
+[2mran[0m      [2muv add skein-tracing-otlp @…[0m
+
+[2mnote[0m     when the receiver wants a key,
+         set it in .env, as name=value:
+         SKEIN_SERVICES__TRACING__HEADERS
+
+[2mnext[0m     [2mwrite the address of your[0m
+         [2mreceiver in [tracing][0m
+         [2mendpoint, then:[0m
+
+uv run skein config services.tracing

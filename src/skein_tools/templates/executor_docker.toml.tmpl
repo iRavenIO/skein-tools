@@ -1,0 +1,21 @@
+# Runs lines in containers of Docker or Podman, on this machine. Under a line of a flow:
+#   REQUIRES a place of its own [container]
+[executors.docker]
+type = "docker"
+offers = ["container"]  # the tags of the lines that it takes
+store = "direct"  # its workers share the folder of the runs; "sync": they use the [store] url
+project = "mounted"  # they see the project folder; with "sync": "snapshot", or "image"
+
+[executors.docker.options]
+image = "${name}"  # skein image build makes it and prints its name with the tag
+# command = "docker"  # or "podman", or a path to one of them
+# network = "bridge"  # the value of --network
+# user = "1000:1000"  # the value of --user
+# cpu = 2  # the most CPUs
+# memory = "2g"  # the most memory
+# gpus = "all"  # the value of --gpus
+
+# A tag can set cpu, memory and gpus for the lines that require it. Name it in `offers` too.
+# [executors.docker.tags."size:large"]
+# cpu = 4  # the most CPUs
+# memory = "16g"  # the most memory

@@ -1,0 +1,14 @@
+ok       local
+         type     local, installed
+         store    direct
+         project  mounted
+         secrets  none missing (1 needed)
+
+ok       box
+         type     docker, installed
+         store    direct
+         project  mounted
+         image    shop:dbab12665d98, built for this uv.lock
+         secrets  none missing (1 needed)
+
+ok       2 instances, nothing is missing

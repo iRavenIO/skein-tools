@@ -1,0 +1,6 @@
+[1m[31mfailed[0m[0m   these files were edited, or this command did not write them
+         Nothing was written.
+
+         Keep your changes elsewhere, then add --force to replace them; --print
+         shows the new content. The files:
+           deploy/skein.crontab

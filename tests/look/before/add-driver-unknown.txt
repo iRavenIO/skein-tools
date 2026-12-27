@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add driver: unknown binding and provider paint; known: files --use local, files --use s3, search, model --use openai, model --use anthropic, model --use minimax, model --use gemini, speech --use openai, speech --use minimax, decide --use typesafe, decide --use openrouter, decide --use perplexity, decide --use openai, vectors, http, graphql, shell, email, github, gitlab, jira, slack, mcp, forecast --use module:Class; or --use fake:<file> or module:Class
+--- end

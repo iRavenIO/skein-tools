@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add tracer: skein.toml has a [tracing] already; a run has one. Remove it first
+--- end

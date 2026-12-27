@@ -1,0 +1,28 @@
+failed   cannot edit skein.toml (Key
+         "services" already exists. at
+         line 19 col 0); add
+         this yourself
+         The file has a table of this
+         kind in a form that the command
+         cannot add to.
+
+         Copy what is needed from these
+         lines into the file:
+
+# A model on a machine of yours. It starts with a run whose flow has SERVE … [assistant], and stops
+# with it.
+[services.assistant]
+use = "skein_drivers_local:ModelServer"
+ready_timeout = "30 min"  # how long a line waits for it; the first start downloads the model
+runner = "ollama"  # what runs the model
+model = "gemma4"  # its name, as its source writes it
+port = 18080  # where it listens; two services at the same time need two
+# revision = ""  # which version of the model; empty is the newest, which can change between runs
+# source = ""  # where the model comes from; empty is the runner's own source
+# cache_dir = ""  # where models are kept, a whole path; empty is the usual folder of the runner
+# device = ""  # where the model runs, such as cuda; empty is the default of the runner
+# bind = "127.0.0.1"  # the address it listens on; 0.0.0.0 in a container. It asks for no key
+# driver = {}  # more settings of the driver that talks to it, such as {timeout_s = 60}
+# ollama_host = ""  # for ollama: one that runs already; empty is OLLAMA_HOST, else 127.0.0.1:11434
+# env = []  # the variables it gets, by name, such as OLLAMA_HOST; NAME:secret is masked in its log
+# requires = []  # the tags of the executor instance that it needs, such as ["gpu"]

@@ -1,0 +1,44 @@
+# Checks and runs the Skein flows of this project. Written by `skein ci init github`.
+name: skein
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  skein:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Install
+        run: uv sync
+      - name: Check
+        run: uv run skein check
+      - name: Run
+${env}        run: |
+          status=0
+          uv run skein run ${target} || status=$$?
+          if [ "$$status" -eq 5 ]; then
+            echo "::warning::skein run passed with problems (exit status 5)"
+            status=0
+          fi
+          exit "$$status"
+      - name: Export the runs
+        if: always()
+        run: |
+          uv run skein runs | cut -d ' ' -f 1 | while read -r id; do
+            uv run skein export "$$id" out --include all --archive < /dev/null
+          done
+      - name: Keep the runs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: skein-runs
+          path: out/
+          if-no-files-found: ignore

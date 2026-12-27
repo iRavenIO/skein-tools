@@ -1,0 +1,26 @@
+"""A test of the step ${name} (steps/${name}.py)."""
+
+from pathlib import Path
+
+import pytest
+from skein.testing import run_step
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# A made-up failure of a line with the name `answer`: what the step reads as ctx.failure.
+FAILURE = {
+    "step": "answer",
+    "reason": "timeout",
+    "message": "no answer in 30 s",
+    "unknown": False,
+    "attempts": 3,
+}
+${params}
+
+def test_${name}(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(ROOT)
+    from steps.${name} import ${name}
+
+    result = run_step(${name}, ${given}failure=FAILURE, root=ROOT)
+    assert result.code == 0, result.message
+    assert result.outputs["value"] == "instead of answer: no answer in 30 s"

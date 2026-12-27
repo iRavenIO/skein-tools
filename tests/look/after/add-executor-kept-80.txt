@@ -1,0 +1,6 @@
+ok       skein.toml has [executors.box] of this type: it is kept
+
+ran      uv add skein-executors-docker @ git+https://github.com/iRavenIO/skein-…
+
+next     make the image of its workers:
+         uv run skein image build

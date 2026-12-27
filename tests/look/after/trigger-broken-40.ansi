@@ -1,0 +1,14 @@
+[31mfailed[0m   [1mflows/bad.skein:3:3[0m  [2mP002[0m
+         no START step matches 'when
+         nobody knows this step'
+         Closest patterns:
+           every day at {time}
+           every {interval}
+         [2mEach step line is the sentence[0m
+         [2mof one step.[0m
+
+[1m[31mfailed[0m[0m   nothing was written
+         Correct it, then run the
+         command again.
+         [2mA flow that cannot be read[0m
+         [2mwould lose its schedule.[0m

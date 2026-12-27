@@ -1,0 +1,10 @@
+exit: 2
+--- output
+local
+  type     local, installed
+  store    direct
+  project  mounted
+  secrets  none needed
+--- error stream
+flows/bad.skein has problems, so not all its secrets are known; run skein check
+--- end

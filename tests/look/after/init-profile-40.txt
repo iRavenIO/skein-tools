@@ -1,0 +1,34 @@
+ok       made the project demo
+
+new      skein.toml
+new      flows/hello.skein
+new      steps/__init__.py
+new      steps/hello.py
+new      .gitignore
+new      README.md
+new      .env.example
+new      config/drivers/model.yaml
+ran      uv init --bare --python 3.12…
+ran      uv add skein-core @…
+ran      uv add --dev skein-tools @…
+
+ok       skein check: no problems
+
+missing  SKEIN_DRIVERS__MODEL__API_KEY
+         set it in .env, or:
+
+read -s KEY && export \
+  SKEIN_DRIVERS__MODEL__API_KEY=$KEY
+
+missing  the profile qwen has no address
+         set base_url in the settings
+         file of drivers.model
+
+missing  the name of the model
+         write model
+         in config/drivers/model.yaml
+
+next     cd demo
+
+uv run skein run flows/hello.skein \
+  --input name=Mira

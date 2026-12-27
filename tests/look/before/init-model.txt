@@ -1,0 +1,30 @@
+exit: 0
+--- output
++ skein.toml
++ flows/hello.skein
++ steps/__init__.py
++ steps/hello.py
++ .gitignore
++ README.md
++ .env.example
++ config/drivers/files.yaml
++ config/drivers/search.yaml
++ config/drivers/model.yaml
+ran: uv init --bare --python 3.12
+ran: uv add skein @ git+https://github.com/iRavenIO/Skein@main skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/ai skein-drivers-files @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/files skein-drivers-search @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/search skein-drivers-model[anthropic] @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/model
+ran: uv add --dev skein-tools @ git+https://github.com/iRavenIO/skein-tools@main pytest
+ran: uv run skein config drivers.files --json
+ran: uv run skein config drivers.search --json
+ran: uv run skein config drivers.model --json
+ran: uv run skein check
+
+skein check: ok
+no problems
+set SKEIN_DRIVERS__MODEL__API_KEY (in .env, or: read -s KEY && export SKEIN_DRIVERS__MODEL__API_KEY=$KEY)
+
+next, in <folder>/shop/demo:
+uv run skein run flows/hello.skein --input name=Mira
+uv run skein add driver model --use anthropic     # a real model
+uv run skein make step <name>                     # a step of your own
+--- error stream
+--- end

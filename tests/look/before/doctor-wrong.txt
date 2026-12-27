@@ -1,0 +1,15 @@
+exit: 2
+--- output
+local
+  type     local, installed
+  store    direct
+  project  mounted
+  secrets  missing: SHOP_TOKEN
+box
+  type     docker, installed
+  store    direct
+  project  mounted
+  image    shop:000000000000, built for another uv.lock: uv run skein image build
+  secrets  missing: SHOP_TOKEN
+--- error stream
+--- end

@@ -1,0 +1,16 @@
+exit: 0
+--- output
+~ skein.toml
+ran: uv add skein-drivers-local[ollama] @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/local
+
+in a flow:
+  BACKGROUND:
+    SERVE the model [assistant]
+and under each line that uses it:
+    WITH the model [assistant]
+
+Ollama itself has to be on the machine: https://ollama.com
+
+next: uv run skein config services.assistant
+--- error stream
+--- end

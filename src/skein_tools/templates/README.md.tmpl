@@ -1,0 +1,64 @@
+# ${name}
+
+A [Skein](https://github.com/iRavenIO/Skein) project, made by `skein init`.
+
+`flows/hello.skein`:
+
+```skein
+FLOW: Hello
+  A flow that runs offline: one step of this project, in steps/hello.py.
+
+  WHEN hello is said to {input.name}
+    AS [greeting]
+```
+
+`uv run skein run flows/hello.skein --input name=Mira` prints:
+
+```text
+hello.skein  1 line
+
+ok       line 4  hello is said to {input.name}                             0.7 s
+         hello: Mira
+
+passed   1 line in 0.7 s
+         see it with: skein show 20261224-180020-286d
+```
+
+## Commands
+
+```console
+uv run skein check                                   # plan every flow
+uv run skein run flows/hello.skein --input name=Mira
+uv run skein add driver model --use anthropic        # a real model
+uv run skein make step <name>                        # a step of your own
+uv run skein show last                               # what the last run did
+```
+
+## How a flow reads
+
+The text outside `[ ]` and `{ }` is for the reader. Write it, so that a flow reads as a page.
+
+```gherkin
+FLOW: Answer the questions
+
+  RUN the answer to every question [Answer question]
+
+  SCENARIO OUTLINE: Answer question
+    WHEN write answer {question}
+      AS [answer]
+      WITH the model driver [model]
+      REQUIRES the internal network [network:internal]
+      ON the model gave no answer [failed]
+        GO and say so [No answer]
+
+    PER [question] IN {input.questions}
+
+  SCENARIO: No answer
+    FAIL because "there was no answer"
+```
+
+- `WITH` names a table `[drivers.<name>]` of `skein.toml`. Without it, a step uses the driver it asks for by name.
+- `REQUIRES` names a tag that an executor of `skein.toml` offers. Without an executor that offers it, `skein check` refuses the line.
+- `write answer` is a step of the project: `uv run skein make step write_answer --model`.
+
+Secrets go in `.env` (see `.env.example`), never in `config/`.

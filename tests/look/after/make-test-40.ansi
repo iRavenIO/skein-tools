@@ -1,0 +1,14 @@
+[1m[32mok[0m[0m       wrote the step write_answer
+         [2mEdit its sentence and what[0m
+         [2mit does.[0m
+
+[2mnew[0m      steps/__init__.py
+[2mnew[0m      steps/write_answer.py
+[2mnew[0m      tests/test_write_answer.py
+
+[2mflow[0m     WHEN write answer some text
+
+[2mnext[0m
+
+uv run skein describe \
+  "WHEN write answer some text"

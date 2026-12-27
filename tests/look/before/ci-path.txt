@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein ci init: the path 'flows/$HOME.skein' cannot go into a CI file: use letters, digits, '_', '-', '.' and '/' only, and no '-' at the start of a name
+--- end

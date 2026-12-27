@@ -1,0 +1,7 @@
+[1m[31mfailed[0m[0m   skein.toml exists: this is a
+         project already
+         [2mskein init makes new[0m
+         [2mprojects only.[0m
+         [2mname another folder, or see[0m
+         [2mwhat this one needs:[0m
+         uv run skein check

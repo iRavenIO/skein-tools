@@ -1,0 +1,9 @@
+exit: 1
+--- output
+--- error stream
+skein add steps: uv add skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/ai failed (exit 2):
+error: No answer from github.com
+  Check the network.
+Changed so far:
+ran: uv add skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/ai
+--- end

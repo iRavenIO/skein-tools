@@ -1,0 +1,15 @@
+exit: 0
+--- output
+usage: skein image [-h] [--color WHEN] build ...
+
+Build the image for the workers of an executor instance (image build).
+
+positional arguments:
+  build
+    build       Build an image from uv.lock.
+
+options:
+  -h, --help    show this help message and exit
+  --color WHEN  show colour: auto (in a terminal), always or never
+--- error stream
+--- end

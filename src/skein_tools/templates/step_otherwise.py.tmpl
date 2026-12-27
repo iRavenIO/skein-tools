@@ -1,0 +1,26 @@
+"""${words}: what is done instead when a line has failed."""
+
+from typing import Any
+
+from skein import Result, otherwise
+
+
+@otherwise(
+    ${pattern},
+${params}    examples=[
+        ${example},
+    ],
+    outputs={"value": "required|text"},
+)
+${signature}
+    """${words}, when the line above has failed.
+
+    Replace both sentences: describe and the catalog show only the first line.
+    """
+    # Why the line failed: step, reason, message, attempts, and unknown, which is true
+    # when nobody knows whether the thing happened.
+    failure = ctx.failure
+    ctx.log.warning("%s failed: %s", failure.step, failure.reason)
+    # The outputs take the place of those of the line: give them its names and types.
+    # When nothing has to be done, return Skip("why") instead; import it from skein.
+    return Result(0, outputs={"value": f"instead of {failure.step}: {failure.message}"})

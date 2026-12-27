@@ -1,0 +1,8 @@
+exit: 0
+--- output
+ran: uv add --dev skein-editor @ git+https://github.com/iRavenIO/skein-editor@main
+VS Code: clone https://github.com/iRavenIO/skein-editor, run there: make vsix && code --install-extension vscode/skein-*.vsix
+Then open the folder of this project and trust it.
+Neovim and Helix: https://github.com/iRavenIO/skein-editor/blob/main/docs/language-server.md
+--- error stream
+--- end

@@ -1,0 +1,11 @@
+ok       wrote the step send_reply
+         Edit its sentence and what it does.
+
+new      steps/__init__.py
+new      steps/send_reply.py
+
+flow     THEN send reply some text
+           AS [send_reply]
+           ONCE for each text
+
+next     uv run skein describe "THEN send reply some text"

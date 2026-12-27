@@ -1,0 +1,9 @@
+exit: 0
+--- output
++ steps/__init__.py
++ steps/write_answer.py
+
+example: WHEN write answer some text
+next: uv run skein describe "WHEN write answer some text"
+--- error stream
+--- end

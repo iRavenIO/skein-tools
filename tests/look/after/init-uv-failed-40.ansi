@@ -1,0 +1,33 @@
+[2muv[0m       [2merror: No answer[0m
+         [2mfrom github.com[0m
+         [2m  Check the network.[0m
+
+[2mnew[0m      skein.toml
+[2mnew[0m      flows/hello.skein
+[2mnew[0m      steps/__init__.py
+[2mnew[0m      steps/hello.py
+[2mnew[0m      fixtures/model.yaml
+[2mnew[0m      .gitignore
+[2mnew[0m      README.md
+[2mnew[0m      .env.example
+[2mran[0m
+
+uv init --bare --python 3.12 \
+  --no-workspace
+
+[31mfailed[0m
+
+uv add \
+  'skein-core @ git+https://github.com/iRavenIO/Skein@main' \
+  'skein-steps-data @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/data' \
+  'skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/ai' \
+  'skein-drivers-files @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/files' \
+  'skein-drivers-search @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/search' \
+  'skein-drivers-model @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/model'
+
+[1m[31mfailed[0m[0m   uv add failed (exit 2)
+         Correct it, remove skein.toml,
+         then run skein init again. It
+         keeps the other files.
+         [2mThe project is not complete[0m
+         [2mwithout its packages.[0m

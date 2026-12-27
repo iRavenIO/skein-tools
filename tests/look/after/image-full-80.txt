@@ -1,0 +1,14 @@
+ok       built and pushed shop:dbab12665d98-full-<hash>
+
+new      .skein/.gitignore
+new      .skein/Dockerfile
+new      .skein/pyproject.toml
+new      .skein/uv.lock
+new      .skein/project.tar
+ran      docker build --file .skein/Dockerfile --tag…
+ran      docker push shop:dbab12665d98-full-<hash>
+
+note     the project in it is used with project = "image" in [executors.box]
+
+next     write this in the options of [executors.box] of skein.toml:
+         image = "shop:dbab12665d98-full-<hash>"

@@ -1,0 +1,14 @@
+exit: 0
+--- output
++ .skein/.gitignore
++ .skein/Dockerfile
++ .skein/pyproject.toml
++ .skein/uv.lock
++ .skein/project.tar
+ran: docker build --file .skein/Dockerfile --tag shop:dbab12665d98-full-<hash> .skein
+ran: docker push shop:dbab12665d98-full-<hash>
+note: the project in it is used with project = "image" in [executors.box]
+
+next: in the options of [executors.box] of skein.toml, image = "shop:dbab12665d98-full-<hash>"
+--- error stream
+--- end

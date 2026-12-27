@@ -1,0 +1,3 @@
+failed   steps/text.py exists
+         Choose another name, or remove the file first.
+         The command never writes over a file.

@@ -1,0 +1,12 @@
+exit: 0
+--- output
+usage: skein doctor [-h] [--env ENV] [--color WHEN]
+
+Say whether each executor instance has its type, its image and its secrets.
+
+options:
+  -h, --help    show this help message and exit
+  --env ENV     a file with variables, as for skein run
+  --color WHEN  show colour: auto (in a terminal), always or never
+--- error stream
+--- end

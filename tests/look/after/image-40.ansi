@@ -1,0 +1,11 @@
+[1m[32mok[0m[0m       built shop:dbab12665d98
+
+[2mnew[0m      .skein/.gitignore
+[2mnew[0m      .skein/Dockerfile
+[2mnew[0m      .skein/pyproject.toml
+[2mnew[0m      .skein/uv.lock
+[2mran[0m      [2mdocker build --file…[0m
+
+[2mnext[0m     [2mwrite this in the options of[0m
+         [2m[executors.box] of skein.toml:[0m
+         image = "shop:dbab12665d98"

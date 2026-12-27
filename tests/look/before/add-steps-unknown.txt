@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add steps: unknown step package 'nothing'; known: data, ai, http, email, github, gitlab, jira, slack, mcp, or a requirement
+--- end

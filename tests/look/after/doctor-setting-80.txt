@@ -1,0 +1,10 @@
+failed   skein.toml:8:1  C002  executors.order: must be an array of strings
+         Correct this setting in skein.toml.
+         Skein does not know what to do with it.
+
+failed   skein.toml:8:1  C002
+         executors.order: must list distinct configured executor names
+         Correct this setting in skein.toml.
+         Skein does not know what to do with it.
+
+failed   2 problems in 1 file

@@ -1,0 +1,12 @@
+exit: 1
+--- output
+--- error stream
+skein image build: docker build --file .skein/Dockerfile --tag shop:840f0361bf3d .skein failed (exit 1)
+Changed so far:
++ .skein/.gitignore
++ .skein/Dockerfile
++ .skein/pyproject.toml
++ .skein/uv.lock
+ran: docker build --file .skein/Dockerfile --tag shop:840f0361bf3d .skein
+uv.lock takes packages from git. When a repository is private, run this again with --secret id=netrc,env=<a variable with the text of a netrc file>, or with --secret id=netrc,src=<a netrc file>
+--- end

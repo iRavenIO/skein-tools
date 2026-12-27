@@ -1,0 +1,15 @@
+exit: 0
+--- output
+usage: skein trigger [-h] [--color WHEN] init ...
+
+Write the files that start the flows by their START lines (trigger init).
+
+positional arguments:
+  init
+    init        Write a crontab, CI jobs or workflows.
+
+options:
+  -h, --help    show this help message and exit
+  --color WHEN  show colour: auto (in a terminal), always or never
+--- error stream
+--- end

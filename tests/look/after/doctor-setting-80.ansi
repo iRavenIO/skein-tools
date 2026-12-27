@@ -1,0 +1,10 @@
+[31mfailed[0m   [1mskein.toml:8:1[0m  [2mC002[0m  executors.order: must be an array of strings
+         Correct this setting in skein.toml.
+         [2mSkein does not know what to do with it.[0m
+
+[31mfailed[0m   [1mskein.toml:8:1[0m  [2mC002[0m
+         executors.order: must list distinct configured executor names
+         Correct this setting in skein.toml.
+         [2mSkein does not know what to do with it.[0m
+
+[1m[31mfailed[0m[0m   2 problems in 1 file

@@ -1,0 +1,12 @@
+exit: 0
+--- output
+drivers.files has no setting model; --model is not written
+~ skein.toml
++ config/drivers/files.yaml
+ran: uv add skein-drivers-files @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/files
+ran: uv run skein config drivers.files --json
+under a step line of a flow: WITH the files driver [files]
+
+$ uv run skein config drivers.files
+--- error stream
+--- end

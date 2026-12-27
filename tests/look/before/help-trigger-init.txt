@@ -1,0 +1,13 @@
+exit: 0
+--- output
+usage: skein trigger init [-h] [--writer name [name ...]] [--print] [--force]
+
+options:
+  -h, --help            show this help message and exit
+  --writer name [name ...]
+                        only these writers, such as crontab (default: every
+                        installed one)
+  --print               show the files, write nothing
+  --force               replace files that were edited or are not ours
+--- error stream
+--- end

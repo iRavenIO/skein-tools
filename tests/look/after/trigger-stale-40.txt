@@ -1,0 +1,10 @@
+ok       nothing to write: no START line
+         for these writers
+
+extra    .github/workflows/skein-daily.
+         yml
+extra    .gitlab/skein.gitlab-ci.yml
+extra    deploy/skein.crontab
+         No START line asks for these
+         files now. Remove them, or they
+         go on.

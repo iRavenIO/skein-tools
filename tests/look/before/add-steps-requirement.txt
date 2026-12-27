@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add steps: 'what is this?' is not a requirement (name @ git+..., name>=1)
+--- end

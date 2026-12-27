@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein ci init: .github/workflows/skein.yml exists; add --force to replace it
+--- end

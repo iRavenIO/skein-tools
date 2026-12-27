@@ -1,0 +1,15 @@
+exit: 0
+--- output
+usage: skein make [-h] [--color WHEN] step ...
+
+Write a project file from a template: make step <name>.
+
+positional arguments:
+  step
+    step        Write steps/<name>.py from a template.
+
+options:
+  -h, --help    show this help message and exit
+  --color WHEN  show colour: auto (in a terminal), always or never
+--- error stream
+--- end

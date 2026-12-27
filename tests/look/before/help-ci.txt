@@ -1,0 +1,15 @@
+exit: 0
+--- output
+usage: skein ci [-h] [--color WHEN] init ...
+
+Write a CI job for GitHub or GitLab (ci init).
+
+positional arguments:
+  init
+    init        Write a job that checks, runs and keeps the runs.
+
+options:
+  -h, --help    show this help message and exit
+  --color WHEN  show colour: auto (in a terminal), always or never
+--- error stream
+--- end

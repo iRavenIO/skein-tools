@@ -1,0 +1,9 @@
+ai
+data
+email
+github
+gitlab
+http
+jira
+mcp
+slack

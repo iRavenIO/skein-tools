@@ -1,0 +1,8 @@
+[1m[32mok[0m[0m       wrote the files that start the flows
+
+[2mnew[0m      .github/workflows/skein-daily.yml
+[2mnew[0m      .gitlab/skein.gitlab-ci.yml
+[2mnew[0m      deploy/skein.crontab
+[2mnew[0m      .skein-triggers.json
+
+[2mnext[0m     [2mread the first lines of each file, then commit them[0m

@@ -1,0 +1,7 @@
+ok       added the executor docker
+
+changed  skein.toml
+ran      uv add skein-executors-docker…
+
+next     make the image of its workers:
+         uv run skein image build

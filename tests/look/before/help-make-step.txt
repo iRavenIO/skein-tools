@@ -1,0 +1,23 @@
+exit: 0
+--- output
+usage: skein make step [-h] [--given | --when | --then | --otherwise SENTENCE]
+                       [--model] [--using SENTENCE] [--once TEMPLATE] [--test]
+                       name
+
+positional arguments:
+  name                  snake_case: write_answer
+
+options:
+  -h, --help            show this help message and exit
+  --given               use @given
+  --when                use @when (the default)
+  --then                use @then
+  --otherwise SENTENCE  a step for a line that has failed, and its test: 'the
+                        team is told {what}'
+  --model               a step that asks the model
+  --using SENTENCE      a step that asks several models: '[writer] writes and
+                        [judge] checks'
+  --once TEMPLATE       the natural key of what the step does: '{text}'
+  --test                also tests/test_<name>.py
+--- error stream
+--- end

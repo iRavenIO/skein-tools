@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add driver: no contract for a fake 'paint'; known: files, search, model, speech, decide, vectors, forecast, http, graphql, shell, email, github, gitlab, jira, slack, mcp
+--- end

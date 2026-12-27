@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein image build: no executor instance 'gpu' with an image; known: box
+--- end

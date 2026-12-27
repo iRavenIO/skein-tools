@@ -1,0 +1,6 @@
+[1m[31mfailed[0m[0m   cannot edit .gitlab-ci.yml (while scanning an anchor); add this to its
+         include list yourself, then run the command again
+         The command changes the file only when the rest of it stays the same.
+
+         Copy this line into the list include: of the file:
+           - local: .gitlab/skein.yml

@@ -1,0 +1,18 @@
+ok       wrote the step standard_answer
+         Edit its sentence and what
+         it does.
+
+new      steps/__init__.py
+new      steps/standard_answer.py
+new      tests/test_standard_answer.py
+
+flow     OTHERWISE the standard answer for some text is taken
+         It stands under the line that
+         may fail.
+         Its outputs take the place of
+         those of the line: give them
+         the same names and types.
+
+next
+
+uv run skein describe standard_answer

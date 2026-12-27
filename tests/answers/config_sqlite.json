@@ -1,0 +1,93 @@
+{
+  "settings": [
+    {
+      "address": "drivers.BINDING.metric",
+      "type": "str",
+      "value": "cosine",
+      "source": "default",
+      "secret": false,
+      "doc": "How far two vectors are apart: cosine or l2."
+    },
+    {
+      "address": "drivers.BINDING.overfetch",
+      "type": "int",
+      "value": 4,
+      "source": "default",
+      "secret": false,
+      "doc": "With `where`, or a compressed index: fetch this many times k, then choose."
+    },
+    {
+      "address": "drivers.BINDING.index",
+      "type": "str",
+      "value": "flat",
+      "source": "default",
+      "secret": false,
+      "doc": "flat: exact. ann: approximate, for many vectors."
+    },
+    {
+      "address": "drivers.BINDING.nbucket",
+      "type": "int",
+      "value": 64,
+      "source": "default",
+      "secret": false,
+      "doc": "ann: the number of buckets."
+    },
+    {
+      "address": "drivers.BINDING.quantizer",
+      "type": "str",
+      "value": "opq",
+      "source": "default",
+      "secret": false,
+      "doc": "ann: how to compress: none, pq, opq or bq."
+    },
+    {
+      "address": "drivers.BINDING.codesize",
+      "type": "int",
+      "value": 0,
+      "source": "default",
+      "secret": false,
+      "doc": "ann: bytes of a compressed vector. 0: vec1 decides."
+    },
+    {
+      "address": "drivers.BINDING.nprobe",
+      "type": "float",
+      "value": 0.05,
+      "source": "default",
+      "secret": false,
+      "doc": "ann: the buckets a query reads: a share below 1, a number from 1."
+    },
+    {
+      "address": "drivers.BINDING.extension_path",
+      "type": "str",
+      "value": "",
+      "source": "default",
+      "secret": false,
+      "doc": "A vec1 library built elsewhere."
+    },
+    {
+      "address": "drivers.BINDING.call_retries",
+      "type": "int",
+      "value": 3,
+      "source": "default",
+      "secret": false,
+      "doc": "How often one call is tried; 1 turns retries off."
+    },
+    {
+      "address": "drivers.BINDING.call_retry_max_wait_s",
+      "type": "float",
+      "value": 60.0,
+      "source": "default",
+      "secret": false,
+      "doc": "The longest wait between two tries."
+    },
+    {
+      "address": "drivers.BINDING.max_concurrent",
+      "type": "int",
+      "value": 0,
+      "source": "default",
+      "secret": false,
+      "doc": "How many calls run at a time; 0 is no limit."
+    }
+  ],
+  "problems": []
+}

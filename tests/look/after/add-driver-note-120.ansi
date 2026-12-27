@@ -1,0 +1,12 @@
+[1m[32mok[0m[0m       files is bound to skein_drivers_files:LocalFiles
+
+[1mchanged[0m  skein.toml
+[2mnew[0m      config/drivers/files.yaml
+[2mran[0m      [2muv add skein-drivers-files @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/files[0m
+
+[2mnote[0m     drivers.files has no setting model; --model is not written
+
+[2mflow[0m     WITH the files driver [files]
+         [2mIt stands under a step line.[0m
+
+[2mnext[0m     uv run skein check

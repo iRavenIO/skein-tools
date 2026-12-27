@@ -1,0 +1,27 @@
+[1m[32mok[0m[0m       made the project demo
+
+[2mnew[0m      skein.toml
+[2mnew[0m      flows/hello.skein
+[2mnew[0m      steps/__init__.py
+[2mnew[0m      steps/hello.py
+[2mnew[0m      .gitignore
+[2mnew[0m      README.md
+[2mnew[0m      .env.example
+[2mnew[0m      config/drivers/model.yaml
+[2mran[0m      [2muv init --bare --python 3.12 --no-workspace[0m
+[2mran[0m      [2muv add skein-core @ git+https://github.com/iRavenIO/Skein@main…[0m
+[2mran[0m      [2muv add --dev skein-tools @ git+https://github.com/iRavenIO/skein-tools…[0m
+
+[32mok[0m       skein check: no problems
+
+[1mmissing[0m  SKEIN_DRIVERS__MODEL__API_KEY
+         [2mset it in .env, or:[0m
+         read -s KEY && export SKEIN_DRIVERS__MODEL__API_KEY=$KEY
+[1mmissing[0m  the profile qwen has no address
+         set base_url in the settings file of drivers.model
+
+[1mmissing[0m  the name of the model
+         write model in config/drivers/model.yaml
+
+[2mnext[0m     cd demo
+         uv run skein run flows/hello.skein --input name=Mira

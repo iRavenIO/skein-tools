@@ -1,0 +1,19 @@
+ok       added the service assistant
+         It starts with a run that
+         serves it, and stops with it.
+
+changed  skein.toml
+ran      uv add skein-drivers-local[oll…
+
+flow     BACKGROUND:
+           SERVE the model [assistant]
+flow     WITH the model [assistant]
+         It stands under each line that
+         uses the model.
+
+note     Ollama itself has to be on the
+         machine: https://ollama.com
+
+next
+
+uv run skein config services.assistant

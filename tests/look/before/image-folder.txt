@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein image build: uv.lock takes own from a folder, which an image cannot have; take it from an index or from git
+--- end

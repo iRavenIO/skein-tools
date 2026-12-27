@@ -1,0 +1,21 @@
+ok       upgraded 2 of 3 packages
+
+changed  skein-core
+         1c5e8a40 -> 9d2f7b16
+         0.6.0 -> 0.9.2
+changed  skein-drivers-model
+         1c5e8a40 -> 9d2f7b16
+kept     skein-tools
+
+ran      uv run skein migrate with
+         changed flows/daily.skein:
+         lines 5, 9
+ran      uv run skein migrate requires
+         nothing to do: the project has
+         the forms of today
+
+changed  uv.lock
+ran      uv lock --upgrade-package…
+ran      uv sync
+
+next     uv run skein check

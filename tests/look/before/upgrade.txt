@@ -1,0 +1,27 @@
+exit: 0
+--- output
+before:
+  skein  0.6.0  1c5e8a40
+  skein-drivers-model  0.4.0  1c5e8a40
+  skein-tools  0.4.2  1c5e8a40
+
+after:
+  skein  1c5e8a40 -> 9d2f7b16  0.6.0 -> 0.9.2
+  skein-drivers-model  1c5e8a40 -> 9d2f7b16
+  skein-tools  unchanged
+
+skein migrate with:
+  changed flows/daily.skein: lines 5, 9
+
+skein migrate requires:
+  nothing to do: the project has the forms of today
+
+~ uv.lock
+ran: uv lock --upgrade-package skein --upgrade-package skein-drivers-model --upgrade-package skein-tools
+ran: uv sync
+ran: uv run skein migrate with
+ran: uv run skein migrate requires
+
+next: uv run skein check
+--- error stream
+--- end

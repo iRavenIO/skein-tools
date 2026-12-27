@@ -1,0 +1,23 @@
+exit: 0
+--- output
++ skein.toml
++ flows/hello.skein
++ steps/__init__.py
++ steps/hello.py
++ .gitignore
++ README.md
++ .env.example
+ran: uv init --bare --python 3.12
+ran: uv add skein @ git+https://github.com/iRavenIO/Skein@main
+ran: uv add --dev skein-tools @ git+https://github.com/iRavenIO/skein-tools@main pytest
+ran: uv run skein check
+
+skein check: ok
+no problems
+
+next, in <folder>/shop/demo:
+uv run skein run flows/hello.skein --input name=Mira
+uv run skein add driver model --use anthropic     # a real model
+uv run skein make step <name>                     # a step of your own
+--- error stream
+--- end

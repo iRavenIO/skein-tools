@@ -1,0 +1,15 @@
+exit: 0
+--- output
++ .github/workflows/skein.yml
+
+the flows need no secret
+
+two pipelines do not mix their runs: each has its own artifacts and its own run id
+
+each job has a machine of its own: what a job leaves on its machine is gone in the next one: a changed file of the checkout, an installed tool, a file in /tmp. Lines that need each other's files go into one job, with this setting in skein.toml:
+  [ci]
+  together = [["first key", "next key"]]
+
+next: commit the files and push
+--- error stream
+--- end

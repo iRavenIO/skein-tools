@@ -1,0 +1,19 @@
+[1m[32mok[0m[0m       model is bound to skein_drivers_model.anthropic:AnthropicModel
+         [2muse was fake:fixtures/model.yaml[0m
+
+[1mchanged[0m  skein.toml
+[2mnew[0m      config/drivers/model.yaml
+[2mnew[0m      .env.example
+[2mran[0m      [2muv add skein-drivers-model[anthropic] @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packag…[0m
+
+[1mmissing[0m  SKEIN_DRIVERS__MODEL__API_KEY
+         [2mset it in .env, or:[0m
+         read -s KEY && export SKEIN_DRIVERS__MODEL__API_KEY=$KEY
+
+[2mflow[0m     WITH the model driver [model]
+         [2mIt stands under a step line.[0m
+
+[1mmissing[0m  the name of the model
+         write model in config/drivers/model.yaml
+
+[2mnext[0m     uv run skein config drivers.model

@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add store: skein.toml has a [store] already; its runs stay there. Remove it first
+--- end

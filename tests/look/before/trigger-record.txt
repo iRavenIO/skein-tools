@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein trigger init: .skein-triggers.json cannot be read: restore it or remove it
+--- end

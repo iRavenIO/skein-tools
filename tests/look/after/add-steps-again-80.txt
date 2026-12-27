@@ -1,0 +1,3 @@
+ok       skein-steps-data is used already
+
+ok       skein check: no problems

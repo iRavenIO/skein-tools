@@ -1,0 +1,11 @@
+uv       error: No answer from github.com
+           Check the network.
+
+failed
+
+uv add \
+  'skein-drivers-model[anthropic] @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/model'
+
+failed   uv add failed (exit 2)
+         Correct it, then run the command again.
+         The package is not installed, so the project was not changed for it.

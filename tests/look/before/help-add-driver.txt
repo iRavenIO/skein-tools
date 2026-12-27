@@ -1,0 +1,16 @@
+exit: 0
+--- output
+usage: skein add driver [-h] [--use USE] [--profile PROFILE] [--model MODEL]
+                        binding
+
+positional arguments:
+  binding            files, search, model, speech, decide, vectors, http,
+                     graphql, shell, email, github, gitlab, jira, slack, mcp
+
+options:
+  -h, --help         show this help message and exit
+  --use USE          a provider of the catalog, fake:<file>, or module:Class
+  --profile PROFILE  a known model server, such as deepseek (model only)
+  --model MODEL      the model name, written as model:
+--- error stream
+--- end

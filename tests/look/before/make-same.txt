@@ -1,0 +1,9 @@
+exit: 2
+--- output
++ steps/__init__.py
++ steps/write_answer.py
+--- error stream
+skein make step: steps/write_answer.py is written but:
+  P001 WHEN 'write answer some text' matches two or more steps in source 'steps/' (Make these patterns distinct: write answer {text}, write answer {text})
+Edit the pattern, then: uv run skein check
+--- end

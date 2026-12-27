@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein ci init: '../no.skein' is outside the project <folder>/shop
+--- end

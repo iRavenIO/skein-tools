@@ -1,0 +1,22 @@
+[1m[32mok[0m[0m       the project uses skein-steps-ai
+
+[1mchanged[0m  skein.toml
+[2mran[0m      [2muv add skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/ai[0m
+
+[1mmissing[0m  a driver for files
+         uv run skein add driver files --use local
+[1mmissing[0m  a driver for model
+         uv run skein add driver model --use anthropic
+[1mmissing[0m  a driver for search
+         uv run skein add driver search --use local
+[1mmissing[0m  a driver for speech, only for transcribe,
+         transcribe_with_timings, speak
+         uv run skein add driver speech --use openai
+[1mmissing[0m  a driver for decide, only for classify, classify_at, screen_text_at
+         uv run skein add driver decide --use typesafe
+[1mmissing[0m  a driver for forecast, only for forecast
+         uv run skein add driver forecast --use local
+[1mmissing[0m  a driver for vectors, only for index_vectors, retrieve_similar
+         uv run skein add driver vectors --use sqlite
+
+[32mok[0m       skein check: no problems

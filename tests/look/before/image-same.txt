@@ -1,0 +1,9 @@
+exit: 0
+--- output
++ .skein/.gitignore
++ .skein/Dockerfile
++ .skein/pyproject.toml
++ .skein/uv.lock
+ran: docker build --file .skein/Dockerfile --tag shop:dbab12665d98 .skein
+--- error stream
+--- end

@@ -1,0 +1,6 @@
+exit: 2
+--- output
+--- error stream
+skein doctor: cannot load skein.toml: Expected ']' at the end of a table declaration (at line 1, column 5)
+correct skein.toml first
+--- end

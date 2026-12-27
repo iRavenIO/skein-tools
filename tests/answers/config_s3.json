@@ -1,0 +1,140 @@
+{
+  "settings": [
+    {
+      "address": "drivers.BINDING.root",
+      "type": "str",
+      "value": ".",
+      "source": "default",
+      "secret": false,
+      "doc": "The folder relative paths start from, relative to the project root."
+    },
+    {
+      "address": "drivers.BINDING.encoding",
+      "type": "str",
+      "value": "utf-8",
+      "source": "default",
+      "secret": false,
+      "doc": "The encoding of every text format."
+    },
+    {
+      "address": "drivers.BINDING.snapshot",
+      "type": "bool",
+      "value": true,
+      "source": "default",
+      "secret": false,
+      "doc": "index makes a snapshot of the file. With false, source is the original and every slice checks it for changes."
+    },
+    {
+      "address": "drivers.BINDING.endpoint_url",
+      "type": "str",
+      "value": "",
+      "source": "default",
+      "secret": false,
+      "doc": "The address of the store. Empty: AWS."
+    },
+    {
+      "address": "drivers.BINDING.region",
+      "type": "str",
+      "value": "",
+      "source": "default",
+      "secret": false,
+      "doc": "The region; some stores need auto or us-east-1."
+    },
+    {
+      "address": "drivers.BINDING.addressing_style",
+      "type": "str",
+      "value": "auto",
+      "source": "default",
+      "secret": false,
+      "doc": "auto, path or virtual. Many stores of one's own need path."
+    },
+    {
+      "address": "drivers.BINDING.checksums",
+      "type": "str",
+      "value": "when_required",
+      "source": "default",
+      "secret": false,
+      "doc": "when_required, or when_supported (not every store takes these)."
+    },
+    {
+      "address": "drivers.BINDING.multipart_chunk_mb",
+      "type": "int",
+      "value": 16,
+      "source": "default",
+      "secret": false,
+      "doc": "The size of a part of a large upload, in MiB."
+    },
+    {
+      "address": "drivers.BINDING.timeout_s",
+      "type": "float",
+      "value": 60.0,
+      "source": "default",
+      "secret": false,
+      "doc": "Seconds without an answer before a request gives up."
+    },
+    {
+      "address": "drivers.BINDING.access_key_id",
+      "type": "str",
+      "value": null,
+      "source": "missing",
+      "secret": true,
+      "doc": "The access key."
+    },
+    {
+      "address": "drivers.BINDING.secret_access_key",
+      "type": "str",
+      "value": null,
+      "source": "missing",
+      "secret": true,
+      "doc": "The secret key of the access key."
+    },
+    {
+      "address": "drivers.BINDING.probe_bucket",
+      "type": "str",
+      "value": "",
+      "source": "default",
+      "secret": false,
+      "doc": "The bucket that `probe` writes a small object into."
+    },
+    {
+      "address": "drivers.BINDING.call_retries",
+      "type": "int",
+      "value": 3,
+      "source": "default",
+      "secret": false,
+      "doc": "How often one call is tried; 1 turns retries off."
+    },
+    {
+      "address": "drivers.BINDING.call_retry_max_wait_s",
+      "type": "float",
+      "value": 60.0,
+      "source": "default",
+      "secret": false,
+      "doc": "The longest wait between two tries."
+    },
+    {
+      "address": "drivers.BINDING.max_concurrent",
+      "type": "int",
+      "value": 0,
+      "source": "default",
+      "secret": false,
+      "doc": "How many calls run at a time; 0 is no limit."
+    }
+  ],
+  "problems": [
+    {
+      "code": "C003",
+      "message": "drivers.BINDING.access_key_id is required and has no value",
+      "file": "PROJECT/skein.toml",
+      "line": 1,
+      "hint": "Set SKEIN_DRIVERS__ENV_BINDING__ACCESS_KEY_ID in the environment."
+    },
+    {
+      "code": "C003",
+      "message": "drivers.BINDING.secret_access_key is required and has no value",
+      "file": "PROJECT/skein.toml",
+      "line": 1,
+      "hint": "Set SKEIN_DRIVERS__ENV_BINDING__SECRET_ACCESS_KEY in the environment."
+    }
+  ]
+}

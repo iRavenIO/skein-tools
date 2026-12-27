@@ -1,0 +1,11 @@
+new      .skein/.gitignore
+new      .skein/Dockerfile
+new      .skein/pyproject.toml
+new      .skein/uv.lock
+failed   docker build --file .skein/Dockerfile --tag shop:840f0361bf3d .skein
+
+failed   docker build failed (exit 1)
+         When a repository is private, run this again with
+         --secret id=netrc,env=<a variable with the text of a netrc file>, or
+         with --secret id=netrc,src=<a netrc file>.
+         uv.lock takes packages from git.

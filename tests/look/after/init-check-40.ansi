@@ -1,0 +1,25 @@
+[1m[32mok[0m[0m       made the project demo
+
+[2mnew[0m      skein.toml
+[2mnew[0m      flows/hello.skein
+[2mnew[0m      steps/__init__.py
+[2mnew[0m      steps/hello.py
+[2mnew[0m      .gitignore
+[2mnew[0m      README.md
+[2mnew[0m      .env.example
+[2mran[0m      [2muv init --bare --python 3.12…[0m
+[2mran[0m      [2muv add skein-core @…[0m
+[2mran[0m      [2muv add --dev skein-tools @…[0m
+
+[31mfailed[0m   skein check
+         flows/hello.skein:4:3: no THEN
+         step matches 'hello is said to
+         Mira' (P002)
+           [2mEach step line is the[0m
+         [2msentence of one step.[0m
+           Correct the line, or write
+         the step.
+
+[2mnext[0m     [2mcorrect the line, then:[0m
+         cd demo
+         uv run skein check

@@ -1,0 +1,15 @@
+[2muv[0m       [2merror: No answer[0m
+         [2mfrom github.com[0m
+         [2m  Check the network.[0m
+
+[31mfailed[0m
+
+uv add \
+  'skein-drivers-model[anthropic] @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/model'
+
+[1m[31mfailed[0m[0m   uv add failed (exit 2)
+         Correct it, then run the
+         command again.
+         [2mThe package is not installed,[0m
+         [2mso the project was not changed[0m
+         [2mfor it.[0m

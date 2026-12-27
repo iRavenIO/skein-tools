@@ -1,0 +1,4 @@
+[1m[32mok[0m[0m       skein.toml has the store
+         s3://runs/shop: it is kept
+
+[2mran[0m      [2muv add skein-stores-s3 @…[0m

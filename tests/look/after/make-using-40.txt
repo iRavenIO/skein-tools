@@ -1,0 +1,17 @@
+ok       wrote the step check_answer
+         Edit its sentence and what
+         it does.
+
+new      steps/__init__.py
+new      steps/check_answer.py
+
+flow     WHEN check answer some text
+           AS [check_answer]
+           WITH [writer] writes and [judge] checks
+         Put bindings of skein.toml in
+         the [ ] of WITH.
+
+next
+
+uv run skein describe \
+  "WHEN check answer some text"

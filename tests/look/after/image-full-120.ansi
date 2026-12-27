@@ -1,0 +1,14 @@
+[1m[32mok[0m[0m       built and pushed shop:dbab12665d98-full-<hash>
+
+[2mnew[0m      .skein/.gitignore
+[2mnew[0m      .skein/Dockerfile
+[2mnew[0m      .skein/pyproject.toml
+[2mnew[0m      .skein/uv.lock
+[2mnew[0m      .skein/project.tar
+[2mran[0m      [2mdocker build --file .skein/Dockerfile --tag shop:dbab12665d98-full-<hash> .skein[0m
+[2mran[0m      [2mdocker push shop:dbab12665d98-full-<hash>[0m
+
+[2mnote[0m     the project in it is used with project = "image" in [executors.box]
+
+[2mnext[0m     [2mwrite this in the options of [executors.box] of skein.toml:[0m
+         image = "shop:dbab12665d98-full-<hash>"

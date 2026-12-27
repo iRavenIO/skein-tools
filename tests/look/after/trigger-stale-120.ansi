@@ -1,0 +1,6 @@
+[1m[32mok[0m[0m       nothing to write: no START line for these writers
+
+[1mextra[0m    .github/workflows/skein-daily.yml
+[1mextra[0m    .gitlab/skein.gitlab-ci.yml
+[1mextra[0m    deploy/skein.crontab
+         No START line asks for these files now. Remove them, or they go on.

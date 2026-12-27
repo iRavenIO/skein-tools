@@ -1,0 +1,11 @@
+exit: 1
+--- output
++ .github/workflows/skein-daily.yml
++ .skein-triggers.json
+
+next: read the first lines of each file, then commit them
+--- error stream
+
+github-actions does not start:
+  flows/often.skein (crontab, gitlab-ci do)
+--- end

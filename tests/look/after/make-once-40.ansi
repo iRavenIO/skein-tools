@@ -1,0 +1,15 @@
+[1m[32mok[0m[0m       wrote the step send_reply
+         [2mEdit its sentence and what[0m
+         [2mit does.[0m
+
+[2mnew[0m      steps/__init__.py
+[2mnew[0m      steps/send_reply.py
+
+[2mflow[0m     THEN send reply some text
+           AS [send_reply]
+           ONCE for each text
+
+[2mnext[0m
+
+uv run skein describe \
+  "THEN send reply some text"

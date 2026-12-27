@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein make step: --otherwise: {a} has the type 'row'; this command writes str, any, int, float, list. Leave the type out and write it into the step by hand
+--- end

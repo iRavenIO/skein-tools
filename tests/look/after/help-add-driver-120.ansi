@@ -1,0 +1,17 @@
+[1musage:[0m skein add driver [options] binding
+
+Install a driver, bind it, write its settings.
+
+[1marguments[0m
+  binding         files, search, model, speech, decide, vectors, forecast, http,
+                  graphql, shell, email, github, gitlab, jira, slack, mcp,
+                  argo_cd, argo_workflows, artifactory, azure_devops, bitbucket,
+                  confluence, discord, gitea, jenkins, linear, mattermost,
+                  nexus, notion, oci, sentry, snyk, sonarqube, teams,
+                  telegram, youtrack
+
+[1moptions[0m
+  -h, --help      show this help
+  --use PROVIDER  a provider of the catalog, fake:<file>, or module:Class
+  --profile NAME  a known model server, such as deepseek (model only)
+  --model NAME    the model name, written as model:

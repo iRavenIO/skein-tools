@@ -1,0 +1,21 @@
+exit: 0
+--- output
+drivers.model: use was fake:fixtures/model.yaml
+~ skein.toml
++ config/drivers/model.yaml
++ .env.example
+ran: uv add skein-drivers-model[anthropic] @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/model
+ran: uv run skein config drivers.model --json
+set SKEIN_DRIVERS__MODEL__API_KEY (in .env, or: read -s KEY && export SKEIN_DRIVERS__MODEL__API_KEY=$KEY)
+under a step line of a flow: WITH the model driver [model]
+
+$ uv run skein config drivers.model
+drivers.model.api_key = <missing> (missing)
+drivers.model.model = <missing> (missing)
+drivers.model.max_tokens = 1024 (default)
+drivers.model.timeout_s = 60.0 (default)
+skein.toml:1:1: drivers.model.api_key is required and has no value (C003)
+  What it belongs to cannot start without it.
+  Set SKEIN_DRIVERS__MODEL__API_KEY in the environment.
+--- error stream
+--- end

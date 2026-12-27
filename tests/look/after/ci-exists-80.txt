@@ -1,0 +1,3 @@
+failed   .github/workflows/skein.yml exists
+         The file may have changes of your own.
+         look at it first, then run: uv run skein ci init github --force

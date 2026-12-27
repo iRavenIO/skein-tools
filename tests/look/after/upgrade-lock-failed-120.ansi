@@ -1,0 +1,8 @@
+[2muv[0m       [2merror: No answer from github.com[0m
+         [2m  Check the network.[0m
+
+[31mfailed[0m   uv lock --upgrade-package skein-core --upgrade-package skein-drivers-model --upgrade-package skein-tools
+
+[1m[31mfailed[0m[0m   uv lock failed (exit 2)
+         Correct it, then run the command again.
+         [2muv.lock was not changed: it is as it was before the command.[0m

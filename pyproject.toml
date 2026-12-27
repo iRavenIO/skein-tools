@@ -1,0 +1,184 @@
+[project]
+name = "skein-tools"
+version = "0.7.0"
+description = "Commands that set up a Skein project and keep it current: init, make, add, upgrade, ci, image, trigger, doctor"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "iRaven" }]
+keywords = ["skein", "workflow", "pipeline", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+requires-python = ">=3.11"
+dependencies = ["skein-core>=0.11.0,<2", "tomlkit>=0.13", "PyYAML>=6"]
+
+[project.urls]
+Homepage = "https://skein.iraven.io"
+Source = "https://github.com/iRavenIO/skein-tools"
+
+[project.entry-points."skein.commands"]
+init = "skein_tools.init:command"
+make = "skein_tools.make:command"
+add = "skein_tools.add:command"
+upgrade = "skein_tools.upgrade:command"
+ci = "skein_tools.ci:command"
+image = "skein_tools.image:command"
+doctor = "skein_tools.doctor:command"
+trigger = "skein_tools.trigger:command"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/CHANGELOG.md"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skein_tools"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "ruff",
+  "mypy",
+  "types-PyYAML",
+  "skein-drivers-argo-cd",
+  "skein-drivers-argo-workflows",
+  "skein-drivers-artifactory",
+  "skein-drivers-azure-devops",
+  "skein-drivers-bitbucket",
+  "skein-drivers-confluence",
+  "skein-drivers-discord",
+  "skein-drivers-gitea",
+  "skein-drivers-jenkins",
+  "skein-drivers-linear",
+  "skein-drivers-mattermost",
+  "skein-drivers-nexus",
+  "skein-drivers-notion",
+  "skein-drivers-oci",
+  "skein-drivers-queue",
+  "skein-drivers-sentry",
+  "skein-drivers-snyk",
+  "skein-drivers-sonarqube",
+  "skein-drivers-sql",
+  "skein-drivers-teams",
+  "skein-drivers-telegram",
+  "skein-drivers-youtrack",
+  "skein-drivers-decide",
+  "skein-drivers-email",
+  "skein-drivers-files",
+  "skein-drivers-forecast",
+  "skein-drivers-github",
+  "skein-drivers-gitlab",
+  "skein-drivers-graphql",
+  "skein-drivers-http",
+  "skein-drivers-jira",
+  "skein-drivers-local",
+  "skein-drivers-mcp",
+  "skein-drivers-model[openai,anthropic,gemini,minimax]",
+  "skein-drivers-s3",
+  "skein-drivers-search",
+  "skein-drivers-shell",
+  "skein-drivers-slack",
+  "skein-drivers-vectors",
+  "skein-executors-docker",
+  "skein-stores-s3",
+  "skein-tracing-otlp",
+  "skein-steps-data",
+  "skein-steps-ai",
+  "skein-steps-email",
+  "skein-steps-github",
+  "skein-steps-gitlab",
+  "skein-steps-http",
+  "skein-steps-jira",
+  "skein-steps-mcp",
+  "skein-steps-slack",
+]
+
+[tool.uv]
+# Python from uv itself. The one from python.org for macOS cannot load SQLite extensions.
+python-preference = "only-managed"
+
+[tool.uv.sources]
+skein-core = { git = "https://github.com/iRavenIO/Skein", branch = "main" }
+skein-drivers-argo-cd = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/argo_cd" }
+skein-drivers-argo-workflows = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/argo_workflows" }
+skein-drivers-artifactory = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/artifactory" }
+skein-drivers-azure-devops = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/azure_devops" }
+skein-drivers-bitbucket = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/bitbucket" }
+skein-drivers-confluence = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/confluence" }
+skein-drivers-discord = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/discord" }
+skein-drivers-gitea = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/gitea" }
+skein-drivers-jenkins = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/jenkins" }
+skein-drivers-linear = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/linear" }
+skein-drivers-mattermost = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/mattermost" }
+skein-drivers-nexus = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/nexus" }
+skein-drivers-notion = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/notion" }
+skein-drivers-oci = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/oci" }
+skein-drivers-queue = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/queue" }
+skein-drivers-sentry = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/sentry" }
+skein-drivers-snyk = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/snyk" }
+skein-drivers-sonarqube = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/sonarqube" }
+skein-drivers-sql = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/sql" }
+skein-drivers-teams = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/teams" }
+skein-drivers-telegram = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/telegram" }
+skein-drivers-youtrack = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/youtrack" }
+skein-drivers-decide = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/decide" }
+skein-drivers-email = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/email" }
+skein-drivers-files = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/files" }
+skein-drivers-forecast = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/forecast" }
+skein-drivers-github = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/github" }
+skein-drivers-gitlab = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/gitlab" }
+skein-drivers-graphql = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/graphql" }
+skein-drivers-http = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/http" }
+skein-drivers-jira = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/jira" }
+skein-drivers-local = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/local" }
+skein-drivers-mcp = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/mcp" }
+skein-drivers-model = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/model" }
+skein-drivers-s3 = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/s3" }
+skein-drivers-search = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/search" }
+skein-drivers-shell = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/shell" }
+skein-drivers-slack = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/slack" }
+skein-drivers-vectors = { git = "https://github.com/iRavenIO/skein-drivers", branch = "main", subdirectory = "packages/vectors" }
+skein-executors-docker = { git = "https://github.com/iRavenIO/skein-platform", branch = "main", subdirectory = "packages/executors-docker" }
+skein-stores-s3 = { git = "https://github.com/iRavenIO/skein-platform", branch = "main", subdirectory = "packages/stores-s3" }
+skein-tracing-otlp = { git = "https://github.com/iRavenIO/skein-platform", branch = "main", subdirectory = "packages/tracing-otlp" }
+skein-steps-data = { git = "https://github.com/iRavenIO/skein-steps", branch = "main", subdirectory = "packages/data" }
+skein-steps-ai = { git = "https://github.com/iRavenIO/skein-steps", branch = "main", subdirectory = "packages/ai" }
+skein-steps-email = { git = "https://github.com/iRavenIO/skein-steps", branch = "main", subdirectory = "packages/email" }
+skein-steps-github = { git = "https://github.com/iRavenIO/skein-steps", branch = "main", subdirectory = "packages/github" }
+skein-steps-gitlab = { git = "https://github.com/iRavenIO/skein-steps", branch = "main", subdirectory = "packages/gitlab" }
+skein-steps-http = { git = "https://github.com/iRavenIO/skein-steps", branch = "main", subdirectory = "packages/http" }
+skein-steps-jira = { git = "https://github.com/iRavenIO/skein-steps", branch = "main", subdirectory = "packages/jira" }
+skein-steps-mcp = { git = "https://github.com/iRavenIO/skein-steps", branch = "main", subdirectory = "packages/mcp" }
+skein-steps-slack = { git = "https://github.com/iRavenIO/skein-steps", branch = "main", subdirectory = "packages/slack" }
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["skein_tools"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = ["src"]
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["skein_tools", "skein_tools.*"]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: runs uv and git against GitHub in a temporary folder; needs the network"]

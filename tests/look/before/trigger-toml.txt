@@ -1,0 +1,7 @@
+exit: 2
+--- output
+--- error stream
+skein trigger init: executors.order: must be an array of strings
+executors.order: must list distinct configured executor names
+correct skein.toml first
+--- end

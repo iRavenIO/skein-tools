@@ -1,0 +1,148 @@
+{
+  "settings": [
+    {
+      "address": "drivers.BINDING.api_key",
+      "type": "str",
+      "value": null,
+      "source": "missing",
+      "secret": true,
+      "doc": "The API key of the provider."
+    },
+    {
+      "address": "drivers.BINDING.model",
+      "type": "str",
+      "value": null,
+      "source": "missing",
+      "secret": false,
+      "doc": "The model name. There is no default: say which one a run uses."
+    },
+    {
+      "address": "drivers.BINDING.max_tokens",
+      "type": "int",
+      "value": 1024,
+      "source": "default",
+      "secret": false,
+      "doc": "Tokens an answer may have, when the call gives 0."
+    },
+    {
+      "address": "drivers.BINDING.temperature",
+      "type": "float | None",
+      "value": null,
+      "source": "default",
+      "secret": false,
+      "doc": "Sampling temperature, when the call gives none. None sends nothing."
+    },
+    {
+      "address": "drivers.BINDING.timeout_s",
+      "type": "float",
+      "value": 60.0,
+      "source": "default",
+      "secret": false,
+      "doc": "Seconds before a request gives up."
+    },
+    {
+      "address": "drivers.BINDING.log_prompts",
+      "type": "bool",
+      "value": false,
+      "source": "default",
+      "secret": false,
+      "doc": "Log prompt and answer text at debug level."
+    },
+    {
+      "address": "drivers.BINDING.on_unsupported",
+      "type": "str",
+      "value": "drop",
+      "source": "default",
+      "secret": false,
+      "doc": "drop: leave out an optional setting the model refuses. fail: raise its error."
+    },
+    {
+      "address": "drivers.BINDING.extra_params",
+      "type": "dict",
+      "value": {},
+      "source": "default",
+      "secret": false,
+      "doc": "Sent as given in the body of each question, after everything else."
+    },
+    {
+      "address": "drivers.BINDING.base_url",
+      "type": "str",
+      "value": "",
+      "source": "default",
+      "secret": false,
+      "doc": "Another endpoint (a proxy, a compatible server). Empty: the profile's, else the SDK default."
+    },
+    {
+      "address": "drivers.BINDING.profile",
+      "type": "str",
+      "value": "",
+      "source": "default",
+      "secret": false,
+      "doc": "A known server: its base_url and structured_mode, for those not set here."
+    },
+    {
+      "address": "drivers.BINDING.structured_mode",
+      "type": "str",
+      "value": "",
+      "source": "default",
+      "secret": false,
+      "doc": "How structured asks: native, tool (one forced tool) or json (the schema as text). Empty: the profile's, else native."
+    },
+    {
+      "address": "drivers.BINDING.organization",
+      "type": "str",
+      "value": "",
+      "source": "default",
+      "secret": false,
+      "doc": "The OpenAI organization. Empty: none."
+    },
+    {
+      "address": "drivers.BINDING.embedding_model",
+      "type": "str",
+      "value": "",
+      "source": "default",
+      "secret": false,
+      "doc": "The model of embed, for example text-embedding-3-small. Empty: no embed."
+    },
+    {
+      "address": "drivers.BINDING.call_retries",
+      "type": "int",
+      "value": 3,
+      "source": "default",
+      "secret": false,
+      "doc": "How often one call is tried; 1 turns retries off."
+    },
+    {
+      "address": "drivers.BINDING.call_retry_max_wait_s",
+      "type": "float",
+      "value": 60.0,
+      "source": "default",
+      "secret": false,
+      "doc": "The longest wait between two tries."
+    },
+    {
+      "address": "drivers.BINDING.max_concurrent",
+      "type": "int",
+      "value": 0,
+      "source": "default",
+      "secret": false,
+      "doc": "How many calls run at a time; 0 is no limit."
+    }
+  ],
+  "problems": [
+    {
+      "code": "C003",
+      "message": "drivers.BINDING.api_key is required and has no value",
+      "file": "PROJECT/skein.toml",
+      "line": 1,
+      "hint": "Set SKEIN_DRIVERS__ENV_BINDING__API_KEY in the environment."
+    },
+    {
+      "code": "C003",
+      "message": "drivers.BINDING.model is required and has no value",
+      "file": "PROJECT/skein.toml",
+      "line": 1,
+      "hint": "Write model in PROJECT/config/drivers/BINDING.yaml, or set SKEIN_DRIVERS__ENV_BINDING__MODEL in the environment."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein init: unknown model provider 'nothing'; known: fake, openai, anthropic, minimax, gemini, deepseek, kimi, glm, qwen, mistral, openrouter, together, fireworks, groq, ollama, vllm, lmstudio
+--- end

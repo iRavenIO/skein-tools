@@ -1,0 +1,28 @@
+ok       upgraded 2 of 3 packages
+
+changed  skein-core
+         1c5e8a40 -> 9d2f7b16
+         0.6.0 -> 0.9.2
+changed  skein-drivers-model
+         1c5e8a40 -> 9d2f7b16
+kept     skein-tools
+
+ran      uv run skein migrate with
+         changed flows/daily.skein:
+         lines 5, 9
+failed   uv run skein migrate requires
+         flows/daily.skein:9: the tag
+         [gpu fast] is no word; change
+         it by hand
+
+changed  uv.lock
+ran      uv lock --upgrade-package…
+ran      uv sync
+
+failed   the packages are upgraded, but
+         some lines keep an old form
+         A migration leaves a line that
+         it cannot change without
+         a doubt.
+         change them by hand, then run:
+         uv run skein migrate requires

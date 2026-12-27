@@ -1,0 +1,16 @@
+uv       error: No answer
+         from github.com
+           Check the network.
+
+failed
+
+uv lock --upgrade-package skein-core \
+  --upgrade-package \
+  skein-drivers-model \
+  --upgrade-package skein-tools
+
+failed   uv lock failed (exit 2)
+         Correct it, then run the
+         command again.
+         uv.lock was not changed: it is
+         as it was before the command.

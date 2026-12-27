@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein make step: 'Write-Answer' is not a snake_case name (write_answer)
+--- end

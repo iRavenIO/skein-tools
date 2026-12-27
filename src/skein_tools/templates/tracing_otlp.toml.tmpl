@@ -1,0 +1,9 @@
+# Sends the spans of each run to an OpenTelemetry backend, such as a collector or Langfuse. The
+# prompts and answers of models are in them, with the secrets masked. Headers, such as a key, come
+# from SKEIN_SERVICES__TRACING__HEADERS only: name=value, with commas between them.
+[tracing]
+use = "otlp"  # the tracer
+endpoint = "http://localhost:4318"  # the receiver; /v1/traces is added
+service_name = "${name}"  # the name of the project in the backend
+# timeout = 5  # seconds to wait for the receiver; keep it below 8
+# max_capture_bytes = 65536  # the most that is kept of a request, and of an answer

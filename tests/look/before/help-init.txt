@@ -1,0 +1,23 @@
+exit: 0
+--- output
+usage: skein init [-h] [--steps STEPS] [--model MODEL] [--python PYTHON]
+                  [--color WHEN]
+                  [folder]
+
+Make a Skein project that runs at once, without a key.
+
+positional arguments:
+  folder           made if missing (default .)
+
+options:
+  -h, --help       show this help message and exit
+  --steps STEPS    step packages, a comma list of: data, ai, http, email,
+                   github, gitlab, jira, slack, mcp; or none (default data,ai)
+  --model MODEL    fake, or a model provider or profile: openai, anthropic,
+                   minimax, gemini, deepseek, kimi, glm, qwen, mistral,
+                   openrouter, together, fireworks, groq, ollama, vllm,
+                   lmstudio (default fake)
+  --python PYTHON  passed to uv init (default 3.12)
+  --color WHEN     show colour: auto (in a terminal), always or never
+--- error stream
+--- end

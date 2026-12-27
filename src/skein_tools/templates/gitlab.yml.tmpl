@@ -1,0 +1,19 @@
+# Checks and runs the Skein flows of this project. Written by `skein ci init gitlab`.
+${reads}skein:
+  image: ghcr.io/astral-sh/uv:python3.12-bookworm
+  script:
+    - uv sync
+    - uv run skein check
+    - uv run skein run ${target}
+  after_script:
+    - |
+      uv run skein runs | cut -d ' ' -f 1 | while read -r id; do
+        uv run skein export "$$id" out --include all --archive < /dev/null
+      done
+  # Exit status 5: passed with problems. The job shows a warning.
+  allow_failure:
+    exit_codes: [5]
+  artifacts:
+    when: always
+    paths:
+      - out/

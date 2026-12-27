@@ -1,0 +1,22 @@
+ok       made the project demo
+
+new      skein.toml
+new      flows/hello.skein
+new      steps/__init__.py
+new      steps/hello.py
+new      fixtures/model.yaml
+new      .gitignore
+new      README.md
+new      .env.example
+new      config/drivers/files.yaml
+new      config/drivers/search.yaml
+ran      uv init --bare --python 3.12…
+ran      uv add skein-core @…
+ran      uv add --dev skein-tools @…
+
+ok       skein check: no problems
+
+next     cd demo
+
+uv run skein run flows/hello.skein \
+  --input name=Mira

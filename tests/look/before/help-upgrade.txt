@@ -1,0 +1,12 @@
+exit: 0
+--- output
+usage: skein upgrade [-h] [--dry-run] [--color WHEN]
+
+Upgrade every Skein package of the project together.
+
+options:
+  -h, --help    show this help message and exit
+  --dry-run     print the uv commands and change nothing
+  --color WHEN  show colour: auto (in a terminal), always or never
+--- error stream
+--- end

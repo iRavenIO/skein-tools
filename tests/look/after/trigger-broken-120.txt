@@ -1,0 +1,10 @@
+failed   flows/bad.skein:3:3  P002
+         no START step matches 'when nobody knows this step'
+         Closest patterns:
+           every day at {time}
+           every {interval}
+         Each step line is the sentence of one step.
+
+failed   nothing was written
+         Correct it, then run the command again.
+         A flow that cannot be read would lose its schedule.

@@ -1,0 +1,9 @@
+ok       wrote the step write_answer
+         Edit its sentence and what it does.
+
+new      steps/__init__.py
+new      steps/write_answer.py
+
+flow     WHEN write answer some text
+
+next     uv run skein describe "WHEN write answer some text"

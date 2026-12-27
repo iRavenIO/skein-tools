@@ -1,0 +1,11 @@
+exit: 0
+--- output
+usage: skein add executor [-h] name
+
+positional arguments:
+  name        docker
+
+options:
+  -h, --help  show this help message and exit
+--- error stream
+--- end

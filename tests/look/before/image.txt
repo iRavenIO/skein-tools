@@ -1,0 +1,11 @@
+exit: 0
+--- output
++ .skein/.gitignore
++ .skein/Dockerfile
++ .skein/pyproject.toml
++ .skein/uv.lock
+ran: docker build --file .skein/Dockerfile --tag shop:dbab12665d98 .skein
+
+next: in the options of [executors.box] of skein.toml, image = "shop:dbab12665d98"
+--- error stream
+--- end

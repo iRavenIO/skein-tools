@@ -1,0 +1,6 @@
+exit: 2
+--- output
+--- error stream
+skein ci init: cannot edit .gitlab-ci.yml (while scanning an anchor); add this to its include list yourself, then run the command again:
+  - local: .gitlab/skein.yml
+--- end

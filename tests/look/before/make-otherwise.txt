@@ -1,0 +1,13 @@
+exit: 0
+--- output
++ steps/__init__.py
++ steps/standard_answer.py
++ tests/test_standard_answer.py
+
+in a flow, under the line that may fail:
+    OTHERWISE the standard answer for some text is taken
+Its outputs take the place of those of the line: give them the same names and types.
+
+next: uv run skein describe standard_answer
+--- error stream
+--- end

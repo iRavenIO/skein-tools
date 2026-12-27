@@ -1,0 +1,21 @@
+[1m[32mok[0m[0m       this is a dry run: nothing
+         is changed
+
+[2mpackage[0m              [2mversion[0m  [2mcommit[0m
+skein-core           0.6.0    [2m1c5e8a40[0m
+skein-drivers-model  0.4.0    [2m1c5e8a40[0m
+skein-tools          0.4.2    [2m1c5e8a40[0m
+
+[2mplan[0m
+
+uv lock --upgrade-package skein-core \
+  --upgrade-package \
+  skein-drivers-model \
+  --upgrade-package skein-tools
+
+[2mplan[0m     uv sync
+[2mplan[0m     uv run skein migrate with
+[2mplan[0m     uv run skein migrate requires
+
+[2mnext[0m     [2mdo it with:[0m
+         uv run skein upgrade

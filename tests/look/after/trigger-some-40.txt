@@ -1,0 +1,15 @@
+ok       wrote the files that start
+         the flows
+
+new      .github/workflows/skein-daily.
+         yml
+new      .gitlab/skein.gitlab-ci.yml
+new      deploy/skein.crontab
+new      .skein-triggers.json
+
+note     github-actions does not start:
+           flows/often.skein (crontab,
+         gitlab-ci do)
+
+next     read the first lines of each
+         file, then commit them

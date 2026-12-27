@@ -1,0 +1,15 @@
+[32mok[0m       wrote the files that start
+         the flows
+
+[2mnew[0m      .github/workflows/skein-daily.
+         yml
+[2mnew[0m      .skein-triggers.json
+
+[1m[31mfailed[0m[0m   no writer that was asked
+         starts flows/often.skein
+         [2mIts START line is for[0m
+         [2mcrontab, gitlab-ci.[0m
+         [2mrun the command for it too:[0m
+
+uv run skein trigger init \
+  --writer crontab

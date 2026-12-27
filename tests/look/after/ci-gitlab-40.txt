@@ -1,0 +1,12 @@
+ok       wrote the CI job for GitLab
+
+new      .gitlab/skein.yml
+changed  .gitlab-ci.yml
+
+note     the flows need no secret
+missing  an input for flows/hello.skein
+         the job gives none; name a
+         variable for it in [inputs.env]
+         of skein.toml
+
+next     commit the files and push

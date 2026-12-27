@@ -1,0 +1,14 @@
+exit: 0
+--- output
+usage: skein add service [-h] --model MODEL [--runner RUNNER] name
+
+positional arguments:
+  name             its name in a flow: SERVE the model [name]
+
+options:
+  -h, --help       show this help message and exit
+  --model MODEL    as its source writes it, such as gemma4 or
+                   mistralai/Timestral-5M
+  --runner RUNNER  ollama, transformers (default: ollama)
+--- error stream
+--- end

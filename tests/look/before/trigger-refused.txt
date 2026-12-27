@@ -1,0 +1,14 @@
+exit: 1
+--- output
++ .github/workflows/skein-daily.yml
++ .gitlab/skein.gitlab-ci.yml
++ deploy/skein.crontab
++ .skein-triggers.json
+
+next: read the first lines of each file, then commit them
+--- error stream
+
+no installed writer starts these flows:
+<folder>/shop/flows/bell.skein:3: no installed trigger writer accepts `START when the bell rings`
+  Install a package with a writer for it (entry point group skein.triggers).
+--- end

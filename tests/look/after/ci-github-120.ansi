@@ -1,0 +1,7 @@
+[1m[32mok[0m[0m       wrote the CI job for GitHub
+
+[2mnew[0m      .github/workflows/skein.yml
+
+[2mnote[0m     the flows need no secret
+
+[2mnext[0m     commit the files and push

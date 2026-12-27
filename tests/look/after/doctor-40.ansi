@@ -1,0 +1,17 @@
+[32mok[0m       [1mlocal[0m
+         type     local, installed
+         store    direct
+         project  mounted
+         secrets  none missing
+         (1 needed)
+
+[32mok[0m       [1mbox[0m
+         type     docker, installed
+         store    direct
+         project  mounted
+         image    shop:dbab12665d98,
+         built for this uv.lock
+         secrets  none missing
+         (1 needed)
+
+[1m[32mok[0m[0m       2 instances, nothing is missing

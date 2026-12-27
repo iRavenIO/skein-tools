@@ -1,0 +1,5 @@
+[1m[32mok[0m[0m       up to date
+         [2m.github/workflows/skein-daily.[0m
+         [2myml[0m
+         [2m.gitlab/skein.gitlab-ci.yml[0m
+         [2mdeploy/skein.crontab[0m

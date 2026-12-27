@@ -1,0 +1,13 @@
+exit: 0
+--- output
+usage: skein ci init [-h] [--flow FLOW] [--force] {github,gitlab}
+
+positional arguments:
+  {github,gitlab}
+
+options:
+  -h, --help       show this help message and exit
+  --flow FLOW      one flow file (default: every one)
+  --force          replace the file of the job
+--- error stream
+--- end

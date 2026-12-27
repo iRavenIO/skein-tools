@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein image build: no executor instance of skein.toml has an image; run skein add executor docker
+--- end

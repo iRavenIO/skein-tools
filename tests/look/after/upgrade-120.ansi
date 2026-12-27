@@ -1,0 +1,17 @@
+[1m[32mok[0m[0m       upgraded 2 of 3 packages
+
+[2mpackage[0m              [2mbefore[0m            [2mnow[0m
+skein-core           0.6.0   [2m1c5e8a40[0m  0.9.2      [2m9d2f7b16[0m
+skein-drivers-model  0.4.0   [2m1c5e8a40[0m  0.4.0      [2m9d2f7b16[0m
+skein-tools          0.4.2   [2m1c5e8a40[0m  [2munchanged[0m
+
+[2mran[0m      uv run skein migrate with
+         [2mchanged flows/daily.skein: lines 5, 9[0m
+[2mran[0m      uv run skein migrate requires
+         [2mnothing to do: the project has the forms of today[0m
+
+[1mchanged[0m  uv.lock
+[2mran[0m      [2muv lock --upgrade-package skein-core --upgrade-package skein-drivers-model --upgrade-package skein-tools[0m
+[2mran[0m      [2muv sync[0m
+
+[2mnext[0m     uv run skein check

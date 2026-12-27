@@ -1,0 +1,16 @@
+[32mok[0m       [1mlocal[0m
+         type     local, installed
+         store    direct
+         project  mounted
+         secrets  none needed
+
+[31mfailed[0m   flows/bad.skein has problems,
+         so not all its secrets
+         are known
+         [2mA line with a problem does not[0m
+         [2msay which secrets it needs.[0m
+         [2mcorrect the flow; to see[0m
+         [2mits problems:[0m
+         uv run skein check
+
+[1m[31mfailed[0m[0m   1 flow with problems

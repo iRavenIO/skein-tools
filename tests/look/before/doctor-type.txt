@@ -1,0 +1,9 @@
+exit: 2
+--- output
+far
+  type     kubernetes, not installed
+  store    direct
+  project  mounted
+  secrets  not asked, because the type cannot be used
+--- error stream
+--- end

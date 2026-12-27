@@ -1,0 +1,8 @@
+[31mfailed[0m   [1mfar[0m
+[1mwrong[0m    type     kubernetes, not installed
+         Install the package that has this type.
+         store    direct
+         project  mounted
+         secrets  not asked, because the type cannot be used
+
+[1m[31mfailed[0m[0m   1 of 1 instance

@@ -1,0 +1,11 @@
+exit: 0
+--- output
++ deploy/skein.crontab
+
+# The schedules of the flows of this project. Do not edit: write the START lines of the flows.
+# Times are in the time zone below. A cron that does not know CRON_TZ uses that of the machine.
+CRON_TZ=UTC
+30 7 * * * cd <folder>/shop && skein run flows/daily.skein
+
+--- error stream
+--- end

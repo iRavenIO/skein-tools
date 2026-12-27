@@ -1,0 +1,5 @@
+# Keeps the runs in a bucket of AWS S3, or of a store that speaks its language, such as MinIO.
+[store]
+url = "s3://my-bucket/${name}"  # the bucket, which must exist, and a prefix in it
+binding = "storage"  # the driver binding with the address and the key of the store
+# cache = ".runs"  # the folder on this machine with a copy of the runs

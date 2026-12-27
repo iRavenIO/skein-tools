@@ -1,0 +1,22 @@
+ok       made the project demo
+
+new      skein.toml
+new      flows/hello.skein
+new      steps/__init__.py
+new      steps/hello.py
+new      .gitignore
+new      README.md
+new      .env.example
+ran      uv init --bare --python 3.12 --no-workspace
+ran      uv add skein-core @ git+https://github.com/iRavenIO/Skein@main
+ran      uv add --dev skein-tools @ git+https://github.com/iRavenIO/skein-tools…
+
+failed   skein check
+         flows/hello.skein:4:3: no THEN step matches 'hello is said to
+         Mira' (P002)
+           Each step line is the sentence of one step.
+           Correct the line, or write the step.
+
+next     correct the line, then:
+         cd demo
+         uv run skein check

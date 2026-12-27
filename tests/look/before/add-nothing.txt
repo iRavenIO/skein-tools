@@ -1,0 +1,7 @@
+exit: 2
+--- output
+--- error stream
+skein add: error: the following arguments are required: driver|steps|service|executor|store|tracer
+  The command cannot start without them.
+  See what it takes: skein add --help
+--- end

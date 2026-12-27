@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add store: [drivers.storage] of skein.toml is shop.disk:Disk; rename it first
+--- end

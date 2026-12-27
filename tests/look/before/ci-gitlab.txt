@@ -1,0 +1,14 @@
+exit: 0
+--- output
++ .gitlab/skein.yml
+~ .gitlab-ci.yml
+
+set SKEIN_DRIVERS__MODEL__API_KEY (no value is in the files)
+  GitLab: Settings > CI/CD > Variables, masked
+
+these flows read an input, and the job gives none; name a variable for it in [inputs.env] of skein.toml:
+  flows/hello.skein
+
+next: commit the files and push
+--- error stream
+--- end

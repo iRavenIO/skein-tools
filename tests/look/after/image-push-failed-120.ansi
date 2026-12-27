@@ -1,0 +1,10 @@
+[2mnew[0m      .skein/.gitignore
+[2mnew[0m      .skein/Dockerfile
+[2mnew[0m      .skein/pyproject.toml
+[2mnew[0m      .skein/uv.lock
+[2mran[0m      docker build --file .skein/Dockerfile --tag registry.example.com/shop:dbab12665d98 .skein
+[31mfailed[0m   docker push registry.example.com/shop:dbab12665d98
+
+[1m[31mfailed[0m[0m   docker push failed (exit 1)
+         log in to the registry first: docker login
+         [2mThe image is built. A registry may refuse an image without a login.[0m

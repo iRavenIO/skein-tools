@@ -1,0 +1,7 @@
+exit: 2
+--- output
+--- error stream
+skein trigger init: these files were edited, or this command did not write them:
+  deploy/skein.crontab
+nothing was written. Keep your changes elsewhere, then add --force to replace them; --print shows the new content
+--- end

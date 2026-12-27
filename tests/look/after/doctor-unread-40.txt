@@ -1,0 +1,16 @@
+ok       local
+         type     local, installed
+         store    direct
+         project  mounted
+         secrets  none needed
+
+failed   flows/bad.skein has problems,
+         so not all its secrets
+         are known
+         A line with a problem does not
+         say which secrets it needs.
+         correct the flow; to see
+         its problems:
+         uv run skein check
+
+failed   1 flow with problems

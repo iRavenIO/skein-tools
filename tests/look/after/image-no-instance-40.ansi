@@ -1,0 +1,9 @@
+[1m[31mfailed[0m[0m   no executor instance of
+         skein.toml has an image
+         [2mThe image is built for the[0m
+         [2mworkers of an[0m
+         [2mexecutor instance.[0m
+         [2madd one, then run the[0m
+         [2mcommand again:[0m
+
+uv run skein add executor docker

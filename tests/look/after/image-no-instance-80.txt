@@ -1,0 +1,3 @@
+failed   no executor instance of skein.toml has an image
+         The image is built for the workers of an executor instance.
+         add one, then run the command again: uv run skein add executor docker

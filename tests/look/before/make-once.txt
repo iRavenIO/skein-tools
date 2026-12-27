@@ -1,0 +1,15 @@
+exit: 0
+--- output
++ steps/__init__.py
++ steps/send_reply.py
+
+example: THEN send reply some text
+
+in a flow:
+  THEN send reply some text
+    AS [send_reply]
+    ONCE for each text
+
+next: uv run skein describe "THEN send reply some text"
+--- error stream
+--- end

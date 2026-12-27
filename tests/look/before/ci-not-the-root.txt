@@ -1,0 +1,12 @@
+exit: 0
+--- output
++ .github/workflows/skein.yml
+
+set SKEIN_DRIVERS__MODEL__API_KEY (no value is in the files)
+  GitHub: Settings > Secrets and variables > Actions > New repository secret
+
+the project is not the root of its git repository (<folder>/shop): CI reads these files at the root only, so move them and set the working folder
+
+next: commit the files and push
+--- error stream
+--- end

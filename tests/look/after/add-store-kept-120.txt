@@ -1,0 +1,3 @@
+ok       skein.toml has the store s3://runs/shop: it is kept
+
+ran      uv add skein-stores-s3 @ git+https://github.com/iRavenIO/skein-platform@main#subdirectory=packages/stores-s3

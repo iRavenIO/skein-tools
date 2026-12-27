@@ -1,0 +1,12 @@
+exit: 2
+--- output
+before:
+  skein  0.6.0  1c5e8a40
+  skein-drivers-model  0.4.0  1c5e8a40
+  skein-tools  0.4.2  1c5e8a40
+--- error stream
+skein upgrade: uv lock --upgrade-package skein --upgrade-package skein-drivers-model --upgrade-package skein-tools failed (exit 2):
+error: No answer from github.com
+  Check the network.
+uv.lock was not changed: it is as it was before the command.
+--- end

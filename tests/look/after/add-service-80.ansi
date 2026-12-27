@@ -1,0 +1,14 @@
+[1m[32mok[0m[0m       added the service assistant
+         [2mIt starts with a run that serves it, and stops with it.[0m
+
+[1mchanged[0m  skein.toml
+[2mran[0m      [2muv add skein-drivers-local[ollama] @…[0m
+
+[2mflow[0m     BACKGROUND:
+           SERVE the model [assistant]
+[2mflow[0m     WITH the model [assistant]
+         [2mIt stands under each line that uses the model.[0m
+
+[2mnote[0m     Ollama itself has to be on the machine: https://ollama.com
+
+[2mnext[0m     uv run skein config services.assistant

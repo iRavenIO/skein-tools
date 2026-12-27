@@ -1,0 +1,13 @@
+[1m[32mok[0m[0m       wrote the step standard_answer
+         [2mEdit its sentence and what it does.[0m
+
+[2mnew[0m      steps/__init__.py
+[2mnew[0m      steps/standard_answer.py
+[2mnew[0m      tests/test_standard_answer.py
+
+[2mflow[0m     OTHERWISE the standard answer for some text is taken
+         [2mIt stands under the line that may fail.[0m
+         [2mIts outputs take the place of those of the line: give them the same[0m
+         [2mnames and types.[0m
+
+[2mnext[0m     uv run skein describe standard_answer

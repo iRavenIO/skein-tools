@@ -1,0 +1,33 @@
+uv       error: No answer
+         from github.com
+           Check the network.
+
+new      skein.toml
+new      flows/hello.skein
+new      steps/__init__.py
+new      steps/hello.py
+new      fixtures/model.yaml
+new      .gitignore
+new      README.md
+new      .env.example
+ran
+
+uv init --bare --python 3.12 \
+  --no-workspace
+
+failed
+
+uv add \
+  'skein-core @ git+https://github.com/iRavenIO/Skein@main' \
+  'skein-steps-data @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/data' \
+  'skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/ai' \
+  'skein-drivers-files @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/files' \
+  'skein-drivers-search @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/search' \
+  'skein-drivers-model @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/model'
+
+failed   uv add failed (exit 2)
+         Correct it, remove skein.toml,
+         then run skein init again. It
+         keeps the other files.
+         The project is not complete
+         without its packages.

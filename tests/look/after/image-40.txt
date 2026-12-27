@@ -1,0 +1,11 @@
+ok       built shop:dbab12665d98
+
+new      .skein/.gitignore
+new      .skein/Dockerfile
+new      .skein/pyproject.toml
+new      .skein/uv.lock
+ran      docker build --file…
+
+next     write this in the options of
+         [executors.box] of skein.toml:
+         image = "shop:dbab12665d98"

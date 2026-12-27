@@ -1,0 +1,16 @@
+[32mok[0m       wrote the files that start the flows
+
+[2mnew[0m      .github/workflows/skein-daily.yml
+[2mnew[0m      .gitlab/skein.gitlab-ci.yml
+[2mnew[0m      deploy/skein.crontab
+[2mnew[0m      .skein-triggers.json
+
+[31mfailed[0m   [1mflows/bell.skein:3:3[0m  [2mR011[0m
+         no installed trigger writer accepts `START when the bell rings`
+         Install a package with a writer for it (entry point
+         group skein.triggers).
+         [2mThe schedule or the event of the line has no writer.[0m
+
+[1m[31mfailed[0m[0m   no installed writer starts these flows
+         Install the writer, or change the line, then run the command again.
+         [2mEach START line needs a writer that knows it.[0m

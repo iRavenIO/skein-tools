@@ -1,0 +1,8 @@
+exit: 0
+--- output
+~ skein.toml
+ran: uv add skein-executors-docker @ git+https://github.com/iRavenIO/skein-platform@main#subdirectory=packages/executors-docker
+
+next: uv run skein image build, then uv run skein doctor
+--- error stream
+--- end

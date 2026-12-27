@@ -1,0 +1,16 @@
+exit: 0
+--- output
++ steps/__init__.py
++ steps/check_answer.py
+
+example: WHEN check answer some text
+
+in a flow:
+  WHEN check answer some text
+    AS [check_answer]
+    WITH [writer] writes and [judge] checks
+Put bindings of skein.toml in the [ ] of WITH.
+
+next: uv run skein describe "WHEN check answer some text"
+--- error stream
+--- end

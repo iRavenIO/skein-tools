@@ -1,0 +1,7 @@
+exit: 2
+--- output
+--- error stream
+skein trigger init: nothing was written
+<folder>/shop/flows/bad.skein:3: no START step matches 'when nobody knows this step'
+  Closest patterns: every day at {time}; every {interval}
+--- end

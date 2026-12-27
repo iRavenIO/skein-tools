@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add driver: skein-tools needs uv: https://docs.astral.sh/uv/
+--- end

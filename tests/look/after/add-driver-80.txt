@@ -1,0 +1,19 @@
+ok       model is bound to skein_drivers_model.anthropic:AnthropicModel
+         use was fake:fixtures/model.yaml
+
+changed  skein.toml
+new      config/drivers/model.yaml
+new      .env.example
+ran      uv add skein-drivers-model[anthropic] @…
+
+missing  SKEIN_DRIVERS__MODEL__API_KEY
+         set it in .env, or:
+         read -s KEY && export SKEIN_DRIVERS__MODEL__API_KEY=$KEY
+
+flow     WITH the model driver [model]
+         It stands under a step line.
+
+missing  the name of the model
+         write model in config/drivers/model.yaml
+
+next     uv run skein config drivers.model

@@ -1,0 +1,17 @@
+[31mfailed[0m   [1mlocal[0m
+         type     local, installed
+         store    direct
+         project  mounted
+[1mmissing[0m  secrets  SHOP_TOKEN
+         Set it in .env, or where this instance reads its secrets.
+
+[31mfailed[0m   [1mbox[0m
+         type     docker, installed
+         store    direct
+         project  mounted
+[1mwrong[0m    image    shop:000000000000, built for another uv.lock
+         uv run skein image build
+[1mmissing[0m  secrets  SHOP_TOKEN
+         Set it in .env, or where this instance reads its secrets.
+
+[1m[31mfailed[0m[0m   2 of 2 instances

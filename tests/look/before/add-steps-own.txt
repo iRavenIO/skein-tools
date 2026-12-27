@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add steps: shell has no step package; known: data, ai, http, email, github, gitlab, jira, slack, mcp. Write a step of your own: uv run skein make step <name>
+--- end

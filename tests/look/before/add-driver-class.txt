@@ -1,0 +1,8 @@
+exit: 0
+--- output
+~ skein.toml
+the contract is in skein-drivers-sql: uv add "skein-drivers-sql @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/sql"
+
+next: uv run skein config drivers.sql
+--- error stream
+--- end

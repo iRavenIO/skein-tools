@@ -1,0 +1,27 @@
+ok       made the project demo
+
+new      skein.toml
+new      flows/hello.skein
+new      steps/__init__.py
+new      steps/hello.py
+new      .gitignore
+new      README.md
+new      .env.example
+new      config/drivers/files.yaml
+new      config/drivers/search.yaml
+new      config/drivers/model.yaml
+ran      uv init --bare --python 3.12 --no-workspace
+ran      uv add skein-core @ git+https://github.com/iRavenIO/Skein@main…
+ran      uv add --dev skein-tools @ git+https://github.com/iRavenIO/skein-tools…
+
+ok       skein check: no problems
+
+missing  SKEIN_DRIVERS__MODEL__API_KEY
+         set it in .env, or:
+         read -s KEY && export SKEIN_DRIVERS__MODEL__API_KEY=$KEY
+
+missing  the name of the model
+         write model in config/drivers/model.yaml
+
+next     cd demo
+         uv run skein run flows/hello.skein --input name=Mira

@@ -1,0 +1,11 @@
+exit: 0
+--- output
+~ skein.toml
+ran: uv add skein-steps-gitlab @ git+https://github.com/iRavenIO/skein-steps@main#subdirectory=packages/gitlab
+uv run skein add driver gitlab --use api
+note: its START steps read their inputs from [inputs.env] of skein.toml: copy the table from the README of the package, then run skein trigger init
+
+skein check: ok
+no problems
+--- error stream
+--- end

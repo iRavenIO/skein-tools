@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add driver: local is a service that starts with a run, not a driver: uv run skein add service <name> --model <model>
+--- end

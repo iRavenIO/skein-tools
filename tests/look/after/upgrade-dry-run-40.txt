@@ -1,0 +1,21 @@
+ok       this is a dry run: nothing
+         is changed
+
+package              version  commit
+skein-core           0.6.0    1c5e8a40
+skein-drivers-model  0.4.0    1c5e8a40
+skein-tools          0.4.2    1c5e8a40
+
+plan
+
+uv lock --upgrade-package skein-core \
+  --upgrade-package \
+  skein-drivers-model \
+  --upgrade-package skein-tools
+
+plan     uv sync
+plan     uv run skein migrate with
+plan     uv run skein migrate requires
+
+next     do it with:
+         uv run skein upgrade

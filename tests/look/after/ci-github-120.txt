@@ -1,0 +1,7 @@
+ok       wrote the CI job for GitHub
+
+new      .github/workflows/skein.yml
+
+note     the flows need no secret
+
+next     commit the files and push

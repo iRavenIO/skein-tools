@@ -1,0 +1,9 @@
+exit: 1
+--- output
+--- error stream
+skein add driver: uv add skein-drivers-model[anthropic] @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/model failed (exit 2):
+error: No answer from github.com
+  Check the network.
+Changed so far:
+ran: uv add skein-drivers-model[anthropic] @ git+https://github.com/iRavenIO/skein-drivers@main#subdirectory=packages/model
+--- end

@@ -1,0 +1,14 @@
+exit: 0
+--- output
+~ skein.toml
++ config/drivers/storage.yaml
++ .env.example
+ran: uv add skein-stores-s3 @ git+https://github.com/iRavenIO/skein-platform@main#subdirectory=packages/stores-s3
+ran: uv run skein config drivers.storage --json
+set SKEIN_DRIVERS__STORAGE__ACCESS_KEY_ID (in .env, or: read -s KEY && export SKEIN_DRIVERS__STORAGE__ACCESS_KEY_ID=$KEY)
+set SKEIN_DRIVERS__STORAGE__SECRET_ACCESS_KEY (in .env, or: read -s KEY && export SKEIN_DRIVERS__STORAGE__SECRET_ACCESS_KEY=$KEY)
+for another store than AWS: endpoint_url, region and addressing_style in drivers/storage.yaml of the config folder
+
+next: write your bucket in place of my-bucket in [store] url, then uv run skein doctor
+--- error stream
+--- end

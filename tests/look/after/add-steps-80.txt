@@ -1,0 +1,22 @@
+ok       the project uses skein-steps-ai
+
+changed  skein.toml
+ran      uv add skein-steps-ai @ git+https://github.com/iRavenIO/skein-steps@ma…
+
+missing  a driver for files
+         uv run skein add driver files --use local
+missing  a driver for model
+         uv run skein add driver model --use anthropic
+missing  a driver for search
+         uv run skein add driver search --use local
+missing  a driver for speech, only for transcribe,
+         transcribe_with_timings, speak
+         uv run skein add driver speech --use openai
+missing  a driver for decide, only for classify, classify_at, screen_text_at
+         uv run skein add driver decide --use typesafe
+missing  a driver for forecast, only for forecast
+         uv run skein add driver forecast --use local
+missing  a driver for vectors, only for index_vectors, retrieve_similar
+         uv run skein add driver vectors --use sqlite
+
+ok       skein check: no problems

@@ -1,0 +1,19 @@
+exit: 0
+--- output
+usage: skein image build [-h] [--instance INSTANCE] [--full] [--push]
+                         [--command {docker,podman}]
+                         [--secret id=netrc,env=<variable>] [--print]
+
+options:
+  -h, --help            show this help message and exit
+  --instance INSTANCE   the executor instance it is for
+  --full                put the project into it too
+  --push                push it after the build
+  --command {docker,podman}
+                        what builds it
+  --secret id=netrc,env=<variable>
+                        a login for private repositories, from a variable or
+                        from a file (src=<file>)
+  --print               print the Dockerfile, do nothing
+--- error stream
+--- end

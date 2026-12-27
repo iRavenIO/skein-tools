@@ -1,0 +1,17 @@
+[1m[32mok[0m[0m       wrote the step check_answer
+         [2mEdit its sentence and what[0m
+         [2mit does.[0m
+
+[2mnew[0m      steps/__init__.py
+[2mnew[0m      steps/check_answer.py
+
+[2mflow[0m     WHEN check answer some text
+           AS [check_answer]
+           WITH [writer] writes and [judge] checks
+         [2mPut bindings of skein.toml in[0m
+         [2mthe [ ] of WITH.[0m
+
+[2mnext[0m
+
+uv run skein describe \
+  "WHEN check answer some text"

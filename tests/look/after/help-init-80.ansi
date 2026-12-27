@@ -1,0 +1,17 @@
+[1musage:[0m skein init [options] [folder]
+
+Make a Skein project that runs at once, without a key.
+
+[1marguments[0m
+  folder            made if missing (default .)
+
+[1moptions[0m
+  -h, --help        show this help
+  --steps LIST      step packages, a comma list of: data, ai, http, email,
+                    github, gitlab, jira, slack, mcp; or none (default data,ai)
+  --model NAME      fake, or a model provider or profile: openai, anthropic,
+                    minimax, gemini, deepseek, kimi, glm, qwen, mistral,
+                    openrouter, together, fireworks, groq, ollama, vllm,
+                    lmstudio (default fake)
+  --python VERSION  passed to uv init (default 3.12)
+  --color WHEN      show colour: auto (in a terminal), always or never

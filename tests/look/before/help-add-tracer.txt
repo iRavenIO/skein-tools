@@ -1,0 +1,11 @@
+exit: 0
+--- output
+usage: skein add tracer [-h] name
+
+positional arguments:
+  name        otlp
+
+options:
+  -h, --help  show this help message and exit
+--- error stream
+--- end

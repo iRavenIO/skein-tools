@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein add driver: the profile qwen goes with --use openai, not gemini
+--- end

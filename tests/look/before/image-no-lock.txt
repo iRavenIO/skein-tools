@@ -1,0 +1,5 @@
+exit: 2
+--- output
+--- error stream
+skein image build: no uv.lock in <folder>/shop; run uv lock
+--- end

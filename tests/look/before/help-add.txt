@@ -1,0 +1,22 @@
+exit: 0
+--- output
+usage: skein add [-h] [--color WHEN]
+                 driver|steps|service|executor|store|tracer ...
+
+Add a driver, steps, a service, an executor, a store or a tracer to the
+project.
+
+positional arguments:
+  driver|steps|service|executor|store|tracer
+    driver              Install a driver, bind it, write its settings.
+    steps               Install a step package and use it.
+    service             Install the model server and write a service.
+    executor            Install an executor type and write an instance of it.
+    store               Install a run store and write [store].
+    tracer              Install a tracer and write [tracing].
+
+options:
+  -h, --help            show this help message and exit
+  --color WHEN          show colour: auto (in a terminal), always or never
+--- error stream
+--- end

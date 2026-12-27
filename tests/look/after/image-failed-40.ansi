@@ -1,0 +1,19 @@
+[2mnew[0m      .skein/.gitignore
+[2mnew[0m      .skein/Dockerfile
+[2mnew[0m      .skein/pyproject.toml
+[2mnew[0m      .skein/uv.lock
+[31mfailed[0m
+
+docker build --file .skein/Dockerfile \
+  --tag shop:840f0361bf3d .skein
+
+[1m[31mfailed[0m[0m   docker build failed (exit 1)
+         When a repository is private,
+         run this again with
+         --secret id=netrc,env=<a
+         variable with the text of a
+         netrc file>, or with
+         --secret id=netrc,src=<a netrc
+         file>.
+         [2muv.lock takes packages[0m
+         [2mfrom git.[0m
