@@ -4,6 +4,7 @@
 |---|---|---|
 | [ci.yml](ci.yml) | on a pull request, before a version is published, or by hand | `uv sync --frozen` and `make check`, on Python 3.11, 3.12 and 3.13 |
 | [release.yml](release.yml) | on a tag such as `0.7.1` | runs `ci.yml`, builds the packages, and publishes them on PyPI |
+| [nightly.yml](nightly.yml) | each evening at 19:00 UTC, or by hand | brings up to 4 packages to PyPI that it lacks: it starts the job `publish` of the newest tag again |
 
 `make check` is in the [Makefile](../../Makefile). It runs the same checks on your machine.
 
